@@ -1406,3 +1406,70 @@ class DeckTextPanel(DeckSmoothScrollArea):
 
     def text(self) -> str:
         return self.label.text()
+
+
+def cloudflare_overlay(window, output: str, on_retry: Callable[[], None]) -> DeckOverlay:
+    """ModDB stopped the CLI at its Cloudflare check (see
+    commander_gui/cloudflare.py). A gamepad keyboard can't type a cookie, so
+    each row takes the clipboard: copy the value in a browser, then press
+    the row."""
+    from PySide6.QtGui import QGuiApplication
+
+    from commander_gui import cloudflare
+    from commander_gui.ui.common import open_url
+
+    values = {"cookie": "", "agent": cloudflare.env().get("STALKER_GAMMA_USER_AGENT", "")}
+    body = QWidget()
+    layout = QVBoxLayout(body)
+    layout.setContentsMargins(0, 0, 0, 0)
+    layout.setSpacing(px(12))
+    layout.addWidget(deck_label(
+        tr("ModDB put its downloads behind a Cloudflare check. Open the blocked page in Chrome, Firefox or Safari on this device and pass the check. Then copy each value from the browser's developer tools and press its row to paste it."),
+        role="body",
+        wrap=True,
+    ))
+    url = cloudflare.blocked_url(output)
+    open_row = DeckRow(tr("Open blocked page"), url[:48])
+    open_row.activated.connect(lambda: open_url(url))
+    help_row = DeckRow(tr("How to copy them"), "")
+    help_row.activated.connect(lambda: open_url(cloudflare.WIKI_URL))
+    cookie_row = DeckRow(tr("cf_clearance cookie"), tr("Press to paste"))
+    agent_row = DeckRow(tr("User-Agent"), values["agent"][:40] or tr("Press to paste"))
+
+    def _paste(key: str, row: DeckRow) -> None:
+        text = QGuiApplication.clipboard().text().strip()
+        if not text:
+            window.notify(tr("The clipboard is empty"))
+            return
+        values[key] = text
+        row.set_value(tr("Pasted") if key == "cookie" else text[:40])
+
+    cookie_row.activated.connect(lambda: _paste("cookie", cookie_row))
+    agent_row.activated.connect(lambda: _paste("agent", agent_row))
+    for row in (open_row, help_row, cookie_row, agent_row):
+        layout.addWidget(row)
+    layout.addWidget(deck_label(
+        tr("Kept only until COMMANDER closes. Never saved or written to a log."),
+        role="caption",
+        wrap=True,
+    ))
+
+    def _retry() -> None:
+        if values["agent"] and not cloudflare.user_agent_ok(values["agent"]):
+            window.notify(tr("This User-Agent isn't from Chrome, Firefox or Safari on a computer."), 6000)
+            return
+        cloudflare.set_clearance(values["cookie"], values["agent"])
+        if not cloudflare.has_clearance():
+            window.notify(tr("Paste both values first"))
+            return
+        window.dismiss_overlay()
+        on_retry()
+
+    overlay = DeckOverlay(
+        tr("ModDB wants a browser check"),
+        body,
+        [(tr("Retry with these"), _retry, "primary"), (tr("Cancel"), window.dismiss_overlay, "normal")],
+        panel_width=1000,
+    )
+    window.show_overlay(overlay)
+    return overlay

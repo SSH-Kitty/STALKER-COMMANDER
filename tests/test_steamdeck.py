@@ -1143,6 +1143,19 @@ class DeckUtilitiesTests(DeckWindowFixture):
             install._update_proton_button()
         self.assertIn("installed", install.proton_install_button.text())
 
+    def test_newest_ge_proton_is_preselected_unless_one_was_picked(self):
+        install = self.goto("install")
+        install._proton_version = ""
+        install._proton_releases = []
+        releases = [{"tag": "GE-Proton11-9", "published": ""}, {"tag": "GE-Proton11-8", "published": ""}]
+        with patch("Steamdeck.screens.install.find_extra_protons", return_value=[]):
+            install._on_proton_prefetched(releases)
+            self.assertEqual(install._proton_version, "GE-Proton11-9")
+            self.assertIn("GE-Proton11-9", install.proton_install_button.text())
+            install._proton_version = "GE-Proton11-8"  # the player's own pick
+            install._on_proton_prefetched(releases)
+        self.assertEqual(install._proton_version, "GE-Proton11-8")
+
     def test_busy_blocks_a_tool_before_any_confirm_is_shown(self):
         utilities = self.goto("utilities")
         self.window.install_busy = True

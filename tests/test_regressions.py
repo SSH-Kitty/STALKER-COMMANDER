@@ -1001,7 +1001,7 @@ class RegressionTests(unittest.TestCase):
         the CLI reuses it without an MD5 check. It must be removed (or swapped
         for the user's own download) so the next run can succeed."""
         from commander_gui.ui.install_page import (
-            _broken_archive,
+            _broken_archives,
             _replace_broken_archive,
         )
 
@@ -1025,8 +1025,8 @@ class RegressionTests(unittest.TestCase):
                 "StdErr:   End-of-central-directory signature not found.  Either this file is not\n"
                 "Exit Code: 9\n"
             )
-            found = _broken_archive(output)
-            self.assertEqual(found, (str(broken), url))
+            self.assertEqual(_broken_archives(output), [(str(broken), url)])
+            found = (str(broken), url)
             gamma = str(Path(tmp) / "gamma")
 
             broken.write_bytes(b"cut off")
@@ -1045,8 +1045,8 @@ class RegressionTests(unittest.TestCase):
             self.assertTrue(outside.exists())
 
         # 7zz's wording for a cut-off .7z saved under a .zip name (FDDA).
-        self.assertIsNotNone(
-            _broken_archive(
+        self.assertTrue(
+            _broken_archives(
                 output.replace(
                     "StdErr:   End-of-central-directory signature not found.  Either this file is not\n",
                     "StdErr: ERROR: x.zip\nOpen ERROR: Cannot open the file as [zip] archive\n"
@@ -1060,17 +1060,34 @@ class RegressionTests(unittest.TestCase):
             "Exception Message: 1 item(s) failed to extract from x.zip\n  cache/big.bin: DataError\n",
             "Exception Message: Cannot open archive as zip, it may be corrupt or truncated: x.zip\n",
         ):
-            self.assertIsNotNone(
-                _broken_archive(
+            self.assertTrue(
+                _broken_archives(
                     output.replace("Exception Message: Error executing unzip\n", stderr)
                     .replace("StdErr:   End-of-central-directory signature not found.  Either this file is not\n", "")
                 )
             )
 
         # A failure that isn't a broken archive (full disk) is left alone.
-        self.assertIsNone(
-            _broken_archive(output.replace("End-of-central-directory signature not found", "write error (disk full?)"))
+        self.assertEqual(
+            _broken_archives(output.replace("End-of-central-directory signature not found", "write error (disk full?)")),
+            [],
         )
+
+        # CLI 1.46+: failed addons are retried, then all listed together.
+        retried = (
+            "Install failed! 2 addons failed after retrying:\n"
+            "  Sights and Optics Retexture: Error extracting github record\n"
+            "Name: Sights and Optics Retexture\n"
+            "Url: https://example.com/a.zip\n"
+            "Download Path: /g/downloads/a.zip\n"
+            "Exception Message: Cannot open archive as zip, it may be corrupt or truncated: a.zip\n"
+            "  Other: Error extracting ModDb record\n"
+            "Name: Other\n"
+            "Url: https://example.com/b.zip\n"
+            "Download Path: /g/downloads/b.zip\n"
+            "Exception Message: write error (disk full?)\n"
+        )
+        self.assertEqual(_broken_archives(retried), [("/g/downloads/a.zip", "https://example.com/a.zip")])
 
     def test_looks_like_network_failure_matches_real_git_clone_failure(self):
         from commander_gui.ui.install_page import _looks_like_network_failure

@@ -16,7 +16,7 @@ from datetime import datetime, timezone
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QApplication, QVBoxLayout, QWidget
 
-from commander_gui import modded_exes
+from commander_gui import cloudflare, modded_exes
 from commander_gui.atomic import write_bytes
 from commander_gui.cli_runner import cli_command, cli_resume_args
 from commander_gui.game_backup import backup_settings_before
@@ -58,6 +58,7 @@ from ..widgets import (
     DeckRow,
     DeckTextPanel,
     DeckToggleRow,
+    cloudflare_overlay,
     deck_button,
     deck_label,
     repolish,
@@ -548,6 +549,10 @@ class UpdateScreen(DeckScreen):
         ]
         if self.minimal_row.is_checked():
             args.append("--minimal")
+        # The Install screen's "Faster downloads (mirror)" switch.
+        install = getattr(self.window, "_pages", {}).get("install")
+        if install is None or install.anomaly_mirror_row.is_checked():
+            args.append("--use-git-repo-mirror")
         # A resumed run keeps the snapshot from the run that stopped: that
         # run may already have replaced the mod list.
         if not resume or self._pre_update_snapshot_path() is None:
@@ -623,6 +628,8 @@ class UpdateScreen(DeckScreen):
             self.window.update_mod_counter()
             self._status = None
             self._check()
+        elif cloudflare.is_challenge(output):
+            cloudflare_overlay(self.window, output, self._apply)
         else:
             self.window.announce_finished(
                 tr("GAMMA update failed"), tr("Failed") + f" (exit {rc})", ok=False

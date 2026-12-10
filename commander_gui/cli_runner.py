@@ -24,6 +24,7 @@ from .config import (
     child_environment,
     cli_binary_path,
 )
+from . import cloudflare
 from .launcher import _terminate_process_group as _terminate_group
 
 if os.name == "nt":
@@ -124,6 +125,8 @@ class CliWorker(QObject):
         # protontricks, winetricks) are programs of their own and must not
         # inherit the AppImage's interpreter settings.
         env = child_environment()
+        # ModDB's Cloudflare clearance, when the player gave one (CLI 1.48+).
+        env.update(cloudflare.env())
         if self._env:
             env.update(self._env)
         collected: deque[str] = deque(maxlen=_MAX_OUTPUT_LINES)

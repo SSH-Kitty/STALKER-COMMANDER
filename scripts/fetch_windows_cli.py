@@ -25,8 +25,8 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-CLI_VERSION = "1.44.0"
-CLI_SHA256 = "f1a19d74d9746adad6b777a8dda00aeb2af6560c9d4ee95b87267381e1412534"
+CLI_VERSION = "1.50.0"
+CLI_SHA256 = "8471b5b64c9a53a264651613de2f7725d78890e8aa0a56241c1a1f0722f83d0b"
 CLI_URL = (
     "https://github.com/FaithBeam/stalker-gamma-cli/releases/download/"
     f"{CLI_VERSION}/stalker-gamma%2Bwin.x64.zip"

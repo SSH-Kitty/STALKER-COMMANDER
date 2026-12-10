@@ -37,7 +37,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from .. import gui_settings, modded_exes, winprep
+from .. import cloudflare, gui_settings, modded_exes, winprep
 from ..atomic import write_bytes
 from ..cli_runner import cli_command, cli_resume_args
 from ..game_backup import backup_settings_before
@@ -83,6 +83,7 @@ from .common import (
 )
 from .dashboard import _TITLE_ROW_H, _card_title
 from .dialogs import MessageBox as QMessageBox
+from .dialogs import ask_cloudflare_clearance
 from .exes_card import ModdedExesCard
 from .multiplayer_page import (
     _columns,
@@ -1046,6 +1047,11 @@ class UpdatePage(QWidget):
             args.append("--preserve-user-settings")
         if self.preserve_mcm_cb.isChecked():
             args.append("--preserve-mcm-settings")
+        # The Install page's "Faster downloads (mirror)" switch: only repos
+        # not downloaded yet use it, and the CLI clones if it fails.
+        install = getattr(self.window, "_pages", {}).get("install")
+        if install is None or install.anomaly_checkboxes["anomaly_mirror"].isChecked():
+            args.append("--use-git-repo-mirror")
 
         self._applying = True
         # Holds the global lock for the duration: this writes the install tree.
@@ -1071,6 +1077,10 @@ class UpdatePage(QWidget):
         finally:  # a stuck busy flag would block every other page
             self.window.set_install_busy(False)
             self._update_button_states()
+        # Stopped at ModDB's Cloudflare check: with the browser's clearance,
+        # Resume update continues it.
+        if cloudflare.is_challenge(output) and ask_cloudflare_clearance(self, output):
+            self._apply()
 
     def _finish_apply(self, rc: int, output: str) -> None:
         self._applying = False

@@ -47,13 +47,22 @@ def norm(path: str | Path) -> str:
 
 
 def link_needed(gamma: str | Path, cache: str | Path) -> bool:
-    """``gamma\\downloads`` is missing and the cache is somewhere else.
+    """``gamma\\downloads`` doesn't lead to the cache yet.
 
-    Anything already there (a folder, a link, even a broken one) is left
-    alone, as the CLI does. A cache that *is* ``gamma\\downloads`` (the old
-    Windows layout) needs no link."""
+    True when it is missing, an empty folder, or a link to another folder
+    or to one that is gone: CLI 1.49+ replaces those with its own symlink,
+    which needs admin rights. A folder with files is left to the CLI, which
+    moves them into the cache. A cache that *is* ``gamma\\downloads`` (the
+    old Windows layout) needs no link."""
     link = Path(gamma).expanduser() / DOWNLOADS
-    return not os.path.lexists(link) and norm(cache) != norm(link)
+    if norm(cache) == norm(link) or not os.path.lexists(link):
+        return norm(cache) != norm(link)
+    if is_link(link):
+        return not link.is_dir() or norm(os.path.realpath(link)) != norm(os.path.realpath(cache))
+    try:
+        return link.is_dir() and not any(link.iterdir())
+    except OSError:
+        return False
 
 
 def make_downloads_link(gamma: str | Path, cache: str | Path) -> bool:
@@ -67,6 +76,14 @@ def make_downloads_link(gamma: str | Path, cache: str | Path) -> bool:
     link = str(Path(gamma).expanduser() / DOWNLOADS)
     target = os.path.abspath(os.path.expanduser(str(cache)))
     import _winapi
+
+    if os.path.lexists(link):
+        try:
+            # A junction, a folder symlink or an empty folder: removes only
+            # the link itself, never what it points to.
+            os.rmdir(link)
+        except OSError:
+            return False
 
     try:
         _winapi.CreateJunction(target, link)

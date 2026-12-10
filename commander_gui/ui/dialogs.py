@@ -502,3 +502,65 @@ def add_buttons(dialog: QDialog, layout, confirm: str, cancel: str = "") -> QPus
     row.addWidget(cancel_button)
     layout.addLayout(row)
     return ok
+
+
+def ask_cloudflare_clearance(parent: QWidget | None, output: str, confirm: str = "") -> bool:
+    """ModDB stopped the CLI at its Cloudflare check: ask for the cookie and
+    User-Agent of a browser that passed it (see cloudflare.py). True when
+    both were given, so the caller can run the command again."""
+    from .. import cloudflare
+    from .common import open_url
+
+    rejected = "rejected the clearance" in (output or "").lower()
+    dialog, layout = _shell(
+        parent,
+        tr("ModDB didn't accept the browser check") if rejected else tr("ModDB wants a browser check"),
+    )
+    _add_text(layout, tr("ModDB put its downloads behind a Cloudflare check. Pass it in your browser, then paste two values from that browser here."))
+    layout.addLayout(_bullets([
+        tr("Open the blocked page in Chrome, Firefox or Safari on this PC and network, and finish the check."),
+        tr("Copy the cf_clearance cookie and the User-Agent from the browser's developer tools (F12)."),
+    ]))
+    if rejected:
+        _add_text(layout, tr("The last cookie was rejected or has expired. Pass the check again and copy the new one."), "warn")
+    links = QHBoxLayout()
+    links.setSpacing(8)
+    url = cloudflare.blocked_url(output)
+    for text, target in ((tr("Open blocked page"), url), (tr("How to copy them"), cloudflare.WIKI_URL)):
+        button = QPushButton(text)
+        button.setMinimumHeight(34)
+        button.setToolTip(target)
+        button.clicked.connect(lambda _c=False, t=target: open_url(t))
+        links.addWidget(button)
+    links.addStretch(1)
+    layout.addLayout(links)
+    cookie = QLineEdit()
+    cookie.setPlaceholderText(tr("cf_clearance cookie"))
+    cookie.setEchoMode(QLineEdit.EchoMode.Password)
+    agent = QLineEdit(cloudflare.env().get("STALKER_GAMMA_USER_AGENT", ""))
+    agent.setPlaceholderText(tr("User-Agent"))
+    for field in (cookie, agent):
+        field.setMinimumHeight(34)
+        layout.addWidget(field)
+    bad_agent = _label(tr("This User-Agent isn't from Chrome, Firefox or Safari on a computer."), "warn")
+    bad_agent.hide()
+    layout.addWidget(bad_agent)
+    _add_text(layout, tr("Kept only until COMMANDER closes. Never saved or written to a log."), "dim")
+    ok = add_buttons(dialog, layout, confirm or tr("Retry with these"))
+
+    def _check(_text: str = "") -> None:
+        text = agent.text().strip()
+        bad_agent.setVisible(bool(text) and not cloudflare.user_agent_ok(text))
+        ok.setEnabled(bool(cookie.text().strip()) and cloudflare.user_agent_ok(text))
+        _fit(layout)
+
+    for field in (cookie, agent):
+        field.textChanged.connect(_check)
+    _check()
+    _frameless(dialog, parent, dialog.reject)
+    _fit(layout)
+    cookie.setFocus()
+    if dialog.exec() != QDialog.DialogCode.Accepted:
+        return False
+    cloudflare.set_clearance(cookie.text(), agent.text())
+    return cloudflare.has_clearance()

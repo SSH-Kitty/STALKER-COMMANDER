@@ -36,11 +36,18 @@ NOT_SHIPPED_BY_GAMMA = frozenset({
 })
 MANIFEST_FILENAME = "gamma-md5.txt"
 
-_ANOMALY_STATUS_RE = re.compile(r"\|\s*(OK|CORRUPT|NOT FOUND)\s*$")
+#: ``anomaly check`` verdicts. CLI 1.47+ adds CHANGED BY GAMMA (matches the
+#: installed Stalker_GAMMA repo), CHANGED BY GAME (fsgame.ltx) and
+#: "UNREADABLE (<error>)" (open in the running game), and prints paths
+#: relative to the Anomaly folder instead of full paths.
+_STATUSES = r"OK|CORRUPT|NOT FOUND|CHANGED BY GAMMA|CHANGED BY GAME|UNREADABLE"
+_ANOMALY_STATUS_RE = re.compile(rf"\|\s*({_STATUSES})(?:\s*\(.*\))?\s*$")
 # Greedy path (callers strip it): the lazy "(.*?)\s*\|" form retried the
 # whitespace run from every position - quadratic on a long blank line, and
 # this runs on every line of every CLI log the Assistant reads.
-_ANOMALY_LINE_RE = re.compile(r"^(?P<path>.*)\|\s*(?P<status>OK|CORRUPT|NOT FOUND)\s*$")
+_ANOMALY_LINE_RE = re.compile(rf"^(?P<path>[^|]*)\|\s*(?P<status>{_STATUSES})(?:\s*\(.*\))?\s*$")
+#: Verdicts that differ from Anomaly's checksum but are expected.
+_EXPECTED_CHANGES = {"CHANGED BY GAMMA": "OK", "CHANGED BY GAME": "OK"}
 
 #: Files GAMMA's own install deliberately overwrites with patched
 #: versions (its replacement engine executables, plus its own
@@ -67,7 +74,9 @@ GAMMA_OVERLAY_FILES = frozenset(
 def anomaly_status(line: str) -> str | None:
     """Extract the status from an ``anomaly check`` output line, if any."""
     match = _ANOMALY_STATUS_RE.search(line.strip())
-    return match.group(1) if match else None
+    if match is None:
+        return None
+    return _EXPECTED_CHANGES.get(match.group(1), match.group(1))
 
 
 def is_expected_gamma_overlay_corrupt(line: str, anomaly_path: str) -> bool:
@@ -86,10 +95,18 @@ def is_expected_gamma_overlay_corrupt(line: str, anomaly_path: str) -> bool:
         return False
     root = str(Path(anomaly_path).expanduser()).replace("\\", "/").rstrip("/") + "/"
     path_text = match.group("path").strip().replace("\\", "/")
-    if not path_text.lower().startswith(root.lower()):
+    if path_text.lower().startswith(root.lower()):
+        rel = path_text[len(root) :]
+    elif _is_absolute(path_text):
         return False
-    rel = path_text[len(root) :]
+    else:
+        rel = path_text  # CLI 1.47+: already relative to the Anomaly folder
     return rel.lower() in GAMMA_OVERLAY_FILES
+
+
+def _is_absolute(path: str) -> bool:
+    """POSIX or Windows (``C:/``) absolute, whatever OS reads the line."""
+    return path.startswith("/") or re.match(r"^[A-Za-z]:/", path) is not None
 
 
 def is_gamma_overlay_corrupt_line(line: str) -> bool:
@@ -101,7 +118,7 @@ def is_gamma_overlay_corrupt_line(line: str) -> bool:
     match = _ANOMALY_LINE_RE.match(line.strip())
     if match is None or match.group("status") != "CORRUPT":
         return False
-    path = match.group("path").strip().replace("\\", "/").lower()
+    path = "/" + match.group("path").strip().replace("\\", "/").lower()
     return any(path.endswith("/" + rel) for rel in GAMMA_OVERLAY_FILES)
 
 
@@ -689,6 +706,14 @@ def build_findings(
             tr("Anomaly files don't match the originals"),
             tr("These files are damaged or were replaced. Repair re-installs Anomaly, then puts GAMMA's own files back on top."),
             differ,
+        )
+    unreadable = _anomaly_paths(lines, "UNREADABLE", anomaly_root)
+    if unreadable:
+        add(
+            "warn",
+            tr("Some Anomaly files couldn't be read"),
+            tr("Close the game and Mod Organizer, then run Verify again."),
+            unreadable,
         )
 
     if gamma_skipped:

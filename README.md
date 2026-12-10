@@ -269,8 +269,9 @@ Everything added since the last stable release, **1.3.1**.
 
 #### Under the hood
 
-- **stalker-gamma-cli 1.36.1 → 1.44.0**: much faster updates (only changed files are extracted), faster unpacking,
-  timestamped update logs, and no more `unzip` or `tar` needed.
+- **stalker-gamma-cli 1.36.1 → 1.50.0**: much faster updates (only changed files are extracted), faster unpacking,
+  timestamped update logs, and no more `unzip` or `tar` needed. Dropped downloads continue where they stopped,
+  ModDB downloads are checked against their MD5, and failed addons are all retried before the install gives up.
 - Downloads without a known size show MB instead of a wrong percentage.
 - Stopping a long job asks first.
 - The AppImage bundles Python 3.12.15.

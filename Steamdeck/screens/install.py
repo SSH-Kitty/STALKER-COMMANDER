@@ -20,7 +20,7 @@ from pathlib import Path
 from PySide6.QtCore import QObject, Signal
 from PySide6.QtWidgets import QGridLayout, QHBoxLayout, QVBoxLayout, QWidget
 
-from commander_gui import gui_settings, modded_exes
+from commander_gui import cloudflare, gui_settings, modded_exes
 from commander_gui.cli_runner import cli_command, cli_resume_args
 from commander_gui.dependencies import check_all_dependencies
 from commander_gui.game_backup import (
@@ -88,6 +88,7 @@ from ..widgets import (
     DeckRow,
     DeckStatusRow,
     DeckToggleRow,
+    cloudflare_overlay,
     deck_button,
     deck_divider,
     deck_label,
@@ -169,6 +170,8 @@ class InstallScreen(DeckScreen):
         self._gamma_installed = False
         self._resuming = False
         self._proton_releases: list[dict] = []
+        self._proton_prefetch_task = None
+        self._proton_prefetched = False
         self._proton_releases_task: BackgroundTask | None = None
         self._proton_task: BackgroundTask | None = None
         self._proton_manage_task: BackgroundTask | None = None
@@ -271,7 +274,7 @@ class InstallScreen(DeckScreen):
         self.preserve_user_row = DeckToggleRow(tr("Preserve user.ltx settings"), True)
         self.preserve_mcm_row = DeckToggleRow(tr("Preserve MCM settings"), True)
         self.offline_row = DeckToggleRow(tr("Offline install (cache only)"), False)
-        self.anomaly_mirror_row = DeckToggleRow(tr("Faster Anomaly download (mirror)"), True)
+        self.anomaly_mirror_row = DeckToggleRow(tr("Faster downloads (mirror)"), True)
         self.offline_row.toggled.connect(lambda _on: self._update_buttons())
         self.offline_archive_row = DeckRow(tr("Offline archive"))
         self.offline_archive_row.activated.connect(self._pick_offline_archive)
@@ -301,6 +304,7 @@ class InstallScreen(DeckScreen):
         # Independent of the active profile - a compatibility tool install
         # is a system-wide action, not something tied to one GAMMA install.
         self._update_proton_button()
+        self._prefetch_proton_releases()
 
         self.verify_card.refresh()
         self.install_switcher.refresh()
@@ -931,6 +935,10 @@ class InstallScreen(DeckScreen):
             self.window.announce_finished(
                 tr("{operation} finished", operation=operation), message
             )
+        elif cloudflare.is_challenge(output) and self._last_operation in ("anomaly", "gamma"):
+            # With the browser's clearance, the same run continues.
+            retry = self._start_anomaly_install if self._last_operation == "anomaly" else self._start_install
+            cloudflare_overlay(self.window, output, retry)
         elif self._last_operation == "anomaly":
             summary, _detail = _install_failure_message(rc, output, None)
             self.window.confirm(
@@ -1075,7 +1083,36 @@ class InstallScreen(DeckScreen):
         if not self._proton_releases:
             self.window.notify(tr("No Proton-GE releases found."), 4000)
             return
+        self._select_newest_proton()
         self._show_proton_picker()
+
+    def _prefetch_proton_releases(self) -> None:
+        """Pre-select the newest Proton-GE, as the desktop Proton Manager
+        does: one quiet GitHub call per session. A failure stays quiet;
+        picking a version fetches again and says what went wrong."""
+        if self._proton_prefetched or self._proton_releases:
+            return
+        self._proton_prefetched = True
+        task = BackgroundTask(fetch_ge_proton_releases, count=100, parent=self)
+        task.result.connect(self._on_proton_prefetched)
+        task.error.connect(lambda _message: setattr(self, "_proton_prefetch_task", None))
+        self._proton_prefetch_task = task
+        task.start()
+
+    def _on_proton_prefetched(self, releases: object) -> None:
+        self._proton_prefetch_task = None
+        if not self._proton_releases:
+            self._proton_releases = list(releases or [])
+        self._select_newest_proton()
+
+    def _select_newest_proton(self) -> None:
+        """The newest release (the list is newest first), unless the player
+        already picked one."""
+        if self._proton_version or not self._proton_releases:
+            return
+        self._proton_version = str(self._proton_releases[0]["tag"])
+        self.proton_row.set_value(self._proton_version)
+        self._update_proton_button()
 
     def _on_proton_releases_error(self, message: str) -> None:
         self._proton_releases_task = None

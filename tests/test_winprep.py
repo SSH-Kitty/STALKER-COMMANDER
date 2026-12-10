@@ -131,14 +131,34 @@ class ResultTest(unittest.TestCase):
 
 
 class LinkTest(unittest.TestCase):
-    def test_existing_folder_or_old_layout_needs_no_link(self):
+    def test_folder_with_files_or_old_layout_needs_no_link(self):
         with tempfile.TemporaryDirectory() as tmp:
             gamma = Path(tmp) / "gamma"
             (gamma / "downloads").mkdir(parents=True)
+            # CLI 1.49+ swaps an empty folder for its admin-only symlink.
+            self.assertTrue(winprep.link_needed(gamma, Path(tmp) / "cache"))
+            (gamma / "downloads" / "mod.7z").write_bytes(b"x")
             self.assertFalse(winprep.link_needed(gamma, Path(tmp) / "cache"))
             shutil.rmtree(gamma / "downloads")
             self.assertTrue(winprep.link_needed(gamma, Path(tmp) / "cache"))
             self.assertFalse(winprep.link_needed(gamma, gamma / "downloads"))
+
+    def test_link_to_another_or_missing_folder_is_replaced(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            gamma, cache, old = Path(tmp) / "gamma", Path(tmp) / "cache", Path(tmp) / "old"
+            gamma.mkdir()
+            cache.mkdir()
+            old.mkdir()
+            try:
+                (gamma / "downloads").symlink_to(old, target_is_directory=True)
+            except OSError:
+                self.skipTest("no symlink rights")
+            self.assertTrue(winprep.link_needed(gamma, cache))
+            old.rmdir()
+            self.assertTrue(winprep.link_needed(gamma, cache))
+            (gamma / "downloads").unlink()
+            (gamma / "downloads").symlink_to(cache, target_is_directory=True)
+            self.assertFalse(winprep.link_needed(gamma, cache))
 
     @unittest.skipUnless(WINDOWS, "junctions are Windows-only")
     def test_junction_is_made_without_admin_and_deleting_gamma_keeps_the_cache(self):

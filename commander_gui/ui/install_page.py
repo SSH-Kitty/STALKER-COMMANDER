@@ -38,7 +38,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from .. import gui_settings, winprep, winruntimes
+from .. import cloudflare, gui_settings, winprep, winruntimes
 from ..cli_runner import cli_command, cli_resume_args
 from ..config import logs_dir
 from ..dependencies import check_all_dependencies
@@ -158,7 +158,7 @@ from .common import (
 )
 from .dashboard import _SEGMENT_TOKENS, _SegmentedBar, _Swatch
 from .dialogs import MessageBox as QMessageBox
-from .dialogs import ProgressDialog, add_close_button, style_window
+from .dialogs import ProgressDialog, add_close_button, ask_cloudflare_clearance, style_window
 from .file_dialog import FileDialog as QFileDialog
 from .multiplayer_page import confirm_singleplayer
 
@@ -262,8 +262,8 @@ _ANOMALY_CHECKBOXES = [
     ),
     (
         "anomaly_mirror",
-        "Faster Anomaly download (mirror)",
-        "Faster download from the GAMMA installer author's mirror. Needs 5 GB free RAM.",
+        "Faster downloads (mirror)",
+        "Anomaly and GAMMA's repos from the installer author's mirror. Needs 5 GB free RAM.",
     ),
 ]
 
@@ -408,8 +408,10 @@ def _full_install_args(
     is already known to genuinely exist (see ``gamma_installed()``), not
     just because Anomaly is present.
 
-    ``--use-anomaly-mirror`` (CLI 1.40+) only matters when the Anomaly
-    archive is downloaded, so an offline install leaves it out.
+    ``--use-anomaly-mirror`` (CLI 1.40+) and ``--use-git-repo-mirror``
+    (1.47+, GAMMA's four git repos as tars when not downloaded yet) only
+    matter for a download, so an offline install leaves them out. Both
+    fall back to ModDB/GitHub by themselves.
     """
     args = ["full-install"]
     if minimal:
@@ -425,7 +427,7 @@ def _full_install_args(
     if offline_archive:
         args += ["--offline-archive-path", offline_archive]
     elif anomaly_mirror:
-        args.append("--use-anomaly-mirror")
+        args += ["--use-anomaly-mirror", "--use-git-repo-mirror"]
     return args
 
 
@@ -511,10 +513,13 @@ _NAMED_LINES = (
 def _anomaly_tally(counts: dict[str, int]) -> str:
     """Log line for an Anomaly check. Plain words: the assistant's log
     analyzer reads the status keywords as real damage reports."""
-    return (
+    text = (
         f"Anomaly: {counts['OK']} files match, {counts['CORRUPT']} differ "
         f"from the originals, {counts['NOT FOUND']} missing"
     )
+    if counts.get("UNREADABLE"):
+        text += f", {counts['UNREADABLE']} could not be read"
+    return text
 
 
 def _remaining_problems(post, presence, repo_owned=()) -> int:
@@ -1151,11 +1156,13 @@ def _repair_install_args() -> list[str]:
 def _anomaly_check_ran(rc: int, output: str, parsed: int) -> bool:
     """Whether ``anomaly check`` ran to the end.
 
-    CLI 1.40+ exits 1 when any file is CORRUPT or NOT FOUND, and GAMMA's
-    own overlay files always are. With status lines printed, exit code 1
-    is that verdict, not a failed check.
+    CLI 1.40+ exits 1 when any file is CORRUPT, NOT FOUND or (1.47+)
+    UNREADABLE. With status lines printed, exit code 1 is that verdict,
+    not a failed check. The per-file lines are left out of the failure
+    scan: "NOT FOUND" matched cli_ok's "not found" marker.
     """
-    return cli_ok(0 if rc == 1 and parsed else rc, output, "")
+    rest = "\n".join(l for l in (output or "").splitlines() if anomaly_status(strip_ansi(l)) is None)
+    return cli_ok(0 if rc == 1 and parsed else rc, rest, "")
 
 
 def _note_md5_redownload(tracked: set[str], event: ProgressEvent) -> str | None:
@@ -1193,16 +1200,14 @@ _NETWORK_FAILURE_MARKERS = (
     "the operation has timed out",
     "timed out",
     "unable to connect to the remote server",
+    # CLI 1.46+: a download that stalls for 60 s
+    "no data was received for",
 )
 
 
-#: stalker-gamma CLI 1.37+ aborts the whole addon batch with this when moddb
-#: serves a Cloudflare "Just a moment..." page instead of the download.
-_CLOUDFLARE_MARKER = "cloudflare challenge detected"
-
-
-def _looks_like_cloudflare_challenge(output: str) -> bool:
-    return _CLOUDFLARE_MARKER in (output or "").lower()
+#: stalker-gamma CLI 1.37+ aborts the whole addon batch when moddb serves a
+#: Cloudflare "Just a moment..." page instead of the download.
+_looks_like_cloudflare_challenge = cloudflare.is_challenge
 
 
 def _looks_like_network_failure(output: str) -> bool:
@@ -1303,25 +1308,29 @@ _BROKEN_ARCHIVE_MARKERS = (
 )
 
 
-def _broken_archive(output: str) -> tuple[str, str] | None:
-    """(Download Path, Url) of the archive the CLI could not unpack because
-
+def _broken_archives(output: str) -> list[tuple[str, str]]:
+    """(Download Path, Url) of each archive the CLI could not unpack because
     the file itself is broken. The CLI reuses any archive already in
     gamma/downloads without checking GitHub-hosted ones, so a cut-off
     download fails the same way on every resume until it is removed.
+
+    CLI 1.46+ retries failed addons itself and then lists every one that
+    still fails ("Install failed! 2 addons failed after retrying:"), so
+    each "Error extracting" block after "Install failed!" is checked.
     """
     text = output or ""
-    start = text.find("Install failed! Error extracting")
+    start = text.find("Install failed!")
     if start < 0:
-        return None
-    block = text[start:]
-    if not any(marker in block.lower() for marker in _BROKEN_ARCHIVE_MARKERS):
-        return None
-    path = re.search(r"^Download Path: (.+?)\s*$", block, re.MULTILINE)
-    url = re.search(r"^Url: (.+?)\s*$", block, re.MULTILINE)
-    if path is None:
-        return None
-    return path.group(1), url.group(1) if url else ""
+        return []
+    found = []
+    for block in text[start:].split("Error extracting")[1:]:
+        if not any(marker in block.lower() for marker in _BROKEN_ARCHIVE_MARKERS):
+            continue
+        path = re.search(r"^\s*Download Path: (.+?)\s*$", block, re.MULTILINE)
+        url = re.search(r"^\s*Url: (.+?)\s*$", block, re.MULTILINE)
+        if path is not None:
+            found.append((path.group(1), url.group(1) if url else ""))
+    return found
 
 
 def _replace_broken_archive(download_path: str, url: str, gamma_dir: str) -> str | None:
@@ -1467,7 +1476,7 @@ class InstallPage(QWidget):
         self._checked_archives: set[str] = set()
         self._verify_runner = None
         self._verify_task = None
-        self._verify_counts = {"OK": 0, "CORRUPT": 0, "NOT FOUND": 0}
+        self._verify_counts = {"OK": 0, "CORRUPT": 0, "NOT FOUND": 0, "UNREADABLE": 0}
         self._anomaly_problem_lines: list[str] = []
         self._verify_anomaly_ok = False
         self._anomaly_checked = False
@@ -3847,34 +3856,47 @@ class InstallPage(QWidget):
         elif not cli_ok(rc, output, ""):
             self.full_progress.status_message(tr("Failed (exit code {rc})", rc=rc))
             self._save_resume_state()
-            broken = _broken_archive(output)
             profile = self.window.settings.active_profile
-            if (
-                broken is not None
-                and profile is not None
-                and broken[0] not in self._replaced_archives
-            ):
-                action = _replace_broken_archive(*broken, profile.gamma)
+            replaced = []
+            broken = _broken_archives(output)
+            for path, url in broken if profile is not None else []:
+                if path in self._replaced_archives:
+                    continue
+                action = _replace_broken_archive(path, url, profile.gamma)
                 if action is not None:
-                    self._replaced_archives.add(broken[0])
-                    name = Path(broken[0]).name
-                    if action == "renamed":
-                        note = tr(
-                            "Using the copy of {name} you downloaded - retrying",
-                            name=name,
-                        )
-                    else:
-                        note = tr(
-                            "{name} was broken - downloading it again", name=name
-                        )
-                    self.window.statusBar().showMessage(note, 8000)
-                    self._start_full_install(
-                        skip_confirm=True,
-                        preserve_user=self._active_preserve_user,
-                        preserve_mcm=self._active_preserve_mcm,
-                        _is_auto_retry=True,
+                    self._replaced_archives.add(path)
+                    replaced.append((Path(path).name, action))
+            if replaced:
+                name, action = replaced[0]
+                if len(replaced) > 1:
+                    note = tr(
+                        "{count} broken downloads removed - downloading them again",
+                        count=len(replaced),
                     )
-                    return
+                elif action == "renamed":
+                    note = tr(
+                        "Using the copy of {name} you downloaded - retrying",
+                        name=name,
+                    )
+                else:
+                    note = tr("{name} was broken - downloading it again", name=name)
+                self.window.statusBar().showMessage(note, 8000)
+                self._start_full_install(
+                    skip_confirm=True,
+                    preserve_user=self._active_preserve_user,
+                    preserve_mcm=self._active_preserve_mcm,
+                    _is_auto_retry=True,
+                )
+                return
+            if cloudflare.is_challenge(output) and ask_cloudflare_clearance(self, output):
+                # The run that stopped left resume.txt: this continues it.
+                self._start_full_install(
+                    skip_confirm=True,
+                    preserve_user=self._active_preserve_user,
+                    preserve_mcm=self._active_preserve_mcm,
+                    _is_auto_retry=True,
+                )
+                return
             if _should_auto_retry(
                 self.checkboxes["auto_retry_large_files"].isChecked(),
                 self._auto_retry_count,
@@ -3912,7 +3934,9 @@ class InstallPage(QWidget):
                     + "\n\n"
                     + hint
                 )
-            if broken is not None and broken[0] in self._replaced_archives:
+            still = [b for b in broken if b[0] in self._replaced_archives]
+            if still:
+                broken = still[0]
                 hint = tr(
                     "{name} is still broken after downloading it again - GitHub may be "
                     "cutting the download off. Download it yourself from {url} and save "
@@ -4507,6 +4531,10 @@ class InstallPage(QWidget):
         choice (a Reinstall Anomaly sets both itself, not from the step's
         boxes)."""
         failure, self._anomaly_failure = self._anomaly_failure, None
+        if failure is not None and cloudflare.is_challenge(failure[1]):
+            if ask_cloudflare_clearance(self, failure[1]):
+                self._retry_anomaly(chain, preserve)
+                return
         if failure is not None:
             summary, detail = _install_failure_message(
                 failure[0], failure[1], None
@@ -4530,11 +4558,14 @@ class InstallPage(QWidget):
         box.setDefaultButton(retry)
         box.exec()
         if box.clickedButton() is retry:
-            self._auto_chain = chain
-            self._chain_preserve = preserve if chain else None
-            self._auto_cancelled = False
-            self._verify_anomaly_after_install = self._wants_anomaly_only_check()
-            self._start_anomaly_install(skip_confirm=True, respect_options=False)
+            self._retry_anomaly(chain, preserve)
+
+    def _retry_anomaly(self, chain: bool, preserve: bool | None) -> None:
+        self._auto_chain = chain
+        self._chain_preserve = preserve if chain else None
+        self._auto_cancelled = False
+        self._verify_anomaly_after_install = self._wants_anomaly_only_check()
+        self._start_anomaly_install(skip_confirm=True, respect_options=False)
 
     def _finish_anomaly_sequence(self, cancelled: bool, install_ok: bool) -> None:
         """Deliver the final outcome of an Anomaly install (and its
@@ -4631,7 +4662,7 @@ class InstallPage(QWidget):
                 tr("Create or pick a profile on the Profiles page first."),
             )
             return
-        self._verify_counts = {"OK": 0, "CORRUPT": 0, "NOT FOUND": 0}
+        self._verify_counts = {"OK": 0, "CORRUPT": 0, "NOT FOUND": 0, "UNREADABLE": 0}
         self._anomaly_problem_lines: list[str] = []
         self._verify_anomaly_ok = False
         self._anomaly_checked = False
@@ -4708,7 +4739,7 @@ class InstallPage(QWidget):
         if status is not None:
             if status in self._verify_counts:
                 self._verify_counts[status] += 1
-            if status in ("CORRUPT", "NOT FOUND"):
+            if status in ("CORRUPT", "NOT FOUND", "UNREADABLE"):
                 self._anomaly_problem_lines.append(strip_ansi(line).strip())
             seen = sum(self._verify_counts.values())
             if seen and seen % 20 == 0:
@@ -4728,7 +4759,7 @@ class InstallPage(QWidget):
             return
         counts = self._verify_counts
         self.verify_progress.log.append_line("")
-        parsed = counts["OK"] + counts["CORRUPT"] + counts["NOT FOUND"]
+        parsed = sum(counts.values())
         # The CLI exits 0 on some failures, so trust it only when no failure
         # markers appear and at least one status line was actually parsed.
         # Anything else is "could not be checked" - never a pass.
@@ -5104,7 +5135,14 @@ class InstallPage(QWidget):
             )
         details = repair_preview(
             self._repair_plan if gamma_repairable else None,
-            getattr(self, "_anomaly_problem_lines", []) if anomaly_needs_repair else [],
+            # Unreadable files (open in the game) aren't reinstalled.
+            [
+                line
+                for line in getattr(self, "_anomaly_problem_lines", [])
+                if anomaly_status(line) != "UNREADABLE"
+            ]
+            if anomaly_needs_repair
+            else [],
             self._repo_check.broken if repo_repairable else (),
         )
         return "\n\n".join(sections), details
@@ -5239,7 +5277,7 @@ class InstallPage(QWidget):
             else f"Anomaly repair failed (exit code {rc})."
         )
         # One bounded re-check so the verdict reflects reality.
-        self._verify_counts = {"OK": 0, "CORRUPT": 0, "NOT FOUND": 0}
+        self._verify_counts = {"OK": 0, "CORRUPT": 0, "NOT FOUND": 0, "UNREADABLE": 0}
         self._anomaly_problem_lines: list[str] = []
         self._anomaly_recheck_done = True
         self._verify_phase_busy(tr("Re-checking Anomaly files"))
@@ -5702,7 +5740,9 @@ class InstallPage(QWidget):
                 "Restoring mods that were set aside"
             )
             restore_note = self._restore_all_quarantined()
-            if _looks_like_cloudflare_challenge(output):
+            if _looks_like_cloudflare_challenge(output) and ask_cloudflare_clearance(self, output, tr("Save")):
+                reason = tr("The browser check is saved until COMMANDER closes. Run Verify Integrity again to repair.")
+            elif _looks_like_cloudflare_challenge(output):
                 reason = tr("moddb blocked the download with a Cloudflare challenge. Retrying from the same connection usually fails again - switch to a VPN in another country, or wait a while, then run the install again.")
             elif _looks_like_network_failure(output):
                 reason = tr("This looks like a temporary GitHub or network problem, not an issue with your setup - the download or connection was interrupted partway through.")
@@ -6004,6 +6044,10 @@ class InstallPage(QWidget):
             tiles["anomaly"].set_state("problem", "-", tr("Couldn't be checked"))
         elif bad:
             tiles["anomaly"].set_state("problem", f"{bad:,}", tr("files need repair"))
+        elif counts.get("UNREADABLE"):
+            tiles["anomaly"].set_state(
+                "problem", f"{counts['UNREADABLE']:,}", tr("files couldn't be read")
+            )
         else:
             tiles["anomaly"].set_state(
                 "ok", f"{counts['OK']:,}", tr("files match the originals")
