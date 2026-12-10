@@ -17,6 +17,7 @@ from pathlib import Path
 
 from PySide6.QtCore import QObject, Signal, Slot
 
+from . import cloudflare
 from .config import (
     _LD_PRELOAD_NOISE_RE,  # noqa: F401 - re-exported for existing importers
     _query_environment,
@@ -24,7 +25,6 @@ from .config import (
     child_environment,
     cli_binary_path,
 )
-from . import cloudflare
 from .launcher import _terminate_process_group as _terminate_group
 
 if os.name == "nt":

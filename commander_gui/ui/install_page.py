@@ -158,7 +158,12 @@ from .common import (
 )
 from .dashboard import _SEGMENT_TOKENS, _SegmentedBar, _Swatch
 from .dialogs import MessageBox as QMessageBox
-from .dialogs import ProgressDialog, add_close_button, ask_cloudflare_clearance, style_window
+from .dialogs import (
+    ProgressDialog,
+    add_close_button,
+    ask_cloudflare_clearance,
+    style_window,
+)
 from .file_dialog import FileDialog as QFileDialog
 from .multiplayer_page import confirm_singleplayer
 
@@ -4531,10 +4536,13 @@ class InstallPage(QWidget):
         choice (a Reinstall Anomaly sets both itself, not from the step's
         boxes)."""
         failure, self._anomaly_failure = self._anomaly_failure, None
-        if failure is not None and cloudflare.is_challenge(failure[1]):
-            if ask_cloudflare_clearance(self, failure[1]):
-                self._retry_anomaly(chain, preserve)
-                return
+        if (
+            failure is not None
+            and cloudflare.is_challenge(failure[1])
+            and ask_cloudflare_clearance(self, failure[1])
+        ):
+            self._retry_anomaly(chain, preserve)
+            return
         if failure is not None:
             summary, detail = _install_failure_message(
                 failure[0], failure[1], None
