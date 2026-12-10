@@ -319,9 +319,19 @@ class UpdateNotificationTest(unittest.TestCase):
             self.assertEqual(notify.call_count, 1)
             window._on_scheduled_update_checked(SimpleNamespace(update_available=True, latest="931"))
             self.assertEqual(notify.call_count, 2)
+            # Same build marker, new addon changes (GAMMA 0.9.5.1 kept 920).
+            diff = SimpleNamespace(status="Added", text="500- Prone Fix - Dorns", detail="")
+            window._on_scheduled_update_checked(
+                SimpleNamespace(update_available=True, latest="931", diffs=[diff])
+            )
+            self.assertEqual(notify.call_count, 3)
+            window._on_scheduled_update_checked(
+                SimpleNamespace(update_available=True, latest="931", diffs=[diff])
+            )
+            self.assertEqual(notify.call_count, 3)
             gui_settings.save_gui_settings(update_notifications=False)
             window._on_scheduled_update_checked(SimpleNamespace(update_available=True, latest="932"))
-            self.assertEqual(notify.call_count, 2)
+            self.assertEqual(notify.call_count, 3)
 
     def test_commander_update_is_notified_once_per_tag(self):
         with (

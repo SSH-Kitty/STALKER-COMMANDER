@@ -919,12 +919,19 @@ def check_updates(profile) -> UpdateStatus:
     # Patchnotes.md fetch didn't yield a match.
     status.patchnotes = fetch_latest_patchnotes(profile)
     status.latest_human = _version_from_patchnotes_or_readme(profile, status.patchnotes)
-    # The human label is only reliable for the latest release; an installed
-    # build that is not current keeps its bare build number instead.
-    if status.installed and status.latest and status.installed == status.latest:
-        status.installed_human = status.latest_human
     if not list_failed:
         status.diffs = diff_records(local, remote)
+    # The human label is only reliable for the latest release; an installed
+    # build that is not current keeps its bare build number instead. The
+    # build marker is not always bumped (0.9.5.1 kept 0.9.5's 920), so
+    # pending addon changes also mean the install is not that release yet.
+    if (
+        status.installed
+        and status.latest
+        and status.installed == status.latest
+        and not status.diffs
+    ):
+        status.installed_human = status.latest_human
     if not status.error and not status.latest and not status.diffs:
         status.error = tr(
             "Could not fetch the latest GAMMA version marker; the addon list "

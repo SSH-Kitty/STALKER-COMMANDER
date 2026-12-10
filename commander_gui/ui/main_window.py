@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import itertools
 import os
 import time
@@ -549,8 +550,14 @@ class MainWindow(QMainWindow):
         if not getattr(status, "update_available", False):
             return
         # Once per GAMMA version: the daily check used to repeat the same
-        # notification every day until the update was installed.
+        # notification every day until the update was installed. The build
+        # marker is not always bumped (0.9.5.1 kept 0.9.5's 920), so the
+        # pending addon changes are part of the key.
         latest = str(getattr(status, "latest", "") or "")
+        diffs = getattr(status, "diffs", None)
+        if isinstance(diffs, list) and diffs:
+            changes = "\n".join(sorted(f"{d.status}\t{d.text}\t{d.detail}" for d in diffs))
+            latest += ":" + hashlib.sha1(changes.encode(), usedforsecurity=False).hexdigest()[:12]
         state = gui_settings.load_gui_settings()
         if not state.get("update_notifications", True):
             return
