@@ -11,7 +11,7 @@ import platform
 import re
 import subprocess
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from . import __version_label__
@@ -260,7 +260,7 @@ def system_snapshot() -> list[str]:
 
 def _system_info() -> str:
     lines = [
-        f"Date: {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M:%S UTC')}",
+        f"Date: {datetime.now(UTC).strftime('%Y-%m-%d %H:%M:%S UTC')}",
         *system_snapshot(),
         f"Executable: {sys.executable}",
         f"Frozen: {getattr(sys, 'frozen', False)}",

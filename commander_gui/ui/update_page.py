@@ -16,7 +16,7 @@ import os
 import re
 import shutil
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from PySide6.QtCore import Qt
@@ -131,7 +131,7 @@ def _notes_markdown(body: str) -> str:
 
 def _format_relative_time(checked_at: datetime) -> str:
     """Render a UTC datetime as "just now"/"5 minutes ago"/"1 day ago"/etc."""
-    seconds = (datetime.now(timezone.utc) - checked_at).total_seconds()
+    seconds = (datetime.now(UTC) - checked_at).total_seconds()
     if seconds < 60:
         return tr("just now")
     minutes = int(seconds // 60)
@@ -551,7 +551,7 @@ class UpdatePage(QWidget):
             self.undo_hint.setText(tr("Nothing to undo yet."))
         else:
             try:
-                saved = datetime.fromtimestamp(snapshot.stat().st_mtime, timezone.utc)
+                saved = datetime.fromtimestamp(snapshot.stat().st_mtime, UTC)
                 self.undo_hint.setText(tr("Saved {when}", when=_format_relative_time(saved)))
             except OSError:
                 self.undo_hint.setText("")
@@ -916,7 +916,7 @@ class UpdatePage(QWidget):
             # and came back or pressed the button themselves.
             self._check()
             return
-        self._last_checked_at = datetime.now(timezone.utc)
+        self._last_checked_at = datetime.now(UTC)
         self.last_checked_label.setText(
             tr("Last checked: {when}", when=_format_relative_time(self._last_checked_at))
         )

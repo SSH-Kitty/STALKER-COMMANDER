@@ -7,7 +7,7 @@ import platform
 import shutil
 import subprocess
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from PySide6.QtCore import Qt, QTimer
@@ -834,7 +834,7 @@ class SystemCheckPage(QWidget):
         except (KeyError, TypeError, ValueError) as exc:
             self.summary.setText(tr("System check display failed: {exc}", exc=exc))
             self.last_checked_label.setText(
-                tr("Last checked: {arg}", arg=datetime.now(tz=timezone.utc).astimezone().strftime('%H:%M:%S'))
+                tr("Last checked: {arg}", arg=datetime.now(tz=UTC).astimezone().strftime('%H:%M:%S'))
             )
             return
         self.summary.setText(
@@ -843,7 +843,7 @@ class SystemCheckPage(QWidget):
             else tr("Install the missing requirements, then refresh checks.")
         )
         self.last_checked_label.setText(
-            tr("Last checked: {arg}", arg=datetime.now(tz=timezone.utc).astimezone().strftime('%H:%M:%S'))
+            tr("Last checked: {arg}", arg=datetime.now(tz=UTC).astimezone().strftime('%H:%M:%S'))
         )
         self._last_check_ts = time.monotonic()
         self._refresh_override_values()
@@ -1088,5 +1088,5 @@ class SystemCheckPage(QWidget):
         self._add_row(first_section, "System check", message, "missing", "")
         self.summary.setText(tr("System check failed: {message}", message=message))
         self.last_checked_label.setText(
-            tr("Last checked: {arg}", arg=datetime.now(tz=timezone.utc).astimezone().strftime('%H:%M:%S'))
+            tr("Last checked: {arg}", arg=datetime.now(tz=UTC).astimezone().strftime('%H:%M:%S'))
         )

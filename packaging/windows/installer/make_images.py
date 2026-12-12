@@ -22,7 +22,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
-from commander_gui import __version_label__ as VERSION  # noqa: I001 - needs ROOT on sys.path first
+from commander_gui import __version_label__ as VERSION
 
 ART = ROOT / "commander_gui" / "assets" / "commander_artwork"
 FONT = ROOT / "commander_gui" / "fonts" / "Exo2-Variable.ttf"

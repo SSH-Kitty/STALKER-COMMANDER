@@ -435,7 +435,6 @@ class OverlayTests(unittest.TestCase):
     def test_umbriel_rule_and_socket_move(self):
         import socket
         import threading
-
         import tomllib
 
         from commander_gui.ui import graphics_window

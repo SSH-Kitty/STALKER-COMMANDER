@@ -11,7 +11,7 @@ interface.
 from __future__ import annotations
 
 import re
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QApplication, QVBoxLayout, QWidget
@@ -242,7 +242,7 @@ class UpdateScreen(DeckScreen):
             self.undo_row.set_value(tr("Nothing to undo yet."))
             return
         try:
-            saved = datetime.fromtimestamp(snapshot.stat().st_mtime, timezone.utc)
+            saved = datetime.fromtimestamp(snapshot.stat().st_mtime, UTC)
         except OSError:
             self.undo_row.set_value("")
             return

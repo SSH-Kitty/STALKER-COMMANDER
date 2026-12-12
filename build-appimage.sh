@@ -31,9 +31,9 @@ PY_PLATFORM=manylinux_2_28_x86_64
 # already sitting in the wheel cache - must fail the build. Essentials has
 # QtCore/QtGui/QtWidgets; Addons has QtMultimedia. Bump versions and hashes
 # together (hashes from https://pypi.org/pypi/<package>/<version>/json).
-QT_REQUIREMENTS='PySide6-Essentials==6.11.1 --hash=sha256:e3ef7027b41e4e55fadb56e3b3257dc8ee92154b639fe67fc4c8e05e9d976c60
-PySide6-Addons==6.11.1 --hash=sha256:8e6c65fbd73a512d6f72cda8d8277444a85a34dc99dd1dae9c21d35b8671bb1f
-shiboken6==6.11.1 --hash=sha256:9a8bccfafc8805254cabcfa1edfaf55cd52889f4998c91ad0d9a4433fb1bcdbe'
+QT_REQUIREMENTS='PySide6-Essentials==6.12.1 --hash=sha256:a00502f8690532b30eb5a40fc2b9268cb43448c668030812f29b542c09f5cec2
+PySide6-Addons==6.12.1 --hash=sha256:c6a0f5f9a0b20ee3e90f0213ad91502d42d7537e462aa4f60b5ea4cd0c71acd3
+shiboken6==6.12.1 --hash=sha256:d03e14ac31e1c14929ac3962120000165a14d87ffef518c6b06457786c1b6f03'
 APP_NAME="STALKER-GAMMA-COMMANDER"
 APP_TITLE="STALKER GAMMA Commander"
 APP_ID="stalker-gamma-commander"

@@ -18,7 +18,7 @@ else in Deck Mode reports it.
 from __future__ import annotations
 
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from PySide6.QtCore import Qt
@@ -242,7 +242,7 @@ class DashboardScreen(DeckScreen):
     def _render_history(self, profile) -> None:
         def ago(path) -> str:
             try:
-                return _format_relative_time(datetime.fromtimestamp(path.stat().st_mtime, timezone.utc))
+                return _format_relative_time(datetime.fromtimestamp(path.stat().st_mtime, UTC))
             except (OSError, AttributeError):
                 return tr("Unknown")
 

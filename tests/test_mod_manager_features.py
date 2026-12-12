@@ -144,7 +144,7 @@ class RealDropEventTest(_Page):
         mime.setUrls([QUrl.fromLocalFile(str(archive))])
         viewport = page.tree
         enter = QDragEnterEvent(
-            QPointF(5, 5).toPoint(), Qt.DropAction.CopyAction, mime,
+            QPointF(5, 5), Qt.DropAction.CopyAction, mime,
             Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier,
         )
         viewport.dragEnterEvent(enter)

@@ -12,6 +12,7 @@ import threading
 import time
 import unittest
 import urllib.request
+from datetime import UTC
 from pathlib import Path
 from typing import ClassVar
 from unittest.mock import Mock, patch
@@ -2577,7 +2578,7 @@ class RegressionTests(unittest.TestCase):
 
     def test_log_dump_archives_logs_and_skips_noise(self):
         import zipfile
-        from datetime import datetime, timezone
+        from datetime import datetime
 
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -2600,7 +2601,7 @@ class RegressionTests(unittest.TestCase):
                 root / "out",
                 {"commander": commander, "anomaly": anomaly},
                 extra_texts={"diagnostics.txt": "system info"},
-                now=datetime(2026, 8, 23, 14, 37, tzinfo=timezone.utc),
+                now=datetime(2026, 8, 23, 14, 37, tzinfo=UTC),
                 per_file_cap=50,
             )
 
@@ -2646,7 +2647,7 @@ class RegressionTests(unittest.TestCase):
         self.assertNotIn(str(home), crash)
 
     def test_log_dump_name_suffixes_on_collision(self):
-        from datetime import datetime, timezone
+        from datetime import datetime
 
         with tempfile.TemporaryDirectory() as tmp:
             dest = Path(tmp)
@@ -2656,12 +2657,12 @@ class RegressionTests(unittest.TestCase):
             first, _ = build_log_dump(
                 dest,
                 {"commander": src},
-                now=datetime(2026, 8, 23, 14, 37, tzinfo=timezone.utc),
+                now=datetime(2026, 8, 23, 14, 37, tzinfo=UTC),
             )
             second, _ = build_log_dump(
                 dest,
                 {"commander": src},
-                now=datetime(2026, 8, 23, 14, 37, tzinfo=timezone.utc),
+                now=datetime(2026, 8, 23, 14, 37, tzinfo=UTC),
             )
         self.assertEqual(first.name, "commander-log-dump-20260823-143700.zip")
         self.assertEqual(second.name, "commander-log-dump-20260823-143700-2.zip")

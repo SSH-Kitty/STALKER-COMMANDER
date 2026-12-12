@@ -17,6 +17,9 @@ permissions:
 
 jobs:
   mirror:
+    # Dependabot runs get no repo secrets, so GITLAB_TOKEN is empty and the
+    # push fails. Its branches are throwaway anyway.
+    if: github.actor != 'dependabot[bot]'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0

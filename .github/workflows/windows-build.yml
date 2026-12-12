@@ -19,7 +19,7 @@ permissions:
 
 env:
   # One Qt for the tests and the build: the version the suite passes on.
-  PYSIDE6_VERSION: "6.11.2"
+  PYSIDE6_VERSION: "6.12.1"
   PYINSTALLER_VERSION: "6.11.1"
   INNOSETUP_VERSION: "6.7.0"
 

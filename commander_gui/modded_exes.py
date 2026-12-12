@@ -31,7 +31,7 @@ import shutil
 import struct
 import tempfile
 import urllib.request
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from threading import Event
 
@@ -120,7 +120,7 @@ def build_date(anomaly: str | Path) -> str | None:
         stamp = struct.unpack_from("<I", head, offset + 8)[0]
     except (OSError, struct.error):
         return None
-    return datetime.fromtimestamp(stamp, timezone.utc).date().isoformat()
+    return datetime.fromtimestamp(stamp, UTC).date().isoformat()
 
 
 def at_least(anomaly: str | Path, tag: str) -> bool:

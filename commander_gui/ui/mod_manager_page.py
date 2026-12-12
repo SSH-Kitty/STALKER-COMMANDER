@@ -11,7 +11,7 @@ import shutil
 import time
 import uuid
 import zipfile
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from PySide6.QtCore import (
@@ -1432,7 +1432,7 @@ class ModManagerPage(QWidget):
         if bak.is_file():
             # Shown to the user, so render in their local timezone explicitly.
             stamp = (
-                datetime.fromtimestamp(bak.stat().st_mtime, tz=timezone.utc)
+                datetime.fromtimestamp(bak.stat().st_mtime, tz=UTC)
                 .astimezone()
                 .strftime("%Y-%m-%d %H:%M")
             )

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import os
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from PySide6.QtCore import QEvent, QRectF, QSize, Qt, QTimer
@@ -1574,7 +1574,7 @@ class DashboardPage(QWidget):
         def ago(path) -> str | None:
             try:
                 return _format_relative_time(
-                    datetime.fromtimestamp(path.stat().st_mtime, timezone.utc)
+                    datetime.fromtimestamp(path.stat().st_mtime, UTC)
                 )
             except (OSError, AttributeError):
                 return None

@@ -29,7 +29,7 @@ import re
 import subprocess
 import time
 from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 #: Image names (lower case, prefixes) whose crashes belong in a dump.
@@ -139,7 +139,7 @@ def read_report(path: Path) -> str:
 
 def _filetime(value: str) -> str:
     try:
-        stamp = datetime(1601, 1, 1, tzinfo=timezone.utc) + timedelta(microseconds=int(value) // 10)
+        stamp = datetime(1601, 1, 1, tzinfo=UTC) + timedelta(microseconds=int(value) // 10)
     except (ValueError, OverflowError):
         return "?"
     return stamp.strftime("%Y-%m-%d %H:%M")
