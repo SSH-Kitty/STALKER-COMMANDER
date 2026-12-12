@@ -41,8 +41,12 @@ class GameSplashTests(unittest.TestCase):
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
         )
         self.addCleanup(process.kill)
-        time.sleep(1.5)
-        (logs / "xray_test.log").write_bytes(MARKERS[0])
+        # The splash skips logs from before it started, and starting it can
+        # take seconds on a slow CI runner: keep writing until it sees one.
+        deadline = time.monotonic() + 20
+        while process.poll() is None and time.monotonic() < deadline:
+            (logs / "xray_test.log").write_bytes(MARKERS[0])
+            time.sleep(0.5)
         self.assertEqual(process.wait(timeout=10), 0)
 
     def test_flag_rides_on_the_real_command_line_after_saved_arguments(self):

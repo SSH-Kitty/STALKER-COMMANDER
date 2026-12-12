@@ -14,7 +14,7 @@ from collections.abc import Mapping
 from html import escape
 from math import isfinite
 from numbers import Real
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import (
@@ -857,9 +857,10 @@ def set_prefix(kind: str, folder: str) -> None:
     """Save *folder* as runner *kind*'s prefix ("" = the runner's default).
     Settings and Deck Mode's Settings pick it; Use the default Wine prefix
     clears it."""
-    if folder and kind.startswith("proton:") and Path(folder).name == "pfx":
-        # Steam Proton wants the compat-data folder that holds pfx.
-        folder = str(Path(folder).parent)
+    if folder and kind.startswith("proton:") and PurePosixPath(folder).name == "pfx":
+        # Steam Proton wants the compat-data folder that holds pfx (a Linux
+        # path: Path would turn it into backslashes on Windows).
+        folder = str(PurePosixPath(folder).parent)
     prefixes = dict(gui_settings.load_gui_settings().get("prefixes") or {})
     # An empty entry, not a removed one: with no prefixes map at all the
     # old single wine_prefix setting would be used again.
