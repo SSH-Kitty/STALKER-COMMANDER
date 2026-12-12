@@ -150,6 +150,13 @@ class AssistantLauncherTests(unittest.TestCase):
         self.assertEqual(command[-1], str(archive.resolve()))
         self.assertEqual(command[1:3], ["-m", "assistant"])
 
+    def test_quitting_commander_closes_the_assistant_it_opened(self):
+        process = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(30)"])
+        assistant_launcher._assistant_processes[:] = [process]
+        assistant_launcher.close_assistant()
+        self.assertIsNotNone(process.wait(timeout=5))
+        self.assertEqual(assistant_launcher._assistant_processes, [])
+
 
 class RegressionTests(unittest.TestCase):
     @classmethod

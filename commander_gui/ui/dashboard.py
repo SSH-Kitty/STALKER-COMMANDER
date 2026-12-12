@@ -71,6 +71,7 @@ from .deck_icon import deck_icon
 from .deck_switch import switch_mode
 from .dialogs import MessageBox as QMessageBox
 from .mod_manager_page import _query_mo2_profiles
+from .reflow import ElidedLabel as _ElidedLabel
 
 #: Below this much free space the drive meter turns to the warning colour:
 #: a GAMMA update alone can download tens of GB.
@@ -121,33 +122,6 @@ def _short_path(text: str) -> str:
 
 #: How long a GAMMA update check is shown again on a visit before a new one.
 _UPDATE_CHECK_TTL_S = 600
-
-
-class _ElidedLabel(QLabel):
-    """A one-line label that cuts long text in the middle instead of
-    widening its card."""
-
-    def __init__(self, text: str = "") -> None:
-        super().__init__()
-        self._full = text
-        self.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
-        self.setMinimumWidth(40)
-        self.setText(text)
-
-    def setText(self, text: str) -> None:
-        self._full = text
-        self._elide()
-
-    def resizeEvent(self, event) -> None:
-        super().resizeEvent(event)
-        self._elide()
-
-    def _elide(self) -> None:
-        super().setText(
-            self.fontMetrics().elidedText(
-                self._full, Qt.TextElideMode.ElideMiddle, max(self.width(), 40)
-            )
-        )
 
 
 class _FocusClickGuard:

@@ -134,6 +134,8 @@ class DumpFile:
     size: int
     is_text: bool
     text: str | None = None
+    #: The entry's name inside the ZIP, for reading it again later.
+    zip_name: str = ""
 
     @property
     def lines(self) -> list[str]:
@@ -198,6 +200,7 @@ class DumpArchive:
                     short_name=arcname.split("/", 1)[-1],
                     size=info.file_size,
                     is_text=is_text,
+                    zip_name=info.filename,
                 )
                 if is_text:
                     # A zip entry's declared file_size is attacker-controlled
@@ -254,6 +257,26 @@ class DumpArchive:
             raise DumpError(tr("Could not read {name}: {error}", name=resolved.name, error=exc)) from exc
         finally:
             zf.close()
+
+    def read_text(self, entry: DumpFile, limit: int = 8_000_000) -> tuple[str, int]:
+        """Read one text entry again (the analysis frees the text).
+
+        Returns ``(text, skipped_lines)``: past *limit* characters only the
+        end of the file is kept, where a crash is written. Raises
+        :class:`DumpError`.
+        """
+        try:
+            with zipfile.ZipFile(self.path) as zf, zf.open(entry.zip_name) as fh:
+                raw = fh.read(MAX_TEXT_BYTES + 1)
+        except _ZIP_READ_ERRORS as exc:
+            raise DumpError(
+                tr("Could not read {name}: {error}", name=entry.arcname, error=exc)
+            ) from exc
+        text = _ANSI_RE.sub("", raw[:MAX_TEXT_BYTES].decode("utf-8", errors="replace"))
+        if len(text) <= limit:
+            return text, 0
+        cut = text.find("\n", len(text) - limit) + 1
+        return text[cut:], text.count("\n", 0, cut)
 
     def looks_like_dump(self) -> bool:
         """True when the layout matches COMMANDER's dump format."""

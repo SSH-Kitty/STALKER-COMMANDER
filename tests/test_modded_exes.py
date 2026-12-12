@@ -413,3 +413,101 @@ def test_releases_for_another_engine_do_not_break_the_picked_one():
         assert card._list_task is started[1]
         card.engine.setCurrentIndex(1)
         assert len(started) == 2
+
+
+def _quark(tmp: Path) -> Path:
+    """Quark's release layout: exes at the top, gamedata loose."""
+    path = tmp / "AnomalyDX11AVX.zip"
+    with zipfile.ZipFile(path, "w") as zf:
+        for name in ("AnomalyDX11AVX.exe", "AnomalyDX11AVX.pdb", "nvngx_dlss.dll"):
+            zf.writestr(name, "quark")
+        for name in ("configs/axr_options.ltx", "scripts/q.script", "levels/l02/level.snd_env", "textures/t.dds"):
+            zf.writestr(f"gamedata/{name}", "quark")
+    return path
+
+
+class QuarkTest(unittest.TestCase):
+    def test_install_keeps_settings_and_restore_puts_everything_back(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            anomaly = tmp / "anomaly"
+            _gamma_anomaly(anomaly)
+            before = _tree(anomaly)
+            _write(anomaly / "appdata/shaders_cache/r4/a.ps", "old")
+
+            exes.install(_quark(tmp), anomaly, "Quark 1.5.3")
+
+            tree = _tree(anomaly)
+            self.assertEqual(exes.installed_engine(anomaly), exes.QUARK)
+            for name in ("bin/AnomalyDX11AVX.exe", "bin/AnomalyDX11AVX.pdb", "bin/nvngx_dlss.dll",
+                         "gamedata/scripts/q.script", "gamedata/levels/l02/level.snd_env", "gamedata/textures/t.dds"):
+                self.assertEqual(tree[name], "quark", name)
+            self.assertEqual(tree["gamedata/configs/axr_options.ltx"], "player")
+            self.assertEqual(tree["bin/AnomalyDX11.exe"], "gamma")
+            self.assertNotIn("gamedata/scripts/class_registrator_modded_exes.script", tree)
+            self.assertFalse((anomaly / "appdata/shaders_cache").exists())
+            self.assertFalse(exes.runs_installed_engine(anomaly, "C:/a/bin/AnomalyDX11.exe"))
+            self.assertTrue(exes.runs_installed_engine(anomaly, "C:/a/bin/AnomalyDX11AVX.exe"))
+
+            exes.restore_original(anomaly)
+            self.assertEqual(_tree(anomaly), before)
+
+    def test_gamma_update_keeps_or_drops_quark_gamedata(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            anomaly = tmp / "anomaly"
+            _gamma_anomaly(anomaly)
+            exes.install(_quark(tmp), anomaly, "Quark 1.5.3")
+            installed = _tree(anomaly)
+            # The update copies GAMMA's loose gamedata back over Quark's.
+            _write(anomaly / "gamedata/scripts/class_registrator_modded_exes.script", "gamma")
+            _write(anomaly / "gamedata/textures/t.dds", "gamma")
+            (anomaly / "gamedata/scripts/q.script").unlink()
+
+            exes.after_gamma_update(anomaly, kept_exes=True)
+            self.assertEqual(_tree(anomaly), installed)
+
+            exes.after_gamma_update(anomaly, kept_exes=False)
+            tree = _tree(anomaly)
+            self.assertNotIn("bin/nvngx_dlss.dll", tree)
+            self.assertNotIn("gamedata/levels/l02/level.snd_env", tree)
+            self.assertIsNone(exes.load_state(anomaly))
+
+    def test_coop_will_not_switch_on_over_quark(self):
+        import json
+
+        from commander_gui import coop
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            anomaly = tmp / "anomaly"
+            _gamma_anomaly(anomaly)
+            exes.install(_quark(tmp), anomaly, "Quark 1.5.3")
+            _write(anomaly / "commander-coop/state.json", json.dumps({
+                "active": False, "kind": coop.KIND_ANOMALY, "files": {}, "originals": [],
+            }))
+            with self.assertRaises(coop.CoopError):
+                coop.switch_to_coop(anomaly, "", "")
+
+    def test_old_records_with_bare_bin_names_still_restore(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            anomaly = tmp / "anomaly"
+            _gamma_anomaly(anomaly)
+            before = _tree(anomaly)
+            exes.install(_next_ray(tmp), anomaly, "neXt-Ray 0.2.2")
+            state = exes.load_state(anomaly)
+            state["added"] = ["AnomalyDX12AVX.exe", "nvngx_dlss.dll"]  # what 1.4.2 wrote
+            exes._save_state(anomaly, state)
+            exes.restore_original(anomaly)
+            self.assertEqual(_tree(anomaly), before)
+
+
+def test_quark_names_and_tags_read_plainly():
+    from commander_gui.ui.exes_card import done_text, installed_text, release_text
+
+    state = {"engine": exes.QUARK, "version": "Quark 1.5.3"}
+    assert installed_text("/a", state) == "In use: Quark (beta) 1.5.3"
+    release = {"engine": exes.QUARK, "tag": "Quark 1.5.3", "published": "2026-11-29"}
+    assert release_text(release, state, exes.QUARK).endswith("· installed")
+    assert done_text(release, "Quark 1.5.3") == "Quark 1.5.3 installed."

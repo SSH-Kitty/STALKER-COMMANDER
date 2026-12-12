@@ -16,6 +16,7 @@ import logging
 import sys
 import threading
 import traceback
+from datetime import datetime
 from logging.handlers import RotatingFileHandler
 
 from .config import logs_dir
@@ -101,6 +102,11 @@ def install_excepthook() -> None:
     threading.excepthook = _thread_hook
 
 
+#: Written to crash.log at every start: its crash stacks have no date, and
+#: ASSISTANT tells a fresh crash from an old one by the run it came after.
+CRASH_RUN_MARK = "COMMANDER run started "
+
+
 def install_crash_handler() -> None:
     """Write a Python stack to ``crash.log`` when Qt/C++ code segfaults.
 
@@ -121,6 +127,8 @@ def install_crash_handler() -> None:
         except OSError:
             pass
         _crash_file = open(crash_log, mode, encoding="utf-8")  # noqa: SIM115
+        _crash_file.write(f"{CRASH_RUN_MARK}{datetime.now():%Y-%m-%d %H:%M}\n")
+        _crash_file.flush()  # faulthandler writes to the fd, past Python's buffer
         faulthandler.enable(file=_crash_file, all_threads=True)
     except OSError:
         pass

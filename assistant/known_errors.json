@@ -1,0 +1,1961 @@
+[
+ {
+  "id": "head-damage-engine-overlay",
+  "category": "Install & download",
+  "title": {
+   "en": "Game crash: Anomaly is running its own engine files instead of GAMMA's.",
+   "de": "Spielabsturz: Anomaly nutzt seine eigenen Engine-Dateien statt der von GAMMA.",
+   "es": "El juego se cerró: Anomaly usa sus propios archivos de motor en lugar de los de GAMMA.",
+   "fr": "Plantage du jeu : Anomaly utilise ses propres fichiers moteur au lieu de ceux de GAMMA.",
+   "pl": "Awaria gry: Anomaly używa własnych plików silnika zamiast plików GAMMA.",
+   "pt": "O jogo travou: o Anomaly está usando os próprios arquivos de motor em vez dos do GAMMA.",
+   "ro": "Jocul s-a închis: Anomaly folosește propriile fișiere de motor în locul celor GAMMA.",
+   "ru": "Вылет игры: Anomaly использует свои файлы движка вместо файлов GAMMA.",
+   "tr": "Oyun çöktü: Anomaly, GAMMA'nınkiler yerine kendi motor dosyalarını kullanıyor.",
+   "uk": "Виліт гри: Anomaly використовує власні файли рушія замість файлів GAMMA."
+  },
+  "fix": {
+   "en": "Run Verify Integrity on the Install page. It finds the GAMMA engine files that were replaced by Anomaly's and puts GAMMA's copies back from the download cache.",
+   "de": "Führe auf der Seite Installation Integrität prüfen aus. Es findet die GAMMA-Engine-Dateien, die durch die von Anomaly ersetzt wurden, und stellt GAMMAs Kopien aus dem Download-Cache wieder her.",
+   "es": "Ejecuta Verificar integridad en la página Instalación. Encuentra los archivos de motor de GAMMA que se sustituyeron por los de Anomaly y vuelve a poner las copias de GAMMA desde la caché de descargas.",
+   "fr": "Lance Vérifier l'intégrité sur la page Installation. Il repère les fichiers moteur de GAMMA remplacés par ceux d'Anomaly et remet les copies de GAMMA depuis le cache de téléchargement.",
+   "pl": "Uruchom Zweryfikuj integralność na stronie Instalacja. Znajduje pliki silnika GAMMA podmienione na pliki Anomaly i przywraca kopie GAMMA z cache pobierania.",
+   "pt": "Execute Verificar integridade na página Instalação. Ele encontra os arquivos de motor do GAMMA que foram trocados pelos do Anomaly e devolve as cópias do GAMMA a partir do cache de downloads.",
+   "ro": "Rulează Verifică integritatea pe pagina Instalare. Găsește fișierele de motor GAMMA înlocuite cu cele din Anomaly și pune la loc copiile GAMMA din cache-ul de descărcare.",
+   "ru": "Запустите Проверить целостность на странице Установка. Она найдёт файлы движка GAMMA, заменённые файлами Anomaly, и вернёт копии GAMMA из кэша загрузок.",
+   "tr": "Kurulum sayfasında Bütünlüğü doğrula'yı çalıştır. Anomaly'ninkilerle değiştirilmiş GAMMA motor dosyalarını bulur ve GAMMA'nın kopyalarını indirme önbelleğinden geri koyar.",
+   "uk": "Запустіть Перевірити цілісність на сторінці Встановлення. Вона знайде файли рушія GAMMA, замінені файлами Anomaly, і поверне копії GAMMA з кешу завантажень."
+  },
+  "confidence": "confirmed",
+  "platform": "any",
+  "patterns": [
+   "Can't open section ['\\\"‘’]?head_damage_"
+  ],
+  "keywords": [
+   "head_damage",
+   "section",
+   "engine",
+   "exe"
+  ],
+  "people": 581,
+  "first_seen": "2026-02",
+  "last_seen": "2026-12",
+  "since_095": true
+ },
+ {
+  "id": "gpu-suspended-shaders",
+  "category": "System & runtime",
+  "title": {
+   "en": "Game crash: the graphics card stopped responding.",
+   "de": "Spielabsturz: Die Grafikkarte reagiert nicht mehr.",
+   "es": "El juego se cerró: la tarjeta gráfica dejó de responder.",
+   "fr": "Plantage du jeu : la carte graphique ne répond plus.",
+   "pl": "Awaria gry: karta graficzna przestała odpowiadać.",
+   "pt": "O jogo travou: a placa de vídeo parou de responder.",
+   "ro": "Jocul s-a închis: placa video a încetat să răspundă.",
+   "ru": "Вылет игры: видеокарта перестала отвечать.",
+   "tr": "Oyun çöktü: ekran kartı yanıt vermeyi bıraktı.",
+   "uk": "Виліт гри: відеокарта перестала відповідати."
+  },
+  "fix": {
+   "en": "In Mod Manager, turn off 188- Enhanced Shaders, 190- Screen Space Shaders 23 and 290- Atmospherics Shaders Weathers and Reshade, then use Utilities, Clear shader cache, and launch with DX11. On a laptop with an NVIDIA card, set AnomalyDX11AVX.exe and AnomalyDX11.exe to the High-performance NVIDIA processor in the NVIDIA Control Panel.",
+   "de": "Schalte im Mod-Manager 188- Enhanced Shaders, 190- Screen Space Shaders 23 und 290- Atmospherics Shaders Weathers and Reshade aus, nutze dann Werkzeuge, Shader-Cache leeren, und starte mit DX11. Auf einem Laptop mit NVIDIA-Karte stelle in der NVIDIA-Systemsteuerung AnomalyDX11AVX.exe und AnomalyDX11.exe auf den Hochleistungs-NVIDIA-Prozessor.",
+   "es": "En el gestor de mods, desactiva 188- Enhanced Shaders, 190- Screen Space Shaders 23 y 290- Atmospherics Shaders Weathers and Reshade, después usa Utilidades, Limpiar el caché de shaders, e inicia con DX11. En un portátil con tarjeta NVIDIA, asigna AnomalyDX11AVX.exe y AnomalyDX11.exe al procesador NVIDIA de alto rendimiento en el Panel de control de NVIDIA.",
+   "fr": "Dans le gestionnaire de mods, désactive 188- Enhanced Shaders, 190- Screen Space Shaders 23 et 290- Atmospherics Shaders Weathers and Reshade, puis utilise Utilitaires, Nettoyer le cache de shaders, et lance en DX11. Sur un portable avec une carte NVIDIA, règle AnomalyDX11AVX.exe et AnomalyDX11.exe sur le processeur NVIDIA haute performance dans le panneau de configuration NVIDIA.",
+   "pl": "W Menedżerze modów wyłącz 188- Enhanced Shaders, 190- Screen Space Shaders 23 i 290- Atmospherics Shaders Weathers and Reshade, następnie użyj Narzędzia, Wyczyść cache shaderów, i uruchom w DX11. Na laptopie z kartą NVIDIA ustaw w Panelu sterowania NVIDIA dla AnomalyDX11AVX.exe i AnomalyDX11.exe wydajny procesor NVIDIA.",
+   "pt": "No Gerenciador de mods, desative 188- Enhanced Shaders, 190- Screen Space Shaders 23 e 290- Atmospherics Shaders Weathers and Reshade, depois use Utilitários, Limpar o cache de shaders, e inicie com DX11. Em notebook com placa NVIDIA, defina AnomalyDX11AVX.exe e AnomalyDX11.exe para o processador NVIDIA de alto desempenho no Painel de controle da NVIDIA.",
+   "ro": "În Gestionar mod-uri, dezactivează 188- Enhanced Shaders, 190- Screen Space Shaders 23 și 290- Atmospherics Shaders Weathers and Reshade, apoi folosește Utilitare, Șterge cache-ul de shader, și pornește cu DX11. Pe un laptop cu placă NVIDIA, setează în Panoul de control NVIDIA procesorul NVIDIA de înaltă performanță pentru AnomalyDX11AVX.exe și AnomalyDX11.exe.",
+   "ru": "В Менеджере модов выключите 188- Enhanced Shaders, 190- Screen Space Shaders 23 и 290- Atmospherics Shaders Weathers and Reshade, затем выберите Утилиты, Очистить кэш шейдеров, и запустите на DX11. На ноутбуке с видеокартой NVIDIA назначьте в Панели управления NVIDIA для AnomalyDX11AVX.exe и AnomalyDX11.exe высокопроизводительный процессор NVIDIA.",
+   "tr": "Mod Yöneticisi'nde 188- Enhanced Shaders, 190- Screen Space Shaders 23 ve 290- Atmospherics Shaders Weathers and Reshade'i kapat, sonra Araçlar, Shader önbelleğini temizle'yi kullan ve DX11 ile başlat. NVIDIA kartlı bir dizüstünde, NVIDIA Denetim Masası'nda AnomalyDX11AVX.exe ve AnomalyDX11.exe için yüksek performanslı NVIDIA işlemcisini seç.",
+   "uk": "У Менеджері модів вимкніть 188- Enhanced Shaders, 190- Screen Space Shaders 23 і 290- Atmospherics Shaders Weathers and Reshade, потім виберіть Утиліти, Очистити кеш шейдерів, і запустіть на DX11. На ноутбуці з відеокартою NVIDIA призначте в Панелі керування NVIDIA для AnomalyDX11AVX.exe і AnomalyDX11.exe високопродуктивний процесор NVIDIA."
+  },
+  "confidence": "confirmed",
+  "platform": "windows",
+  "patterns": [
+   "GPU device instance has been suspended",
+   "D3DX11CreateTextureFromMemory"
+  ],
+  "keywords": [
+   "gpu",
+   "suspended",
+   "device",
+   "rtx",
+   "laptop",
+   "shaders"
+  ],
+  "people": 476,
+  "first_seen": "2022-01",
+  "last_seen": "2026-12",
+  "since_095": true
+ },
+ {
+  "id": "3dss-gimp-broken",
+  "category": "Install & download",
+  "title": {
+   "en": "Game crash: the 3DSS or GIMP weapon mods are broken or incomplete.",
+   "de": "Spielabsturz: Die Waffen-Mods 3DSS oder GIMP sind beschädigt oder unvollständig.",
+   "es": "El juego se cerró: los mods de armas 3DSS o GIMP están dañados o incompletos.",
+   "fr": "Plantage du jeu : les mods d'armes 3DSS ou GIMP sont endommagés ou incomplets.",
+   "pl": "Awaria gry: mody broni 3DSS lub GIMP są uszkodzone albo niekompletne.",
+   "pt": "O jogo travou: os mods de armas 3DSS ou GIMP estão danificados ou incompletos.",
+   "ro": "Jocul s-a închis: mod-urile de arme 3DSS sau GIMP sunt deteriorate sau incomplete.",
+   "ru": "Вылет игры: оружейные моды 3DSS или GIMP повреждены или неполные.",
+   "tr": "Oyun çöktü: 3DSS ya da GIMP silah modları bozuk veya eksik.",
+   "uk": "Виліт гри: збройові моди 3DSS або GIMP пошкоджені чи неповні."
+  },
+  "fix": {
+   "en": "3DSS for GAMMA and GAMMA Immaculate Munitions Pack didn't download or unpack completely. Run Verify Integrity on the Install page to reinstall them. If ModDB won't give COMMANDER the files, download both from ModDB yourself (don't extract them), put the archives in your Download cache folder and run Verify Integrity again.",
+   "de": "3DSS for GAMMA und GAMMA Immaculate Munitions Pack wurden nicht vollständig heruntergeladen oder entpackt. Führe auf der Seite Installation Integrität prüfen aus, um sie neu zu installieren. Wenn ModDB COMMANDER die Dateien nicht gibt, lade beide selbst von ModDB herunter (nicht entpacken), lege die Archive in deinen Download-Cache-Ordner und führe Integrität prüfen erneut aus.",
+   "es": "3DSS for GAMMA y GAMMA Immaculate Munitions Pack no se descargaron o descomprimieron enteros. Ejecuta Verificar integridad en la página Instalación para reinstalarlos. Si ModDB no le da los archivos a COMMANDER, descarga los dos tú mismo desde ModDB (sin extraerlos), pon los archivos comprimidos en tu carpeta Caché de descargas y vuelve a ejecutar Verificar integridad.",
+   "fr": "3DSS for GAMMA et GAMMA Immaculate Munitions Pack n'ont pas été entièrement téléchargés ou décompressés. Lance Vérifier l'intégrité sur la page Installation pour les réinstaller. Si ModDB ne donne pas les fichiers à COMMANDER, télécharge les deux toi-même sur ModDB (sans les extraire), place les archives dans ton dossier Cache de téléchargement et relance Vérifier l'intégrité.",
+   "pl": "3DSS for GAMMA i GAMMA Immaculate Munitions Pack nie pobrały się lub nie rozpakowały w całości. Uruchom Zweryfikuj integralność na stronie Instalacja, aby zainstalować je ponownie. Jeśli ModDB nie daje COMMANDER plików, pobierz oba samodzielnie z ModDB (nie rozpakowuj), umieść archiwa w folderze Cache pobierania i ponownie uruchom Zweryfikuj integralność.",
+   "pt": "3DSS for GAMMA e GAMMA Immaculate Munitions Pack não baixaram ou não descompactaram por completo. Execute Verificar integridade na página Instalação para reinstalá-los. Se o ModDB não entregar os arquivos ao COMMANDER, baixe os dois você mesmo no ModDB (sem extrair), coloque os arquivos compactados na sua pasta Cache de downloads e execute Verificar integridade de novo.",
+   "ro": "3DSS for GAMMA și GAMMA Immaculate Munitions Pack nu s-au descărcat sau dezarhivat complet. Rulează Verifică integritatea pe pagina Instalare ca să le reinstalezi. Dacă ModDB nu îi dă fișierele lui COMMANDER, descarcă-le singur pe amândouă de pe ModDB (fără să le dezarhivezi), pune arhivele în folderul Cache de descărcare și rulează din nou Verifică integritatea.",
+   "ru": "3DSS for GAMMA и GAMMA Immaculate Munitions Pack скачались или распаковались не полностью. Запустите Проверить целостность на странице Установка, чтобы переустановить их. Если ModDB не отдаёт файлы COMMANDER, скачайте оба мода с ModDB сами (не распаковывайте), положите архивы в папку Кэш загрузок и снова запустите Проверить целостность.",
+   "tr": "3DSS for GAMMA ve GAMMA Immaculate Munitions Pack tam inmedi ya da açılmadı. Yeniden kurmak için Kurulum sayfasında Bütünlüğü doğrula'yı çalıştır. ModDB dosyaları COMMANDER'a vermezse ikisini de ModDB'den kendin indir (açma), arşivleri İndirme önbelleği klasörüne koy ve Bütünlüğü doğrula'yı yeniden çalıştır.",
+   "uk": "3DSS for GAMMA і GAMMA Immaculate Munitions Pack завантажилися або розпакувалися не повністю. Запустіть Перевірити цілісність на сторінці Встановлення, щоб перевстановити їх. Якщо ModDB не віддає файли COMMANDER, завантажте обидва з ModDB самі (не розпаковуйте), покладіть архіви в папку Кеш завантажень і знову запустіть Перевірити цілісність."
+  },
+  "confidence": "confirmed",
+  "platform": "any",
+  "patterns": [
+   "wpn_mosin[\\\\/]wpn_mosin_hud\\.ogf",
+   "model has no motion \\[idle\\]",
+   "Expression\\s*:\\s*MN\\.valid\\(\\)",
+   "attachable_hud_item::?anim_play",
+   "Can't find variable item_visual"
+  ],
+  "keywords": [
+   "3dss",
+   "gimp",
+   "mosin",
+   "motion",
+   "idle",
+   "anim_play",
+   "scope"
+  ],
+  "people": 449,
+  "first_seen": "2026-04",
+  "last_seen": "2026-12",
+  "since_095": true
+ },
+ {
+  "id": "dux-character-kit",
+  "category": "Install & download",
+  "title": {
+   "en": "Game crash: the Dux's Innumerable Characters Kit mod is broken.",
+   "de": "Spielabsturz: Die Mod Dux's Innumerable Characters Kit ist beschädigt.",
+   "es": "El juego se cerró: el mod Dux's Innumerable Characters Kit está dañado.",
+   "fr": "Plantage du jeu : le mod Dux's Innumerable Characters Kit est endommagé.",
+   "pl": "Awaria gry: mod Dux's Innumerable Characters Kit jest uszkodzony.",
+   "pt": "O jogo travou: o mod Dux's Innumerable Characters Kit está danificado.",
+   "ro": "Jocul s-a închis: mod-ul Dux's Innumerable Characters Kit e deteriorat.",
+   "ru": "Вылет игры: мод Dux's Innumerable Characters Kit повреждён.",
+   "tr": "Oyun çöktü: Dux's Innumerable Characters Kit modu bozuk.",
+   "uk": "Виліт гри: мод Dux's Innumerable Characters Kit пошкоджений."
+  },
+  "fix": {
+   "en": "Its archive in the Download cache folder is damaged. Delete the Duxs_Innumerable_Character_Kit archives from that folder, then run Verify Integrity on the Install page so it downloads a fresh copy. If ModDB won't give COMMANDER the file, download the kit from ModDB yourself (don't extract it), put the archive in your Download cache folder and run Verify Integrity again.",
+   "de": "Ihr Archiv im Download-Cache-Ordner ist beschädigt. Lösche die Archive Duxs_Innumerable_Character_Kit aus diesem Ordner und führe dann auf der Seite Installation Integrität prüfen aus, damit eine frische Kopie heruntergeladen wird. Wenn ModDB COMMANDER die Datei nicht gibt, lade das Kit selbst von ModDB herunter (nicht entpacken), lege das Archiv in deinen Download-Cache-Ordner und führe Integrität prüfen erneut aus.",
+   "es": "Su archivo en la carpeta Caché de descargas está dañado. Borra los archivos Duxs_Innumerable_Character_Kit de esa carpeta y después ejecuta Verificar integridad en la página Instalación para descargar una copia nueva. Si ModDB no le da el archivo a COMMANDER, descarga tú mismo el kit desde ModDB (sin extraerlo), pon el archivo comprimido en tu carpeta Caché de descargas y vuelve a ejecutar Verificar integridad.",
+   "fr": "Son archive dans le dossier Cache de téléchargement est abîmée. Supprime les archives Duxs_Innumerable_Character_Kit de ce dossier, puis lance Vérifier l'intégrité sur la page Installation pour en télécharger une copie neuve. Si ModDB ne donne pas le fichier à COMMANDER, télécharge le kit toi-même sur ModDB (sans l'extraire), place l'archive dans ton dossier Cache de téléchargement et relance Vérifier l'intégrité.",
+   "pl": "Jego archiwum w folderze Cache pobierania jest uszkodzone. Usuń z tego folderu archiwa Duxs_Innumerable_Character_Kit, a potem uruchom Zweryfikuj integralność na stronie Instalacja, aby pobrać świeżą kopię. Jeśli ModDB nie daje COMMANDER pliku, pobierz kit samodzielnie z ModDB (nie rozpakowuj), umieść archiwum w folderze Cache pobierania i ponownie uruchom Zweryfikuj integralność.",
+   "pt": "O arquivo dele na pasta Cache de downloads está danificado. Apague os arquivos Duxs_Innumerable_Character_Kit dessa pasta e depois execute Verificar integridade na página Instalação para baixar uma cópia nova. Se o ModDB não entregar o arquivo ao COMMANDER, baixe você mesmo o kit no ModDB (sem extrair), coloque o arquivo compactado na sua pasta Cache de downloads e execute Verificar integridade de novo.",
+   "ro": "Arhiva lui din folderul Cache de descărcare e deteriorată. Șterge arhivele Duxs_Innumerable_Character_Kit din acel folder, apoi rulează Verifică integritatea pe pagina Instalare ca să descarce o copie nouă. Dacă ModDB nu îi dă fișierul lui COMMANDER, descarcă singur kit-ul de pe ModDB (fără să-l dezarhivezi), pune arhiva în folderul Cache de descărcare și rulează din nou Verifică integritatea.",
+   "ru": "Его архив в папке Кэш загрузок повреждён. Удалите из этой папки архивы Duxs_Innumerable_Character_Kit, затем запустите Проверить целостность на странице Установка, чтобы скачать свежую копию. Если ModDB не отдаёт файл COMMANDER, скачайте набор с ModDB сами (не распаковывайте), положите архив в папку Кэш загрузок и снова запустите Проверить целостность.",
+   "tr": "İndirme önbelleği klasöründeki arşivi bozuk. O klasörden Duxs_Innumerable_Character_Kit arşivlerini sil, sonra temiz bir kopya inmesi için Kurulum sayfasında Bütünlüğü doğrula'yı çalıştır. ModDB dosyayı COMMANDER'a vermezse kiti ModDB'den kendin indir (açma), arşivi İndirme önbelleği klasörüne koy ve Bütünlüğü doğrula'yı yeniden çalıştır.",
+   "uk": "Його архів у папці Кеш завантажень пошкоджений. Видаліть із цієї папки архіви Duxs_Innumerable_Character_Kit, потім запустіть Перевірити цілісність на сторінці Встановлення, щоб завантажити свіжу копію. Якщо ModDB не віддає файл COMMANDER, завантажте набір з ModDB самі (не розпаковуйте), покладіть архів у папку Кеш завантажень і знову запустіть Перевірити цілісність."
+  },
+  "confidence": "confirmed",
+  "platform": "any",
+  "patterns": [
+   "sim_default_zombied",
+   "item not found, id"
+  ],
+  "keywords": [
+   "dux",
+   "character",
+   "zombied",
+   "item not found"
+  ],
+  "people": 428,
+  "first_seen": "2022-07",
+  "last_seen": "2026-12",
+  "since_095": true
+ },
+ {
+  "id": "vityaz-mod-missing",
+  "category": "Install & download",
+  "title": {
+   "en": "Game crash: the Vityaz Replacer Remake mod didn't download completely.",
+   "de": "Spielabsturz: Die Mod Vityaz Replacer Remake wurde nicht vollständig heruntergeladen.",
+   "es": "El juego se cerró: el mod Vityaz Replacer Remake no se descargó entero.",
+   "fr": "Plantage du jeu : le mod Vityaz Replacer Remake n'a pas été entièrement téléchargé.",
+   "pl": "Awaria gry: mod Vityaz Replacer Remake nie pobrał się w całości.",
+   "pt": "O jogo travou: o mod Vityaz Replacer Remake não baixou por completo.",
+   "ro": "Jocul s-a închis: mod-ul Vityaz Replacer Remake nu s-a descărcat complet.",
+   "ru": "Вылет игры: мод Vityaz Replacer Remake скачался не полностью.",
+   "tr": "Oyun çöktü: Vityaz Replacer Remake modu tam inmedi.",
+   "uk": "Виліт гри: мод Vityaz Replacer Remake завантажився не повністю."
+  },
+  "fix": {
+   "en": "Run Verify Integrity on the Install page to reinstall it. If ModDB won't give COMMANDER the file, download Vityaz Replacer Remake (moddb.com/mods/stalker-anomaly/addons/vityaz-virilized) from ModDB yourself (don't extract it), put the archive in your Download cache folder and run Verify Integrity again.",
+   "de": "Führe auf der Seite Installation Integrität prüfen aus, um sie neu zu installieren. Wenn ModDB COMMANDER die Datei nicht gibt, lade Vityaz Replacer Remake (moddb.com/mods/stalker-anomaly/addons/vityaz-virilized) selbst von ModDB herunter (nicht entpacken), lege das Archiv in deinen Download-Cache-Ordner und führe Integrität prüfen erneut aus.",
+   "es": "Ejecuta Verificar integridad en la página Instalación para reinstalarlo. Si ModDB no le da el archivo a COMMANDER, descarga tú mismo Vityaz Replacer Remake (moddb.com/mods/stalker-anomaly/addons/vityaz-virilized) desde ModDB (sin extraerlo), pon el archivo comprimido en tu carpeta Caché de descargas y vuelve a ejecutar Verificar integridad.",
+   "fr": "Lance Vérifier l'intégrité sur la page Installation pour le réinstaller. Si ModDB ne donne pas le fichier à COMMANDER, télécharge Vityaz Replacer Remake (moddb.com/mods/stalker-anomaly/addons/vityaz-virilized) toi-même sur ModDB (sans l'extraire), place l'archive dans ton dossier Cache de téléchargement et relance Vérifier l'intégrité.",
+   "pl": "Uruchom Zweryfikuj integralność na stronie Instalacja, aby zainstalować go ponownie. Jeśli ModDB nie daje COMMANDER pliku, pobierz Vityaz Replacer Remake (moddb.com/mods/stalker-anomaly/addons/vityaz-virilized) samodzielnie z ModDB (nie rozpakowuj), umieść archiwum w folderze Cache pobierania i ponownie uruchom Zweryfikuj integralność.",
+   "pt": "Execute Verificar integridade na página Instalação para reinstalá-lo. Se o ModDB não entregar o arquivo ao COMMANDER, baixe você mesmo o Vityaz Replacer Remake (moddb.com/mods/stalker-anomaly/addons/vityaz-virilized) no ModDB (sem extrair), coloque o arquivo compactado na sua pasta Cache de downloads e execute Verificar integridade de novo.",
+   "ro": "Rulează Verifică integritatea pe pagina Instalare ca să-l reinstalezi. Dacă ModDB nu îi dă fișierul lui COMMANDER, descarcă singur Vityaz Replacer Remake (moddb.com/mods/stalker-anomaly/addons/vityaz-virilized) de pe ModDB (fără să-l dezarhivezi), pune arhiva în folderul Cache de descărcare și rulează din nou Verifică integritatea.",
+   "ru": "Запустите Проверить целостность на странице Установка, чтобы переустановить его. Если ModDB не отдаёт файл COMMANDER, скачайте Vityaz Replacer Remake (moddb.com/mods/stalker-anomaly/addons/vityaz-virilized) с ModDB сами (не распаковывайте), положите архив в папку Кэш загрузок и снова запустите Проверить целостность.",
+   "tr": "Yeniden kurmak için Kurulum sayfasında Bütünlüğü doğrula'yı çalıştır. ModDB dosyayı COMMANDER'a vermezse Vityaz Replacer Remake'i (moddb.com/mods/stalker-anomaly/addons/vityaz-virilized) ModDB'den kendin indir (açma), arşivi İndirme önbelleği klasörüne koy ve Bütünlüğü doğrula'yı yeniden çalıştır.",
+   "uk": "Запустіть Перевірити цілісність на сторінці Встановлення, щоб перевстановити його. Якщо ModDB не віддає файл COMMANDER, завантажте Vityaz Replacer Remake (moddb.com/mods/stalker-anomaly/addons/vityaz-virilized) з ModDB самі (не розпаковуйте), покладіть архів у папку Кеш завантажень і знову запустіть Перевірити цілісність."
+  },
+  "confidence": "confirmed",
+  "platform": "any",
+  "patterns": [
+   "up_gr_firstab_vityaz"
+  ],
+  "keywords": [
+   "vityaz",
+   "up_gr_firstab",
+   "section"
+  ],
+  "people": 385,
+  "first_seen": "2026-05",
+  "last_seen": "2026-12",
+  "since_095": true
+ },
+ {
+  "id": "vcruntime-stack-address",
+  "category": "System & runtime",
+  "title": {
+   "en": "The game can't start: Windows is missing Microsoft C++ runtime files.",
+   "de": "Das Spiel startet nicht: Windows fehlen Dateien der Microsoft-C++-Laufzeit.",
+   "es": "El juego no arranca: a Windows le faltan archivos del runtime de Microsoft C++.",
+   "fr": "Le jeu ne démarre pas : il manque à Windows des fichiers du runtime Microsoft C++.",
+   "pl": "Gra się nie uruchamia: w Windows brakuje plików środowiska Microsoft C++.",
+   "pt": "O jogo não inicia: faltam ao Windows arquivos do runtime Microsoft C++.",
+   "ro": "Jocul nu pornește: lui Windows îi lipsesc fișiere din runtime-ul Microsoft C++.",
+   "ru": "Игра не запускается: в Windows не хватает файлов среды Microsoft C++.",
+   "tr": "Oyun açılmıyor: Windows'ta Microsoft C++ çalışma zamanı dosyaları eksik.",
+   "uk": "Гра не запускається: у Windows бракує файлів середовища Microsoft C++."
+  },
+  "fix": {
+   "en": "Run Install Dependencies on the Install page and restart your PC. If it still fails, open Command Prompt as administrator, run sfc /scannow, restart and try again. Stripped-down Windows builds often lack these files.",
+   "de": "Führe auf der Seite Installation Abhängigkeiten installieren aus und starte deinen PC neu. Klappt es immer noch nicht, öffne die Eingabeaufforderung als Administrator, führe sfc /scannow aus, starte neu und versuche es erneut. Abgespeckten Windows-Versionen fehlen diese Dateien oft.",
+   "es": "Ejecuta Instalar dependencias en la página Instalación y reinicia el PC. Si sigue fallando, abre el Símbolo del sistema como administrador, ejecuta sfc /scannow, reinicia y vuelve a probar. A las versiones recortadas de Windows suelen faltarles estos archivos.",
+   "fr": "Lance Installer les dépendances sur la page Installation et redémarre ton PC. Si ça échoue encore, ouvre l'invite de commandes en administrateur, lance sfc /scannow, redémarre et réessaie. Les versions allégées de Windows n'ont souvent pas ces fichiers.",
+   "pl": "Uruchom Zainstaluj zależności na stronie Instalacja i uruchom ponownie komputer. Jeśli dalej nie działa, otwórz Wiersz polecenia jako administrator, uruchom sfc /scannow, zrestartuj i spróbuj ponownie. Okrojone wersje Windows często nie mają tych plików.",
+   "pt": "Execute Instalar dependências na página Instalação e reinicie o PC. Se ainda falhar, abra o Prompt de Comando como administrador, execute sfc /scannow, reinicie e tente de novo. Versões enxutas do Windows costumam não ter esses arquivos.",
+   "ro": "Rulează Instalează dependențe pe pagina Instalare și repornește PC-ul. Dacă tot nu merge, deschide Command Prompt ca administrator, rulează sfc /scannow, repornește și încearcă din nou. Versiunile reduse de Windows nu au adesea aceste fișiere.",
+   "ru": "Запустите Установить зависимости на странице Установка и перезагрузите ПК. Если не помогло, откройте командную строку от имени администратора, выполните sfc /scannow, перезагрузитесь и попробуйте снова. В урезанных сборках Windows этих файлов часто нет.",
+   "tr": "Kurulum sayfasında Bağımlılıkları kur'u çalıştır ve bilgisayarını yeniden başlat. Hâlâ olmuyorsa Komut İstemi'ni yönetici olarak aç, sfc /scannow çalıştır, yeniden başlat ve tekrar dene. Kırpılmış Windows sürümlerinde bu dosyalar çoğu zaman yoktur.",
+   "uk": "Запустіть Встановити залежності на сторінці Встановлення і перезавантажте ПК. Якщо не допомогло, відкрийте командний рядок від імені адміністратора, виконайте sfc /scannow, перезавантажтеся і спробуйте знову. В урізаних збірках Windows цих файлів часто немає."
+  },
+  "confidence": "confirmed",
+  "platform": "windows",
+  "patterns": [
+   "VCRUNTIME140(_1)?\\.dll",
+   "stack trace:\\s*\\n\\s*at address 0x"
+  ],
+  "keywords": [
+   "vcruntime",
+   "visual c++",
+   "runtime",
+   "at address"
+  ],
+  "people": 272,
+  "first_seen": "2022-02",
+  "last_seen": "2026-12",
+  "since_095": true
+ },
+ {
+  "id": "strexplode-recoil-autoloot",
+  "category": "Game crash",
+  "title": {
+   "en": "Game crash when shooting or auto-looting.",
+   "de": "Spielabsturz beim Schießen oder automatischen Plündern.",
+   "es": "El juego se cierra al disparar o al saquear automáticamente.",
+   "fr": "Plantage du jeu en tirant ou en pillant automatiquement.",
+   "pl": "Awaria gry przy strzelaniu lub automatycznym przeszukiwaniu.",
+   "pt": "O jogo trava ao atirar ou ao saquear automaticamente.",
+   "ro": "Jocul se închide când tragi sau la jefuirea automată.",
+   "ru": "Вылет игры при стрельбе или автообыске.",
+   "tr": "Ateş ederken ya da otomatik yağmalarken oyun çöküyor.",
+   "uk": "Виліт гри під час стрільби або автообшуку."
+  },
+  "fix": {
+   "en": "If it crashed when you fired a weapon, go to the game's Settings, Visual, Player and turn off Enhanced Recoil Effects. If it crashed while auto-looting a body or stash, open the Mod Configuration Menu, Auto Looter, and turn off Auto Disassembly for Ammo.",
+   "de": "Ist das Spiel beim Abfeuern einer Waffe abgestürzt, öffne im Spiel Settings, Visual, Player und schalte Enhanced Recoil Effects aus. Ist es beim automatischen Plündern einer Leiche oder eines Verstecks abgestürzt, öffne das Mod Configuration Menu, Auto Looter, und schalte Auto Disassembly for Ammo aus.",
+   "es": "Si se cerró al disparar un arma, ve a Settings, Visual, Player en el juego y desactiva Enhanced Recoil Effects. Si se cerró al saquear automáticamente un cuerpo o un alijo, abre el Mod Configuration Menu, Auto Looter, y desactiva Auto Disassembly for Ammo.",
+   "fr": "Si le jeu a planté quand tu as tiré, va dans Settings, Visual, Player et désactive Enhanced Recoil Effects. S'il a planté pendant le pillage automatique d'un corps ou d'une cachette, ouvre le Mod Configuration Menu, Auto Looter, et désactive Auto Disassembly for Ammo.",
+   "pl": "Jeśli gra padła przy strzale z broni, przejdź w grze do Settings, Visual, Player i wyłącz Enhanced Recoil Effects. Jeśli padła podczas automatycznego przeszukiwania ciała lub skrytki, otwórz Mod Configuration Menu, Auto Looter, i wyłącz Auto Disassembly for Ammo.",
+   "pt": "Se travou ao disparar uma arma, vá em Settings, Visual, Player no jogo e desative Enhanced Recoil Effects. Se travou ao saquear automaticamente um corpo ou esconderijo, abra o Mod Configuration Menu, Auto Looter, e desative Auto Disassembly for Ammo.",
+   "ro": "Dacă s-a închis când ai tras cu o armă, mergi în joc la Settings, Visual, Player și dezactivează Enhanced Recoil Effects. Dacă s-a închis la jefuirea automată a unui cadavru sau a unei ascunzători, deschide Mod Configuration Menu, Auto Looter, și dezactivează Auto Disassembly for Ammo.",
+   "ru": "Если игра вылетела при выстреле, откройте в игре Settings, Visual, Player и выключите Enhanced Recoil Effects. Если вылет был при автообыске тела или тайника, откройте Mod Configuration Menu, Auto Looter, и выключите Auto Disassembly for Ammo.",
+   "tr": "Silah ateşlerken çöktüyse oyunda Settings, Visual, Player'a git ve Enhanced Recoil Effects'i kapat. Bir cesedi ya da zulayı otomatik yağmalarken çöktüyse Mod Configuration Menu, Auto Looter'ı aç ve Auto Disassembly for Ammo'yu kapat.",
+   "uk": "Якщо гра вилетіла під час пострілу, відкрийте в грі Settings, Visual, Player і вимкніть Enhanced Recoil Effects. Якщо виліт був під час автообшуку тіла чи схованки, відкрийте Mod Configuration Menu, Auto Looter, і вимкніть Auto Disassembly for Ammo."
+  },
+  "confidence": "confirmed",
+  "platform": "any",
+  "patterns": [
+   "_g\\.script.{0,20}bad argument #\\d to .string_find"
+  ],
+  "keywords": [
+   "string_find",
+   "recoil",
+   "autoloot",
+   "looting"
+  ],
+  "people": 127,
+  "first_seen": "2022-05",
+  "last_seen": "2026-12",
+  "since_095": true
+ },
+ {
+  "id": "afterglow-ending-crash",
+  "category": "Game crash",
+  "title": {
+   "en": "Game crash: the ending video after Operation Afterglow.",
+   "de": "Spielabsturz: das Abschlussvideo nach Operation Afterglow.",
+   "es": "El juego se cerró: el vídeo final tras Operation Afterglow.",
+   "fr": "Plantage du jeu : la vidéo de fin après Operation Afterglow.",
+   "pl": "Awaria gry: film końcowy po Operation Afterglow.",
+   "pt": "O jogo travou: o vídeo final depois de Operation Afterglow.",
+   "ro": "Jocul s-a închis: videoclipul de final după Operation Afterglow.",
+   "ru": "Вылет игры: финальный ролик после Operation Afterglow.",
+   "tr": "Oyun çöktü: Operation Afterglow sonrasındaki bitiş videosu.",
+   "uk": "Виліт гри: фінальний ролик після Operation Afterglow."
+  },
+  "fix": {
+   "en": "In Mod Manager, turn on 459- Afterglow Ending Crash Fix - yaaargle (it comes with GAMMA, turned off). Load your save, finish the quest and the credits, then turn the mod off again.",
+   "de": "Schalte im Mod-Manager 459- Afterglow Ending Crash Fix - yaaargle ein (kommt mit GAMMA, ausgeschaltet). Lade deinen Spielstand, beende die Quest und den Abspann und schalte die Mod danach wieder aus.",
+   "es": "En el gestor de mods, activa 459- Afterglow Ending Crash Fix - yaaargle (viene con GAMMA, desactivado). Carga tu partida, termina la misión y los créditos, y después vuelve a desactivar el mod.",
+   "fr": "Dans le gestionnaire de mods, active 459- Afterglow Ending Crash Fix - yaaargle (fourni avec GAMMA, désactivé). Charge ta sauvegarde, termine la quête et le générique, puis désactive le mod de nouveau.",
+   "pl": "W Menedżerze modów włącz 459- Afterglow Ending Crash Fix - yaaargle (jest w GAMMA, wyłączony). Wczytaj zapis, ukończ zadanie i napisy końcowe, a potem znów wyłącz mod.",
+   "pt": "No Gerenciador de mods, ative 459- Afterglow Ending Crash Fix - yaaargle (vem com o GAMMA, desativado). Carregue seu save, termine a missão e os créditos e depois desative o mod de novo.",
+   "ro": "În Gestionar mod-uri, activează 459- Afterglow Ending Crash Fix - yaaargle (vine cu GAMMA, dezactivat). Încarcă salvarea, termină misiunea și genericul, apoi dezactivează din nou mod-ul.",
+   "ru": "В Менеджере модов включите 459- Afterglow Ending Crash Fix - yaaargle (идёт с GAMMA, выключен). Загрузите сохранение, пройдите задание и титры, затем снова выключите мод.",
+   "tr": "Mod Yöneticisi'nde 459- Afterglow Ending Crash Fix - yaaargle'ı aç (GAMMA ile kapalı gelir). Kaydını yükle, görevi ve jeneriği bitir, sonra modu yeniden kapat.",
+   "uk": "У Менеджері модів увімкніть 459- Afterglow Ending Crash Fix - yaaargle (йде з GAMMA, вимкнений). Завантажте збереження, пройдіть завдання і титри, потім знову вимкніть мод."
+  },
+  "confidence": "confirmed",
+  "platform": "any",
+  "patterns": [
+   "mapData\\.RowPitch",
+   "CTexture::?apply_theora"
+  ],
+  "keywords": [
+   "afterglow",
+   "strelok",
+   "ending",
+   "credits",
+   "theora",
+   "video"
+  ],
+  "people": 53,
+  "first_seen": "2026-05",
+  "last_seen": "2026-11",
+  "since_095": true
+ },
+ {
+  "id": "d3dx11-texture-load",
+  "category": "Launcher & Wine",
+  "title": {
+   "en": "Game crash: a texture couldn't be loaded because DirectX parts are missing from the Wine prefix.",
+   "de": "Spielabsturz: Eine Textur konnte nicht geladen werden, weil DirectX-Teile im Wine-Präfix fehlen.",
+   "es": "El juego se cerró: no se pudo cargar una textura porque faltan componentes de DirectX en el prefijo de Wine.",
+   "fr": "Plantage du jeu : une texture n'a pas pu être chargée, car des composants DirectX manquent dans le préfixe Wine.",
+   "pl": "Awaria gry: nie udało się wczytać tekstury, bo w prefiksie Wine brakuje części DirectX.",
+   "pt": "O jogo travou: uma textura não carregou porque faltam componentes do DirectX no prefixo do Wine.",
+   "ro": "Jocul s-a închis: o textură nu s-a putut încărca, pentru că lipsesc componente DirectX din prefixul Wine.",
+   "ru": "Вылет игры: не удалось загрузить текстуру, потому что в префиксе Wine не хватает компонентов DirectX.",
+   "tr": "Oyun çöktü: Wine önekinde DirectX parçaları eksik olduğu için bir doku yüklenemedi.",
+   "uk": "Виліт гри: не вдалося завантажити текстуру, бо в префіксі Wine бракує компонентів DirectX."
+  },
+  "fix": {
+   "en": "Go to Install and run Install Dependencies. It installs d3dx11_43, d3dcompiler_47 and the other DirectX parts into the prefix your runner uses, then launch again.",
+   "de": "Öffne Installation und führe Abhängigkeiten installieren aus. Das installiert d3dx11_43, d3dcompiler_47 und die übrigen DirectX-Teile in das Präfix, das dein Runner nutzt. Starte danach erneut.",
+   "es": "Ve a Instalación y ejecuta Instalar dependencias. Instala d3dx11_43, d3dcompiler_47 y el resto de componentes de DirectX en el prefijo que usa tu runner. Después vuelve a iniciar el juego.",
+   "fr": "Ouvre Installation et lance Installer les dépendances. Cela installe d3dx11_43, d3dcompiler_47 et les autres composants DirectX dans le préfixe utilisé par ton runner. Relance ensuite le jeu.",
+   "pl": "Przejdź do Instalacja i uruchom Zainstaluj zależności. Instaluje to d3dx11_43, d3dcompiler_47 i pozostałe części DirectX w prefiksie, którego używa twój runner. Potem uruchom grę ponownie.",
+   "pt": "Vá em Instalação e execute Instalar dependências. Ele instala d3dx11_43, d3dcompiler_47 e os demais componentes do DirectX no prefixo que o seu runner usa. Depois inicie o jogo de novo.",
+   "ro": "Mergi la Instalare și rulează Instalează dependențe. Instalează d3dx11_43, d3dcompiler_47 și celelalte componente DirectX în prefixul folosit de runner. Apoi pornește din nou jocul.",
+   "ru": "Откройте Установка и запустите Установить зависимости. Это установит d3dx11_43, d3dcompiler_47 и остальные компоненты DirectX в префикс, который использует ваш раннер. Затем запустите игру снова.",
+   "tr": "Kurulum'a git ve Bağımlılıkları kur'u çalıştır. Bu, d3dx11_43, d3dcompiler_47 ve diğer DirectX parçalarını runner'ının kullandığı öneke kurar. Sonra oyunu yeniden başlat.",
+   "uk": "Відкрийте Встановлення і запустіть Встановити залежності. Це встановить d3dx11_43, d3dcompiler_47 та інші компоненти DirectX у префікс, який використовує ваш раннер. Потім запустіть гру знову."
+  },
+  "confidence": "confirmed",
+  "platform": "linux",
+  "patterns": [
+   "D3DX11GetImageInfoFromMemory"
+  ],
+  "keywords": [
+   "texture",
+   "d3dx11",
+   "dds",
+   "deck",
+   "call failed"
+  ],
+  "people": 44,
+  "first_seen": "2023-11",
+  "last_seen": "2026-11",
+  "since_095": true
+ },
+ {
+  "id": "directx-runtime-missing",
+  "category": "System & runtime",
+  "title": {
+   "en": "Game won't start: a DirectX file is missing.",
+   "de": "Spiel startet nicht: Eine DirectX-Datei fehlt.",
+   "es": "El juego no arranca: falta un archivo de DirectX.",
+   "fr": "Le jeu ne démarre pas : un fichier DirectX manque.",
+   "pl": "Gra się nie uruchamia: brakuje pliku DirectX.",
+   "pt": "O jogo não inicia: falta um arquivo do DirectX.",
+   "ro": "Jocul nu pornește: lipsește un fișier DirectX.",
+   "ru": "Игра не запускается: не хватает файла DirectX.",
+   "tr": "Oyun açılmıyor: bir DirectX dosyası eksik.",
+   "uk": "Гра не запускається: бракує файлу DirectX."
+  },
+  "fix": {
+   "en": "Run Install Dependencies on the Install page. It installs the DirectX runtime files the game needs. On Windows, restart your PC afterwards, then launch again.",
+   "de": "Führe auf der Seite Installation Abhängigkeiten installieren aus. Das installiert die DirectX-Laufzeitdateien, die das Spiel braucht. Starte unter Windows danach den PC neu und starte das Spiel erneut.",
+   "es": "Ejecuta Instalar dependencias en la página Instalación. Instala los archivos de DirectX que necesita el juego. En Windows, reinicia el PC después y vuelve a iniciar el juego.",
+   "fr": "Lance Installer les dépendances sur la page Installation. Cela installe les fichiers DirectX dont le jeu a besoin. Sous Windows, redémarre ensuite le PC, puis relance le jeu.",
+   "pl": "Uruchom Zainstaluj zależności na stronie Instalacja. Instaluje to pliki DirectX potrzebne grze. W Windows uruchom potem ponownie komputer i włącz grę jeszcze raz.",
+   "pt": "Execute Instalar dependências na página Instalação. Isso instala os arquivos do DirectX de que o jogo precisa. No Windows, reinicie o PC depois e abra o jogo de novo.",
+   "ro": "Rulează Instalează dependențe pe pagina Instalare. Asta instalează fișierele DirectX de care are nevoie jocul. Pe Windows, repornește apoi PC-ul și pornește jocul din nou.",
+   "ru": "Запустите Установить зависимости на странице Установка. Это установит файлы DirectX, нужные игре. В Windows после этого перезагрузите ПК и снова запустите игру.",
+   "tr": "Kurulum sayfasında Bağımlılıkları kur'u çalıştır. Oyunun ihtiyaç duyduğu DirectX dosyalarını kurar. Windows'ta ardından bilgisayarı yeniden başlat ve oyunu tekrar aç.",
+   "uk": "Запустіть Встановити залежності на сторінці Встановлення. Це встановить файли DirectX, потрібні грі. У Windows після цього перезавантажте ПК і знову запустіть гру."
+  },
+  "confidence": "confirmed",
+  "platform": "any",
+  "patterns": [
+   "(d3dx(9|10|11)_4\\d|d3dcompiler_4[37]|xinput1_3|xaudio2_7)\\.dll\\W[\\s\\S]{0,200}?(not found|could not be found|is missing)"
+  ],
+  "keywords": [
+   "directx",
+   "d3dx11",
+   "d3dx9",
+   "d3dcompiler",
+   "dll",
+   "missing"
+  ],
+  "people": 28,
+  "first_seen": "2025-03",
+  "last_seen": "2026-12",
+  "since_095": true
+ },
+ {
+  "id": "concrt140-unimplemented",
+  "category": "Launcher & Wine",
+  "title": {
+   "en": "The game needs a newer Microsoft C++ runtime than this Proton provides.",
+   "de": "Das Spiel braucht eine neuere Microsoft-C++-Laufzeit, als dieses Proton mitbringt.",
+   "es": "El juego necesita un runtime de Microsoft C++ más nuevo del que trae este Proton.",
+   "fr": "Le jeu a besoin d'un runtime Microsoft C++ plus récent que celui de ce Proton.",
+   "pl": "Gra potrzebuje nowszego środowiska Microsoft C++, niż ma ten Proton.",
+   "pt": "O jogo precisa de um runtime Microsoft C++ mais novo do que este Proton traz.",
+   "ro": "Jocul are nevoie de un runtime Microsoft C++ mai nou decât cel din acest Proton.",
+   "ru": "Игре нужна более новая среда Microsoft C++, чем есть в этом Proton.",
+   "tr": "Oyun, bu Proton'un sunduğundan daha yeni bir Microsoft C++ çalışma zamanına ihtiyaç duyuyor.",
+   "uk": "Грі потрібне новіше середовище Microsoft C++, ніж має цей Proton."
+  },
+  "fix": {
+   "en": "Install the latest GE-Proton with Manage Proton-GE on the Play page, select it there and launch again. If it still fails, run Install Dependencies on the Install page.",
+   "de": "Installiere das neueste GE-Proton mit Proton-GE verwalten auf der Seite Spielen, wähle es dort aus und starte erneut. Klappt es immer noch nicht, führe auf der Seite Installation Abhängigkeiten installieren aus.",
+   "es": "Instala el último GE-Proton con Gestionar Proton-GE en la página Jugar, elígelo allí y vuelve a iniciar. Si sigue fallando, ejecuta Instalar dependencias en la página Instalación.",
+   "fr": "Installe le dernier GE-Proton avec Gérer Proton-GE sur la page Jouer, sélectionne-le et relance. Si ça échoue encore, lance Installer les dépendances sur la page Installation.",
+   "pl": "Zainstaluj najnowszy GE-Proton przyciskiem Zarządzaj Proton-GE na stronie Graj, wybierz go tam i uruchom ponownie. Jeśli dalej nie działa, uruchom Zainstaluj zależności na stronie Instalacja.",
+   "pt": "Instale o GE-Proton mais recente com Gerenciar Proton-GE na página Jogar, selecione-o lá e inicie de novo. Se ainda falhar, execute Instalar dependências na página Instalação.",
+   "ro": "Instalează cel mai nou GE-Proton cu Gestionează Proton-GE de pe pagina Joacă, alege-l acolo și pornește din nou. Dacă tot nu merge, rulează Instalează dependențe pe pagina Instalare.",
+   "ru": "Установите последний GE-Proton через Управление Proton-GE на странице Играть, выберите его там и запустите снова. Если не помогло, запустите Установить зависимости на странице Установка.",
+   "tr": "Oyna sayfasındaki Proton-GE'u yönet ile en yeni GE-Proton'u kur, orada seç ve yeniden başlat. Hâlâ olmuyorsa Kurulum sayfasında Bağımlılıkları kur'u çalıştır.",
+   "uk": "Встановіть найновіший GE-Proton через Керування Proton-GE на сторінці Грати, виберіть його там і запустіть знову. Якщо не допомогло, запустіть Встановити залежності на сторінці Встановлення."
+  },
+  "confidence": "confirmed",
+  "platform": "linux",
+  "patterns": [
+   "unimplemented function concrt140"
+  ],
+  "keywords": [
+   "concrt140",
+   "runtime",
+   "proton"
+  ],
+  "people": 6,
+  "first_seen": "2026-05",
+  "last_seen": "2026-11",
+  "since_095": true
+ },
+ {
+  "id": "oleh-sound-utils-outdated",
+  "category": "Mods (MO2)",
+  "title": {
+   "en": "Game crash: a mod with an older copy of Oleh's sound script is loaded over the newer one.",
+   "de": "Spielabsturz: Eine Mod mit einer älteren Kopie von Olehs Sound-Skript überschreibt die neuere.",
+   "es": "El juego se cerró: un mod con una copia antigua del script de sonido de Oleh se carga encima de la nueva.",
+   "fr": "Plantage du jeu : un mod avec une ancienne copie du script sonore d'Oleh passe devant la plus récente.",
+   "pl": "Awaria gry: mod ze starszą kopią skryptu dźwiękowego Oleha nadpisuje nowszą.",
+   "pt": "O jogo travou: um mod com uma cópia antiga do script de som do Oleh é carregado por cima da mais nova.",
+   "ro": "Jocul s-a închis: un mod cu o copie mai veche a scriptului de sunet al lui Oleh se încarcă peste cea nouă.",
+   "ru": "Вылет игры: мод со старой копией звукового скрипта Oleh перекрывает новую.",
+   "tr": "Oyun çöktü: Oleh'in ses betiğinin eski kopyasını taşıyan bir mod yenisinin üstüne yükleniyor.",
+   "uk": "Виліт гри: мод зі старою копією звукового скрипта Oleh перекриває нову."
+  },
+  "fix": {
+   "en": "Oleh's Weapon Sounds needs the newer oleh_sound_utils.script from Oleh's Miscellaneous Sound Improvements, but a mod higher in the load order has an older copy. In Mod Manager or MO2, move Oleh's Miscellaneous Sound Improvements above that mod (on ROMEO it is xx-Dark Signal Amplified Footsteps Extended v5 - Shrike), then start the game again.",
+   "de": "Oleh's Weapon Sounds braucht die neuere oleh_sound_utils.script aus Oleh's Miscellaneous Sound Improvements, aber eine Mod weiter oben in der Ladereihenfolge hat eine ältere Kopie. Verschiebe im Mod-Manager oder in MO2 Oleh's Miscellaneous Sound Improvements über diese Mod (bei ROMEO ist es xx-Dark Signal Amplified Footsteps Extended v5 - Shrike) und starte das Spiel erneut.",
+   "es": "Oleh's Weapon Sounds necesita el oleh_sound_utils.script nuevo de Oleh's Miscellaneous Sound Improvements, pero un mod más arriba en el orden de carga tiene una copia antigua. En el gestor de mods o en MO2, mueve Oleh's Miscellaneous Sound Improvements por encima de ese mod (en ROMEO es xx-Dark Signal Amplified Footsteps Extended v5 - Shrike) y vuelve a iniciar el juego.",
+   "fr": "Oleh's Weapon Sounds a besoin du oleh_sound_utils.script récent d'Oleh's Miscellaneous Sound Improvements, mais un mod placé plus haut dans l'ordre de chargement en a une ancienne copie. Dans le gestionnaire de mods ou MO2, place Oleh's Miscellaneous Sound Improvements au-dessus de ce mod (sur ROMEO, c'est xx-Dark Signal Amplified Footsteps Extended v5 - Shrike), puis relance le jeu.",
+   "pl": "Oleh's Weapon Sounds potrzebuje nowszego oleh_sound_utils.script z Oleh's Miscellaneous Sound Improvements, ale mod wyżej w kolejności ładowania ma starszą kopię. W Menedżerze modów lub MO2 przesuń Oleh's Miscellaneous Sound Improvements nad ten mod (w ROMEO to xx-Dark Signal Amplified Footsteps Extended v5 - Shrike) i uruchom grę ponownie.",
+   "pt": "Oleh's Weapon Sounds precisa do oleh_sound_utils.script mais novo do Oleh's Miscellaneous Sound Improvements, mas um mod mais acima na ordem de carregamento tem uma cópia antiga. No Gerenciador de mods ou no MO2, mova Oleh's Miscellaneous Sound Improvements para cima desse mod (no ROMEO é xx-Dark Signal Amplified Footsteps Extended v5 - Shrike) e inicie o jogo de novo.",
+   "ro": "Oleh's Weapon Sounds are nevoie de oleh_sound_utils.script nou din Oleh's Miscellaneous Sound Improvements, dar un mod mai sus în ordinea de încărcare are o copie veche. În Gestionar mod-uri sau în MO2, mută Oleh's Miscellaneous Sound Improvements deasupra acelui mod (în ROMEO e xx-Dark Signal Amplified Footsteps Extended v5 - Shrike), apoi pornește din nou jocul.",
+   "ru": "Oleh's Weapon Sounds нужен новый oleh_sound_utils.script из Oleh's Miscellaneous Sound Improvements, но мод выше в порядке загрузки содержит старую копию. В Менеджере модов или MO2 поставьте Oleh's Miscellaneous Sound Improvements выше этого мода (в ROMEO это xx-Dark Signal Amplified Footsteps Extended v5 - Shrike) и запустите игру снова.",
+   "tr": "Oleh's Weapon Sounds, Oleh's Miscellaneous Sound Improvements içindeki yeni oleh_sound_utils.script'e ihtiyaç duyar, ama yükleme sırasında daha yukarıdaki bir modda eski kopya var. Mod Yöneticisi'nde ya da MO2'de Oleh's Miscellaneous Sound Improvements'ı o modun üstüne taşı (ROMEO'da bu xx-Dark Signal Amplified Footsteps Extended v5 - Shrike) ve oyunu yeniden başlat.",
+   "uk": "Oleh's Weapon Sounds потрібен новий oleh_sound_utils.script з Oleh's Miscellaneous Sound Improvements, але мод вище в порядку завантаження має стару копію. У Менеджері модів або MO2 поставте Oleh's Miscellaneous Sound Improvements вище цього мода (у ROMEO це xx-Dark Signal Amplified Footsteps Extended v5 - Shrike) і запустіть гру знову."
+  },
+  "confidence": "confirmed",
+  "platform": "any",
+  "patterns": [
+   "oleh_sound_utils\\.script is missing or outdated"
+  ],
+  "keywords": [
+   "oleh",
+   "oleh_sound_utils",
+   "msig",
+   "scope_zoom_sounds",
+   "dark signal",
+   "romeo",
+   "sound"
+  ],
+  "people": 1,
+  "first_seen": "2026-12",
+  "last_seen": "2026-12",
+  "since_095": true
+ },
+ {
+  "id": "lua-pcall-failed",
+  "category": "Game crash",
+  "title": {
+   "en": "Game crash: a mod's Lua script failed.",
+   "de": "Spielabsturz: Das Lua-Skript einer Mod ist fehlgeschlagen.",
+   "es": "El juego se cerró: falló el script Lua de un mod.",
+   "fr": "Plantage du jeu : le script Lua d'un mod a échoué.",
+   "pl": "Awaria gry: skrypt Lua jednego z modów się nie powiódł.",
+   "pt": "O jogo travou: o script Lua de um mod falhou.",
+   "ro": "Jocul s-a închis: scriptul Lua al unui mod a eșuat.",
+   "ru": "Вылет игры: ошибка в Lua-скрипте мода.",
+   "tr": "Oyun çöktü: bir modun Lua betiği hata verdi.",
+   "uk": "Виліт гри: помилка в Lua-скрипті мода."
+  },
+  "fix": {
+   "en": "The script named in the Arguments line belongs to a mod. If you turned mods on or off recently, undo that. If you use magazines, set them up with GAMMA's own guide and don't enable 207- Mags Redux or Mags Buyable at Traders. Then run Verify Integrity on the Install page. If it started right after a GAMMA update, check the GAMMA Discord for a hotfix first.",
+   "de": "Das Skript in der Zeile Arguments gehört zu einer Mod. Wenn du kürzlich Mods aktiviert oder deaktiviert hast, mach das rückgängig. Wenn du Magazine nutzt, richte sie nach GAMMAs eigener Anleitung ein und aktiviere weder 207- Mags Redux noch Mags Buyable at Traders. Führe dann auf der Seite Installation Integrität prüfen aus. Begann es direkt nach einem GAMMA-Update, schau zuerst im GAMMA-Discord nach einem Hotfix.",
+   "es": "El script de la línea Arguments pertenece a un mod. Si activaste o desactivaste mods hace poco, deshaz el cambio. Si usas cargadores, configúralos con la guía de GAMMA y no actives 207- Mags Redux ni Mags Buyable at Traders. Luego ejecuta Verificar integridad en la página Instalación. Si empezó justo después de una actualización de GAMMA, busca primero un hotfix en el Discord de GAMMA.",
+   "fr": "Le script cité dans la ligne Arguments appartient à un mod. Si tu as activé ou désactivé des mods récemment, annule ce changement. Si tu utilises les chargeurs, configure-les avec le guide de GAMMA et n'active ni 207- Mags Redux ni Mags Buyable at Traders. Lance ensuite Vérifier l'intégrité sur la page Installation. Si cela a commencé juste après une mise à jour de GAMMA, cherche d'abord un correctif sur le Discord de GAMMA.",
+   "pl": "Skrypt z linii Arguments należy do moda. Jeśli ostatnio włączałeś lub wyłączałeś mody, cofnij to. Jeśli używasz magazynków, skonfiguruj je według poradnika GAMMA i nie włączaj 207- Mags Redux ani Mags Buyable at Traders. Potem uruchom Zweryfikuj integralność na stronie Instalacja. Jeśli zaczęło się zaraz po aktualizacji GAMMA, najpierw poszukaj poprawki na Discordzie GAMMA.",
+   "pt": "O script da linha Arguments pertence a um mod. Se você ativou ou desativou mods há pouco, desfaça isso. Se usa carregadores, configure-os pelo guia do próprio GAMMA e não ative 207- Mags Redux nem Mags Buyable at Traders. Depois execute Verificar integridade na página Instalação. Se começou logo depois de uma atualização do GAMMA, procure primeiro um hotfix no Discord do GAMMA.",
+   "ro": "Scriptul din linia Arguments aparține unui mod. Dacă ai activat sau dezactivat recent mod-uri, anulează schimbarea. Dacă folosești încărcătoare, configurează-le după ghidul GAMMA și nu activa 207- Mags Redux sau Mags Buyable at Traders. Apoi rulează Verifică integritatea pe pagina Instalare. Dacă a început imediat după o actualizare GAMMA, caută mai întâi un hotfix pe Discordul GAMMA.",
+   "ru": "Скрипт из строки Arguments принадлежит моду. Если вы недавно включали или выключали моды, верните как было. Если используете магазины, настройте их по руководству GAMMA и не включайте 207- Mags Redux и Mags Buyable at Traders. Затем запустите Проверить целостность на странице Установка. Если началось сразу после обновления GAMMA, сначала поищите хотфикс в Discord GAMMA.",
+   "tr": "Arguments satırındaki betik bir moda ait. Yakın zamanda mod açıp kapattıysan bunu geri al. Şarjör kullanıyorsan GAMMA'nın kendi rehberiyle kur ve 207- Mags Redux ya da Mags Buyable at Traders'ı açma. Sonra Kurulum sayfasında Bütünlüğü doğrula'yı çalıştır. Bir GAMMA güncellemesinden hemen sonra başladıysa önce GAMMA Discord'unda düzeltme ara.",
+   "uk": "Скрипт із рядка Arguments належить моду. Якщо ви нещодавно вмикали чи вимикали моди, поверніть як було. Якщо використовуєте магазини, налаштуйте їх за посібником GAMMA і не вмикайте 207- Mags Redux та Mags Buyable at Traders. Потім запустіть Перевірити цілісність на сторінці Встановлення. Якщо почалося одразу після оновлення GAMMA, спершу пошукайте хотфікс у Discord GAMMA."
+  },
+  "confidence": "maybe",
+  "platform": "any",
+  "patterns": [
+   "lua_pcall_failed",
+   "\\w+\\.script:\\d+:"
+  ],
+  "keywords": [
+   "lua",
+   "script",
+   "pcall"
+  ],
+  "people": 4910,
+  "first_seen": "2022-03",
+  "last_seen": "2026-12",
+  "since_095": true
+ },
+ {
+  "id": "missing-section-after-update",
+  "category": "Game crash",
+  "title": {
+   "en": "Game crash: a mod setting is missing.",
+   "de": "Spielabsturz: Eine Mod-Einstellung fehlt.",
+   "es": "El juego se cerró: falta un ajuste de un mod.",
+   "fr": "Plantage du jeu : un réglage de mod manque.",
+   "pl": "Awaria gry: brakuje ustawienia moda.",
+   "pt": "O jogo travou: falta uma configuração de mod.",
+   "ro": "Jocul s-a închis: lipsește o setare de mod.",
+   "ru": "Вылет игры: не хватает настройки мода.",
+   "tr": "Oyun çöktü: bir mod ayarı eksik.",
+   "uk": "Виліт гри: бракує налаштування мода."
+  },
+  "fix": {
+   "en": "If this started right after an install or update, run Verify Integrity on the Install page; a mod that didn't download completely is the usual cause. If you added or removed mods, start a new game to test: old saves can hold items from mods that are gone.",
+   "de": "Wenn das direkt nach einer Installation oder einem Update begann, führe auf der Seite Installation Integrität prüfen aus. Meist ist eine Mod nicht vollständig heruntergeladen. Wenn du Mods hinzugefügt oder entfernt hast, starte zum Testen ein neues Spiel: Alte Spielstände können Gegenstände aus Mods enthalten, die es nicht mehr gibt.",
+   "es": "Si empezó justo después de una instalación o actualización, ejecuta Verificar integridad en la página Instalación: lo habitual es un mod que no se descargó entero. Si añadiste o quitaste mods, empieza una partida nueva para probar: las partidas guardadas antiguas pueden tener objetos de mods que ya no están.",
+   "fr": "Si cela a commencé juste après une installation ou une mise à jour, lance Vérifier l'intégrité sur la page Installation : un mod mal téléchargé en est la cause habituelle. Si tu as ajouté ou retiré des mods, lance une nouvelle partie pour tester : les anciennes sauvegardes peuvent contenir des objets de mods disparus.",
+   "pl": "Jeśli zaczęło się zaraz po instalacji lub aktualizacji, uruchom Zweryfikuj integralność na stronie Instalacja: zwykle przyczyną jest mod, który nie pobrał się w całości. Jeśli dodawałeś lub usuwałeś mody, zacznij nową grę, żeby sprawdzić: stare zapisy mogą zawierać przedmioty z modów, których już nie ma.",
+   "pt": "Se começou logo depois de uma instalação ou atualização, execute Verificar integridade na página Instalação: o mais comum é um mod que não baixou por completo. Se você adicionou ou removeu mods, comece um jogo novo para testar: saves antigos podem ter itens de mods que não existem mais.",
+   "ro": "Dacă a început imediat după o instalare sau actualizare, rulează Verifică integritatea pe pagina Instalare: de obicei e un mod care nu s-a descărcat complet. Dacă ai adăugat sau ai scos mod-uri, începe un joc nou ca să testezi: salvările vechi pot conține obiecte din mod-uri care nu mai există.",
+   "ru": "Если это началось сразу после установки или обновления, запустите Проверить целостность на странице Установка: обычно виноват мод, который скачался не полностью. Если вы добавляли или удаляли моды, начните новую игру для проверки: старые сохранения могут содержать предметы из модов, которых больше нет.",
+   "tr": "Bu bir kurulum ya da güncellemeden hemen sonra başladıysa Kurulum sayfasında Bütünlüğü doğrula'yı çalıştır: genelde sebep tam inmemiş bir moddur. Mod eklediysen ya da kaldırdıysan denemek için yeni oyun başlat: eski kayıtlarda artık olmayan modlardan eşyalar kalabilir.",
+   "uk": "Якщо це почалося одразу після встановлення чи оновлення, запустіть Перевірити цілісність на сторінці Встановлення: зазвичай винен мод, який завантажився не повністю. Якщо ви додавали чи прибирали моди, почніть нову гру для перевірки: старі збереження можуть містити предмети з модів, яких уже немає."
+  },
+  "confidence": "maybe",
+  "platform": "any",
+  "patterns": [
+   "Can't open section"
+  ],
+  "keywords": [
+   "section",
+   "missing",
+   "r_section"
+  ],
+  "people": 1808,
+  "first_seen": "2022-02",
+  "last_seen": "2026-12",
+  "since_095": true
+ },
+ {
+  "id": "model-file-missing",
+  "category": "Install & download",
+  "title": {
+   "en": "Game crash: a 3D model file is missing.",
+   "de": "Spielabsturz: Eine 3D-Modelldatei fehlt.",
+   "es": "El juego se cerró: falta un archivo de modelo 3D.",
+   "fr": "Plantage du jeu : un fichier de modèle 3D manque.",
+   "pl": "Awaria gry: brakuje pliku modelu 3D.",
+   "pt": "O jogo travou: falta um arquivo de modelo 3D.",
+   "ro": "Jocul s-a închis: lipsește un fișier de model 3D.",
+   "ru": "Вылет игры: не хватает файла 3D-модели.",
+   "tr": "Oyun çöktü: bir 3B model dosyası eksik.",
+   "uk": "Виліт гри: бракує файлу 3D-моделі."
+  },
+  "fix": {
+   "en": "A mod is missing a model file, usually because it didn't unpack completely. Run Verify Integrity on the Install page; if the model belongs to a mod you added, reinstall it.",
+   "de": "Einer Mod fehlt eine Modelldatei, meist weil sie nicht vollständig entpackt wurde. Führe auf der Seite Installation Integrität prüfen aus. Gehört das Modell zu einer Mod, die du hinzugefügt hast, installiere sie neu.",
+   "es": "A un mod le falta un archivo de modelo, normalmente porque no se descomprimió entero. Ejecuta Verificar integridad en la página Instalación. Si el modelo es de un mod que añadiste, reinstálalo.",
+   "fr": "Il manque un fichier de modèle à un mod, souvent parce qu'il n'a pas été entièrement décompressé. Lance Vérifier l'intégrité sur la page Installation. Si le modèle appartient à un mod que tu as ajouté, réinstalle-le.",
+   "pl": "W jednym z modów brakuje pliku modelu, zwykle dlatego, że nie rozpakował się w całości. Uruchom Zweryfikuj integralność na stronie Instalacja. Jeśli model należy do moda dodanego przez ciebie, zainstaluj go ponownie.",
+   "pt": "Falta um arquivo de modelo em um mod, geralmente porque ele não foi descompactado por completo. Execute Verificar integridade na página Instalação. Se o modelo for de um mod que você adicionou, reinstale-o.",
+   "ro": "Unui mod îi lipsește un fișier de model, de obicei pentru că nu s-a dezarhivat complet. Rulează Verifică integritatea pe pagina Instalare. Dacă modelul aparține unui mod adăugat de tine, reinstalează-l.",
+   "ru": "В моде не хватает файла модели, обычно потому что он распаковался не полностью. Запустите Проверить целостность на странице Установка. Если модель из мода, который вы добавили, переустановите его.",
+   "tr": "Bir modda model dosyası eksik, genelde tam açılmadığı için. Kurulum sayfasında Bütünlüğü doğrula'yı çalıştır. Model senin eklediğin bir moda aitse onu yeniden kur.",
+   "uk": "У моді бракує файлу моделі, зазвичай тому, що він розпакувався не повністю. Запустіть Перевірити цілісність на сторінці Встановлення. Якщо модель з мода, який ви додали, перевстановіть його."
+  },
+  "confidence": "maybe",
+  "platform": "any",
+  "patterns": [
+   "Can't find model file",
+   "CModelPool::?Instance_Load",
+   "Invalid visual",
+   "Unknown visual type",
+   "Can't find motion file",
+   "MODEL: missing bone"
+  ],
+  "keywords": [
+   "model",
+   "ogf"
+  ],
+  "people": 1408,
+  "first_seen": "2023-05",
+  "last_seen": "2026-12",
+  "since_095": true
+ },
+ {
+  "id": "missing-variable",
+  "category": "Game crash",
+  "title": {
+   "en": "Game crash: an item or weapon is missing a setting.",
+   "de": "Spielabsturz: Einem Gegenstand oder einer Waffe fehlt eine Einstellung.",
+   "es": "El juego se cerró: a un objeto o arma le falta un ajuste.",
+   "fr": "Plantage du jeu : il manque un réglage à un objet ou une arme.",
+   "pl": "Awaria gry: przedmiotowi lub broni brakuje ustawienia.",
+   "pt": "O jogo travou: falta uma configuração a um item ou arma.",
+   "ro": "Jocul s-a închis: unui obiect sau unei arme îi lipsește o setare.",
+   "ru": "Вылет игры: у предмета или оружия не хватает настройки.",
+   "tr": "Oyun çöktü: bir eşyanın ya da silahın bir ayarı eksik.",
+   "uk": "Виліт гри: у предмета чи зброї бракує налаштування."
+  },
+  "fix": {
+   "en": "The item named in the error is missing a value, usually because a mod didn't install completely or a mod you added doesn't fit this GAMMA version. Run Verify Integrity on the Install page; if you added mods recently, turn the newest ones off in Mod Manager.",
+   "de": "Dem Gegenstand aus der Fehlermeldung fehlt ein Wert, meist weil eine Mod nicht vollständig installiert ist oder eine hinzugefügte Mod nicht zu dieser GAMMA-Version passt. Führe auf der Seite Installation Integrität prüfen aus. Wenn du kürzlich Mods hinzugefügt hast, schalte die neuesten im Mod-Manager aus.",
+   "es": "Al objeto del error le falta un valor, normalmente porque un mod no se instaló entero o un mod que añadiste no encaja con esta versión de GAMMA. Ejecuta Verificar integridad en la página Instalación. Si añadiste mods hace poco, desactiva los más nuevos en el gestor de mods.",
+   "fr": "Il manque une valeur à l'objet cité dans l'erreur, souvent parce qu'un mod n'est pas entièrement installé ou qu'un mod ajouté ne convient pas à cette version de GAMMA. Lance Vérifier l'intégrité sur la page Installation. Si tu as ajouté des mods récemment, désactive les plus récents dans le gestionnaire de mods.",
+   "pl": "Przedmiotowi z komunikatu brakuje wartości, zwykle dlatego, że mod nie zainstalował się w całości albo dodany mod nie pasuje do tej wersji GAMMA. Uruchom Zweryfikuj integralność na stronie Instalacja. Jeśli niedawno dodałeś mody, wyłącz najnowsze w Menedżerze modów.",
+   "pt": "Falta um valor ao item citado no erro, geralmente porque um mod não instalou por completo ou um mod que você adicionou não combina com esta versão do GAMMA. Execute Verificar integridade na página Instalação. Se adicionou mods há pouco, desative os mais novos no Gerenciador de mods.",
+   "ro": "Obiectului din eroare îi lipsește o valoare, de obicei pentru că un mod nu s-a instalat complet sau un mod adăugat nu se potrivește cu această versiune de GAMMA. Rulează Verifică integritatea pe pagina Instalare. Dacă ai adăugat recent mod-uri, dezactivează-le pe cele mai noi în Gestionar mod-uri.",
+   "ru": "У предмета из ошибки нет значения, обычно потому что мод установился не полностью или добавленный мод не подходит к этой версии GAMMA. Запустите Проверить целостность на странице Установка. Если вы недавно добавляли моды, отключите самые новые в Менеджере модов.",
+   "tr": "Hatadaki eşyanın bir değeri eksik, genelde bir mod tam kurulmadığı ya da eklediğin bir mod bu GAMMA sürümüne uymadığı için. Kurulum sayfasında Bütünlüğü doğrula'yı çalıştır. Yakın zamanda mod eklediysen en yenilerini Mod Yöneticisi'nde kapat.",
+   "uk": "У предмета з помилки немає значення, зазвичай тому, що мод встановився не повністю або доданий мод не підходить до цієї версії GAMMA. Запустіть Перевірити цілісність на сторінці Встановлення. Якщо ви нещодавно додавали моди, вимкніть найновіші в Менеджері модів."
+  },
+  "confidence": "maybe",
+  "platform": "any",
+  "patterns": [
+   "Can't find variable"
+  ],
+  "keywords": [
+   "variable",
+   "missing setting",
+   "class"
+  ],
+  "people": 809,
+  "first_seen": "2025-06",
+  "last_seen": "2026-12",
+  "since_095": true
+ },
+ {
+  "id": "duplicate-section-override",
+  "category": "Mods (MO2)",
+  "title": {
+   "en": "Game crash: two mods define the same setting.",
+   "de": "Spielabsturz: Zwei Mods legen dieselbe Einstellung fest.",
+   "es": "El juego se cerró: dos mods definen el mismo ajuste.",
+   "fr": "Plantage du jeu : deux mods définissent le même réglage.",
+   "pl": "Awaria gry: dwa mody definiują to samo ustawienie.",
+   "pt": "O jogo travou: dois mods definem a mesma configuração.",
+   "ro": "Jocul s-a închis: două mod-uri definesc aceeași setare.",
+   "ru": "Вылет игры: два мода задают одну и ту же настройку.",
+   "tr": "Oyun çöktü: iki mod aynı ayarı tanımlıyor.",
+   "uk": "Виліт гри: два моди задають одне й те саме налаштування."
+  },
+  "fix": {
+   "en": "The section named in the error is defined twice. If you added mods, disable the newest one. Otherwise run Verify Integrity on the Install page; leftovers from an older GAMMA version can cause this.",
+   "de": "Der Abschnitt aus der Fehlermeldung ist doppelt definiert. Wenn du Mods hinzugefügt hast, deaktiviere die neueste. Sonst führe auf der Seite Installation Integrität prüfen aus. Reste einer älteren GAMMA-Version können das verursachen.",
+   "es": "La sección del error está definida dos veces. Si añadiste mods, desactiva el más reciente. Si no, ejecuta Verificar integridad en la página Instalación: los restos de una versión antigua de GAMMA pueden causarlo.",
+   "fr": "La section citée dans l'erreur est définie deux fois. Si tu as ajouté des mods, désactive le plus récent. Sinon, lance Vérifier l'intégrité sur la page Installation : des restes d'une ancienne version de GAMMA peuvent en être la cause.",
+   "pl": "Sekcja z komunikatu jest zdefiniowana dwa razy. Jeśli dodałeś mody, wyłącz najnowszy. W przeciwnym razie uruchom Zweryfikuj integralność na stronie Instalacja: przyczyną mogą być pozostałości starszej wersji GAMMA.",
+   "pt": "A seção citada no erro está definida duas vezes. Se você adicionou mods, desative o mais recente. Caso contrário, execute Verificar integridade na página Instalação: restos de uma versão antiga do GAMMA podem causar isso.",
+   "ro": "Secțiunea din eroare e definită de două ori. Dacă ai adăugat mod-uri, dezactivează-l pe cel mai nou. Altfel rulează Verifică integritatea pe pagina Instalare: resturi dintr-o versiune mai veche de GAMMA pot cauza asta.",
+   "ru": "Секция из ошибки определена дважды. Если вы добавляли моды, отключите самый новый. Иначе запустите Проверить целостность на странице Установка: причиной могут быть остатки старой версии GAMMA.",
+   "tr": "Hatadaki bölüm iki kez tanımlanmış. Mod eklediysen en yenisini kapat. Aksi hâlde Kurulum sayfasında Bütünlüğü doğrula'yı çalıştır: eski bir GAMMA sürümünden kalanlar buna yol açabilir.",
+   "uk": "Секція з помилки визначена двічі. Якщо ви додавали моди, вимкніть найновіший. Інакше запустіть Перевірити цілісність на сторінці Встановлення: причиною можуть бути залишки старої версії GAMMA."
+  },
+  "confidence": "maybe",
+  "platform": "any",
+  "patterns": [
+   "wasn't marked as an override",
+   "Attem(p)?t?ed to override section",
+   "Duplicate section '[^']+' found",
+   "has cyclical dependencies"
+  ],
+  "keywords": [
+   "duplicate",
+   "override",
+   "section",
+   "dltx"
+  ],
+  "people": 548,
+  "first_seen": "2024-12",
+  "last_seen": "2026-12",
+  "since_095": true
+ },
+ {
+  "id": "shader-compile-failed",
+  "category": "System & runtime",
+  "title": {
+   "en": "Game crash: a shader failed to compile.",
+   "de": "Spielabsturz: Ein Shader ließ sich nicht kompilieren.",
+   "es": "El juego se cerró: no se pudo compilar un shader.",
+   "fr": "Plantage du jeu : un shader n'a pas pu être compilé.",
+   "pl": "Awaria gry: nie udało się skompilować shadera.",
+   "pt": "O jogo travou: um shader não compilou.",
+   "ro": "Jocul s-a închis: un shader nu s-a putut compila.",
+   "ru": "Вылет игры: не удалось скомпилировать шейдер.",
+   "tr": "Oyun çöktü: bir shader derlenemedi.",
+   "uk": "Виліт гри: не вдалося скомпілювати шейдер."
+  },
+  "fix": {
+   "en": "Use Utilities, Clear shader cache, then start the game again. If it keeps failing, run Verify Integrity on the Install page and update your graphics driver.",
+   "de": "Nutze Werkzeuge, Shader-Cache leeren, und starte das Spiel erneut. Passiert es weiter, führe auf der Seite Installation Integrität prüfen aus und aktualisiere deinen Grafiktreiber.",
+   "es": "Usa Utilidades, Limpiar el caché de shaders, y vuelve a iniciar el juego. Si sigue fallando, ejecuta Verificar integridad en la página Instalación y actualiza el controlador gráfico.",
+   "fr": "Utilise Utilitaires, Nettoyer le cache de shaders, puis relance le jeu. Si ça continue, lance Vérifier l'intégrité sur la page Installation et mets à jour ton pilote graphique.",
+   "pl": "Użyj Narzędzia, Wyczyść cache shaderów, i uruchom grę ponownie. Jeśli to się powtarza, uruchom Zweryfikuj integralność na stronie Instalacja i zaktualizuj sterownik karty graficznej.",
+   "pt": "Use Utilitários, Limpar o cache de shaders, e inicie o jogo de novo. Se continuar falhando, execute Verificar integridade na página Instalação e atualize o driver de vídeo.",
+   "ro": "Folosește Utilitare, Șterge cache-ul de shader, și pornește din nou jocul. Dacă se repetă, rulează Verifică integritatea pe pagina Instalare și actualizează driverul plăcii video.",
+   "ru": "Выберите Утилиты, Очистить кэш шейдеров, и запустите игру снова. Если повторяется, запустите Проверить целостность на странице Установка и обновите драйвер видеокарты.",
+   "tr": "Araçlar, Shader önbelleğini temizle'yi kullan ve oyunu yeniden başlat. Devam ederse Kurulum sayfasında Bütünlüğü doğrula'yı çalıştır ve ekran kartı sürücünü güncelle.",
+   "uk": "Виберіть Утиліти, Очистити кеш шейдерів, і запустіть гру знову. Якщо повторюється, запустіть Перевірити цілісність на сторінці Встановлення й оновіть драйвер відеокарти."
+  },
+  "confidence": "maybe",
+  "platform": "any",
+  "patterns": [
+   "Shader .{0,200}compilation failed"
+  ],
+  "keywords": [
+   "shader",
+   "compilation",
+   "compile"
+  ],
+  "people": 540,
+  "first_seen": "2023-11",
+  "last_seen": "2026-12",
+  "since_095": true
+ },
+ {
+  "id": "texture-load-one-file",
+  "category": "Install & download",
+  "title": {
+   "en": "Game crash: one texture file is missing or broken.",
+   "de": "Spielabsturz: Eine Texturdatei fehlt oder ist beschädigt.",
+   "es": "El juego se cerró: falta un archivo de textura o está dañado.",
+   "fr": "Plantage du jeu : un fichier de texture manque ou est endommagé.",
+   "pl": "Awaria gry: brakuje pliku tekstury albo jest uszkodzony.",
+   "pt": "O jogo travou: um arquivo de textura está faltando ou danificado.",
+   "ro": "Jocul s-a închis: un fișier de textură lipsește sau e deteriorat.",
+   "ru": "Вылет игры: файл текстуры отсутствует или повреждён.",
+   "tr": "Oyun çöktü: bir doku dosyası eksik ya da bozuk.",
+   "uk": "Виліт гри: файл текстури відсутній або пошкоджений."
+  },
+  "fix": {
+   "en": "The texture named in the error belongs to a mod. Run Verify Integrity on the Install page to repair GAMMA's mods; if the texture comes from a mod you added yourself, reinstall or disable that mod.",
+   "de": "Die Textur aus der Fehlermeldung gehört zu einer Mod. Führe auf der Seite Installation Integrität prüfen aus, um GAMMAs Mods zu reparieren. Stammt die Textur aus einer Mod, die du selbst hinzugefügt hast, installiere diese Mod neu oder deaktiviere sie.",
+   "es": "La textura del error pertenece a un mod. Ejecuta Verificar integridad en la página Instalación para reparar los mods de GAMMA. Si la textura es de un mod que añadiste tú, reinstálalo o desactívalo.",
+   "fr": "La texture citée dans l'erreur appartient à un mod. Lance Vérifier l'intégrité sur la page Installation pour réparer les mods de GAMMA. Si la texture vient d'un mod que tu as ajouté toi-même, réinstalle ou désactive ce mod.",
+   "pl": "Tekstura z komunikatu należy do moda. Uruchom Zweryfikuj integralność na stronie Instalacja, aby naprawić mody GAMMA. Jeśli tekstura pochodzi z moda dodanego przez ciebie, zainstaluj go ponownie albo go wyłącz.",
+   "pt": "A textura citada no erro pertence a um mod. Execute Verificar integridade na página Instalação para reparar os mods do GAMMA. Se a textura vem de um mod que você mesmo adicionou, reinstale ou desative esse mod.",
+   "ro": "Textura din eroare aparține unui mod. Rulează Verifică integritatea pe pagina Instalare ca să repari mod-urile GAMMA. Dacă textura vine dintr-un mod adăugat de tine, reinstalează-l sau dezactivează-l.",
+   "ru": "Текстура из ошибки принадлежит моду. Запустите Проверить целостность на странице Установка, чтобы восстановить моды GAMMA. Если текстура из мода, который вы добавили сами, переустановите или отключите этот мод.",
+   "tr": "Hatadaki doku bir moda ait. GAMMA'nın modlarını onarmak için Kurulum sayfasında Bütünlüğü doğrula'yı çalıştır. Doku senin eklediğin bir moddan geliyorsa o modu yeniden kur ya da kapat.",
+   "uk": "Текстура з помилки належить моду. Запустіть Перевірити цілісність на сторінці Встановлення, щоб відновити моди GAMMA. Якщо текстура з мода, який ви додали самі, перевстановіть або вимкніть цей мод."
+  },
+  "confidence": "maybe",
+  "platform": "any",
+  "patterns": [
+   "texture_load[\\s\\S]{0,400}\\.dds"
+  ],
+  "keywords": [
+   "texture",
+   "dds"
+  ],
+  "people": 489,
+  "first_seen": "2023-11",
+  "last_seen": "2026-12",
+  "since_095": true
+ },
+ {
+  "id": "missing-include-file",
+  "category": "Install & download",
+  "title": {
+   "en": "Game crash: a settings file is missing.",
+   "de": "Spielabsturz: Eine Einstellungsdatei fehlt.",
+   "es": "El juego se cerró: falta un archivo de ajustes.",
+   "fr": "Plantage du jeu : un fichier de réglages manque.",
+   "pl": "Awaria gry: brakuje pliku ustawień.",
+   "pt": "O jogo travou: falta um arquivo de configurações.",
+   "ro": "Jocul s-a închis: lipsește un fișier de setări.",
+   "ru": "Вылет игры: не хватает файла настроек.",
+   "tr": "Oyun çöktü: bir ayar dosyası eksik.",
+   "uk": "Виліт гри: бракує файлу налаштувань."
+  },
+  "fix": {
+   "en": "Run Verify Integrity on the Install page. It checks Anomaly's files against their official checksums and GAMMA's mods, and repairs what's missing.",
+   "de": "Führe auf der Seite Installation Integrität prüfen aus. Es prüft Anomalys Dateien gegen ihre offiziellen Prüfsummen sowie GAMMAs Mods und repariert, was fehlt.",
+   "es": "Ejecuta Verificar integridad en la página Instalación. Comprueba los archivos de Anomaly con sus sumas de control oficiales y los mods de GAMMA, y repara lo que falte.",
+   "fr": "Lance Vérifier l'intégrité sur la page Installation. Il compare les fichiers d'Anomaly à leurs sommes de contrôle officielles, vérifie les mods de GAMMA et répare ce qui manque.",
+   "pl": "Uruchom Zweryfikuj integralność na stronie Instalacja. Sprawdza pliki Anomaly z ich oficjalnymi sumami kontrolnymi oraz mody GAMMA i naprawia to, czego brakuje.",
+   "pt": "Execute Verificar integridade na página Instalação. Ele confere os arquivos do Anomaly com as somas de verificação oficiais e os mods do GAMMA, e repara o que falta.",
+   "ro": "Rulează Verifică integritatea pe pagina Instalare. Verifică fișierele Anomaly cu sumele de control oficiale și mod-urile GAMMA și repară ce lipsește.",
+   "ru": "Запустите Проверить целостность на странице Установка. Она сверит файлы Anomaly с официальными контрольными суммами, проверит моды GAMMA и восстановит недостающее.",
+   "tr": "Kurulum sayfasında Bütünlüğü doğrula'yı çalıştır. Anomaly dosyalarını resmî sağlama toplamlarıyla ve GAMMA'nın modlarını kontrol eder, eksikleri onarır.",
+   "uk": "Запустіть Перевірити цілісність на сторінці Встановлення. Вона звірить файли Anomaly з офіційними контрольними сумами, перевірить моди GAMMA і відновить те, чого бракує."
+  },
+  "confidence": "maybe",
+  "platform": "any",
+  "patterns": [
+   "Can't find include file"
+  ],
+  "keywords": [
+   "include",
+   "ltx",
+   "loadfile"
+  ],
+  "people": 405,
+  "first_seen": "2025-08",
+  "last_seen": "2026-12",
+  "since_095": true
+ },
+ {
+  "id": "weapon-sounds-include",
+  "category": "Install & download",
+  "title": {
+   "en": "Game crash: a weapon sound settings file is missing.",
+   "de": "Spielabsturz: Eine Einstellungsdatei für Waffengeräusche fehlt.",
+   "es": "El juego se cerró: falta un archivo de ajustes de sonidos de armas.",
+   "fr": "Plantage du jeu : un fichier de réglages des sons d'armes manque.",
+   "pl": "Awaria gry: brakuje pliku ustawień dźwięków broni.",
+   "pt": "O jogo travou: falta um arquivo de configurações de sons de armas.",
+   "ro": "Jocul s-a închis: lipsește un fișier de setări pentru sunetele armelor.",
+   "ru": "Вылет игры: не хватает файла настроек звуков оружия.",
+   "tr": "Oyun çöktü: bir silah sesi ayar dosyası eksik.",
+   "uk": "Виліт гри: бракує файлу налаштувань звуків зброї."
+  },
+  "fix": {
+   "en": "GAMMA's files are incomplete. Run Verify Integrity on the Install page; if your antivirus quarantined files, add the GAMMA and Anomaly folders to its exclusions first.",
+   "de": "GAMMAs Dateien sind unvollständig. Führe auf der Seite Installation Integrität prüfen aus. Wenn dein Virenschutz Dateien in Quarantäne verschoben hat, füge zuerst die Ordner GAMMA und Anomaly zu seinen Ausnahmen hinzu.",
+   "es": "Los archivos de GAMMA están incompletos. Ejecuta Verificar integridad en la página Instalación. Si tu antivirus puso archivos en cuarentena, añade primero las carpetas GAMMA y Anomaly a sus exclusiones.",
+   "fr": "Les fichiers de GAMMA sont incomplets. Lance Vérifier l'intégrité sur la page Installation. Si ton antivirus a mis des fichiers en quarantaine, ajoute d'abord les dossiers GAMMA et Anomaly à ses exclusions.",
+   "pl": "Pliki GAMMA są niekompletne. Uruchom Zweryfikuj integralność na stronie Instalacja. Jeśli antywirus przeniósł pliki do kwarantanny, najpierw dodaj foldery GAMMA i Anomaly do jego wyjątków.",
+   "pt": "Os arquivos do GAMMA estão incompletos. Execute Verificar integridade na página Instalação. Se o seu antivírus colocou arquivos em quarentena, adicione antes as pastas GAMMA e Anomaly às exclusões dele.",
+   "ro": "Fișierele GAMMA sunt incomplete. Rulează Verifică integritatea pe pagina Instalare. Dacă antivirusul a pus fișiere în carantină, adaugă mai întâi folderele GAMMA și Anomaly la excepțiile lui.",
+   "ru": "Файлы GAMMA неполные. Запустите Проверить целостность на странице Установка. Если антивирус отправил файлы в карантин, сначала добавьте папки GAMMA и Anomaly в его исключения.",
+   "tr": "GAMMA'nın dosyaları eksik. Kurulum sayfasında Bütünlüğü doğrula'yı çalıştır. Antivirüsün dosyaları karantinaya aldıysa önce GAMMA ve Anomaly klasörlerini istisnalarına ekle.",
+   "uk": "Файли GAMMA неповні. Запустіть Перевірити цілісність на сторінці Встановлення. Якщо антивірус відправив файли в карантин, спершу додайте папки GAMMA і Anomaly до його винятків."
+  },
+  "confidence": "maybe",
+  "platform": "any",
+  "patterns": [
+   "(aug_\\d+mm|groza)_new_sounds\\.ltx"
+  ],
+  "keywords": [
+   "sounds",
+   "aug",
+   "groza",
+   "include"
+  ],
+  "people": 341,
+  "first_seen": "2025-12",
+  "last_seen": "2026-12",
+  "since_095": true
+ },
+ {
+  "id": "xml-node-not-found",
+  "category": "Install & download",
+  "title": {
+   "en": "Game crash: a menu or dialog file is incomplete.",
+   "de": "Spielabsturz: Eine Menü- oder Dialogdatei ist unvollständig.",
+   "es": "El juego se cerró: un archivo de menú o diálogo está incompleto.",
+   "fr": "Plantage du jeu : un fichier de menu ou de dialogue est incomplet.",
+   "pl": "Awaria gry: plik menu lub dialogu jest niekompletny.",
+   "pt": "O jogo travou: um arquivo de menu ou diálogo está incompleto.",
+   "ro": "Jocul s-a închis: un fișier de meniu sau dialog e incomplet.",
+   "ru": "Вылет игры: файл меню или диалога неполный.",
+   "tr": "Oyun çöktü: bir menü ya da diyalog dosyası eksik.",
+   "uk": "Виліт гри: файл меню чи діалогу неповний."
+  },
+  "fix": {
+   "en": "An interface or dialog file is missing a part, usually because a mod is incomplete or an added UI mod doesn't fit GAMMA. Run Verify Integrity on the Install page; if you added UI mods, turn them off in Mod Manager.",
+   "de": "Einer Oberflächen- oder Dialogdatei fehlt ein Teil, meist weil eine Mod unvollständig ist oder eine hinzugefügte UI-Mod nicht zu GAMMA passt. Führe auf der Seite Installation Integrität prüfen aus. Wenn du UI-Mods hinzugefügt hast, schalte sie im Mod-Manager aus.",
+   "es": "A un archivo de interfaz o diálogo le falta una parte, normalmente porque un mod está incompleto o un mod de interfaz añadido no encaja con GAMMA. Ejecuta Verificar integridad en la página Instalación. Si añadiste mods de interfaz, desactívalos en el gestor de mods.",
+   "fr": "Il manque une partie à un fichier d'interface ou de dialogue, souvent parce qu'un mod est incomplet ou qu'un mod d'interface ajouté ne convient pas à GAMMA. Lance Vérifier l'intégrité sur la page Installation. Si tu as ajouté des mods d'interface, désactive-les dans le gestionnaire de mods.",
+   "pl": "W pliku interfejsu lub dialogu brakuje części, zwykle dlatego, że mod jest niekompletny albo dodany mod interfejsu nie pasuje do GAMMA. Uruchom Zweryfikuj integralność na stronie Instalacja. Jeśli dodałeś mody interfejsu, wyłącz je w Menedżerze modów.",
+   "pt": "Falta uma parte em um arquivo de interface ou diálogo, geralmente porque um mod está incompleto ou um mod de interface adicionado não combina com o GAMMA. Execute Verificar integridade na página Instalação. Se adicionou mods de interface, desative-os no Gerenciador de mods.",
+   "ro": "Unui fișier de interfață sau dialog îi lipsește o parte, de obicei pentru că un mod e incomplet sau un mod de interfață adăugat nu se potrivește cu GAMMA. Rulează Verifică integritatea pe pagina Instalare. Dacă ai adăugat mod-uri de interfață, dezactivează-le în Gestionar mod-uri.",
+   "ru": "В файле интерфейса или диалога не хватает части, обычно потому что мод неполный или добавленный мод интерфейса не подходит к GAMMA. Запустите Проверить целостность на странице Установка. Если вы добавляли моды интерфейса, выключите их в Менеджере модов.",
+   "tr": "Bir arayüz ya da diyalog dosyasının bir parçası eksik, genelde bir mod eksik olduğu ya da eklenen bir arayüz modu GAMMA'ya uymadığı için. Kurulum sayfasında Bütünlüğü doğrula'yı çalıştır. Arayüz modları eklediysen Mod Yöneticisi'nde kapat.",
+   "uk": "У файлі інтерфейсу чи діалогу бракує частини, зазвичай тому, що мод неповний або доданий мод інтерфейсу не підходить до GAMMA. Запустіть Перевірити цілісність на сторінці Встановлення. Якщо ви додавали моди інтерфейсу, вимкніть їх у Менеджері модів."
+  },
+  "confidence": "maybe",
+  "platform": "any",
+  "patterns": [
+   "XML node not found",
+   "CXml::?Load"
+  ],
+  "keywords": [
+   "xml",
+   "ui",
+   "dialog",
+   "menu"
+  ],
+  "people": 339,
+  "first_seen": "2026-05",
+  "last_seen": "2026-12",
+  "since_095": true
+ },
+ {
+  "id": "invalid-parameter-broken-install",
+  "category": "Install & download",
+  "title": {
+   "en": "Game crash: the modpack install is broken or out of date.",
+   "de": "Spielabsturz: Die Modpack-Installation ist beschädigt oder veraltet.",
+   "es": "El juego se cerró: la instalación del modpack está dañada o desactualizada.",
+   "fr": "Plantage du jeu : l'installation du modpack est endommagée ou dépassée.",
+   "pl": "Awaria gry: instalacja modpacka jest uszkodzona albo nieaktualna.",
+   "pt": "O jogo travou: a instalação do modpack está danificada ou desatualizada.",
+   "ro": "Jocul s-a închis: instalarea modpack-ului e deteriorată sau învechită.",
+   "ru": "Вылет игры: установка модпака повреждена или устарела.",
+   "tr": "Oyun çöktü: modpaket kurulumu bozuk ya da eski.",
+   "uk": "Виліт гри: встановлення модпака пошкоджене або застаріле."
+  },
+  "fix": {
+   "en": "Update GAMMA on the Updates page. If you added or enabled extra mods, turn them off or use Restore Original Order in Mod Manager, then run Verify Integrity on the Install page.",
+   "de": "Aktualisiere GAMMA auf der Seite Updates. Wenn du zusätzliche Mods hinzugefügt oder aktiviert hast, schalte sie aus oder nutze Ursprüngliche Reihenfolge wiederherstellen im Mod-Manager, und führe dann auf der Seite Installation Integrität prüfen aus.",
+   "es": "Actualiza GAMMA en la página Actualizaciones. Si añadiste o activaste mods extra, desactívalos o usa Restaurar orden original en el gestor de mods, y después ejecuta Verificar integridad en la página Instalación.",
+   "fr": "Mets GAMMA à jour sur la page Mises à jour. Si tu as ajouté ou activé des mods supplémentaires, désactive-les ou utilise Restaurer l'ordre d'origine dans le gestionnaire de mods, puis lance Vérifier l'intégrité sur la page Installation.",
+   "pl": "Zaktualizuj GAMMA na stronie Aktualizacje. Jeśli dodałeś lub włączyłeś dodatkowe mody, wyłącz je albo użyj Przywróć pierwotną kolejność w Menedżerze modów, a potem uruchom Zweryfikuj integralność na stronie Instalacja.",
+   "pt": "Atualize o GAMMA na página Atualizações. Se você adicionou ou ativou mods extras, desative-os ou use Restaurar ordem original no Gerenciador de mods e depois execute Verificar integridade na página Instalação.",
+   "ro": "Actualizează GAMMA pe pagina Actualizări. Dacă ai adăugat sau activat mod-uri în plus, dezactivează-le sau folosește Restaurează ordinea originală în Gestionar mod-uri, apoi rulează Verifică integritatea pe pagina Instalare.",
+   "ru": "Обновите GAMMA на странице Обновления. Если вы добавляли или включали дополнительные моды, отключите их или используйте Восстановить исходный порядок в Менеджере модов, затем запустите Проверить целостность на странице Установка.",
+   "tr": "GAMMA'yı Güncellemeler sayfasında güncelle. Ek mod eklediysen ya da açtıysan onları kapat veya Mod Yöneticisi'nde Orijinal sırayı geri yükle'yi kullan, sonra Kurulum sayfasında Bütünlüğü doğrula'yı çalıştır.",
+   "uk": "Оновіть GAMMA на сторінці Оновлення. Якщо ви додавали чи вмикали додаткові моди, вимкніть їх або скористайтеся Відновити початковий порядок у Менеджері модів, потім запустіть Перевірити цілісність на сторінці Встановлення."
+  },
+  "confidence": "maybe",
+  "platform": "any",
+  "patterns": [
+   "invalid_parameter_handler"
+  ],
+  "keywords": [
+   "invalid parameter",
+   "1097",
+   "broken install"
+  ],
+  "people": 310,
+  "first_seen": "2026-05",
+  "last_seen": "2026-12",
+  "since_095": true
+ },
+ {
+  "id": "abakan-camo-prefetcher",
+  "category": "Mods (MO2)",
+  "title": {
+   "en": "Game crash: Meatchunk's prefetcher is loading weapons GAMMA doesn't have.",
+   "de": "Spielabsturz: Meatchunks Prefetcher lädt Waffen, die GAMMA nicht hat.",
+   "es": "El juego se cerró: el prefetcher de Meatchunk carga armas que GAMMA no tiene.",
+   "fr": "Plantage du jeu : le prefetcher de Meatchunk charge des armes que GAMMA n'a pas.",
+   "pl": "Awaria gry: prefetcher Meatchunka wczytuje broń, której GAMMA nie ma.",
+   "pt": "O jogo travou: o prefetcher do Meatchunk carrega armas que o GAMMA não tem.",
+   "ro": "Jocul s-a închis: prefetcher-ul lui Meatchunk încarcă arme pe care GAMMA nu le are.",
+   "ru": "Вылет игры: префетчер Meatchunk загружает оружие, которого нет в GAMMA.",
+   "tr": "Oyun çöktü: Meatchunk'ın prefetcher'ı GAMMA'da olmayan silahları yüklüyor.",
+   "uk": "Виліт гри: префетчер Meatchunk завантажує зброю, якої немає в GAMMA."
+  },
+  "fix": {
+   "en": "In Mod Manager, turn off Meatchunk's prefetcher. If you installed HD models, reinstall them without the Prefetcher Patch option.",
+   "de": "Schalte im Mod-Manager Meatchunk's prefetcher aus. Wenn du HD-Modelle installiert hast, installiere sie ohne die Option Prefetcher Patch neu.",
+   "es": "En el gestor de mods, desactiva Meatchunk's prefetcher. Si instalaste modelos HD, reinstálalos sin la opción Prefetcher Patch.",
+   "fr": "Dans le gestionnaire de mods, désactive Meatchunk's prefetcher. Si tu as installé des modèles HD, réinstalle-les sans l'option Prefetcher Patch.",
+   "pl": "W Menedżerze modów wyłącz Meatchunk's prefetcher. Jeśli instalowałeś modele HD, zainstaluj je ponownie bez opcji Prefetcher Patch.",
+   "pt": "No Gerenciador de mods, desative Meatchunk's prefetcher. Se você instalou modelos HD, reinstale-os sem a opção Prefetcher Patch.",
+   "ro": "În Gestionar mod-uri, dezactivează Meatchunk's prefetcher. Dacă ai instalat modele HD, reinstalează-le fără opțiunea Prefetcher Patch.",
+   "ru": "В Менеджере модов выключите Meatchunk's prefetcher. Если вы ставили HD-модели, переустановите их без опции Prefetcher Patch.",
+   "tr": "Mod Yöneticisi'nde Meatchunk's prefetcher'ı kapat. HD modeller kurduysan onları Prefetcher Patch seçeneği olmadan yeniden kur.",
+   "uk": "У Менеджері модів вимкніть Meatchunk's prefetcher. Якщо ви ставили HD-моделі, перевстановіть їх без опції Prefetcher Patch."
+  },
+  "confidence": "maybe",
+  "platform": "any",
+  "patterns": [
+   "wpn_abakan_camo"
+  ],
+  "keywords": [
+   "prefetcher",
+   "abakan",
+   "hd models"
+  ],
+  "people": 272,
+  "first_seen": "2026-03",
+  "last_seen": "2026-12",
+  "since_095": true
+ },
+ {
+  "id": "getblender-dx9",
+  "category": "Game crash",
+  "title": {
+   "en": "Game crash: a shader isn't available in this DirectX mode.",
+   "de": "Spielabsturz: Ein Shader ist in diesem DirectX-Modus nicht verfügbar.",
+   "es": "El juego se cerró: un shader no está disponible en este modo DirectX.",
+   "fr": "Plantage du jeu : un shader n'est pas disponible dans ce mode DirectX.",
+   "pl": "Awaria gry: shader nie jest dostępny w tym trybie DirectX.",
+   "pt": "O jogo travou: um shader não está disponível neste modo DirectX.",
+   "ro": "Jocul s-a închis: un shader nu e disponibil în acest mod DirectX.",
+   "ru": "Вылет игры: шейдер недоступен в этом режиме DirectX.",
+   "tr": "Oyun çöktü: bir shader bu DirectX modunda yok.",
+   "uk": "Виліт гри: шейдер недоступний у цьому режимі DirectX."
+  },
+  "fix": {
+   "en": "Launch Anomaly (DX11-AVX) or Anomaly (DX11) from the Play page. DX8 and DX9 need GAMMA's separate DX8/DX9 profile, set up from github.com/veerserif/gamma-dx8-and-dx9.",
+   "de": "Starte auf der Seite Spielen Anomaly (DX11-AVX) oder Anomaly (DX11). DX8 und DX9 brauchen GAMMAs eigenes DX8/DX9-Profil, einzurichten über github.com/veerserif/gamma-dx8-and-dx9.",
+   "es": "Inicia Anomaly (DX11-AVX) o Anomaly (DX11) desde la página Jugar. DX8 y DX9 necesitan el perfil DX8/DX9 aparte de GAMMA, que se configura desde github.com/veerserif/gamma-dx8-and-dx9.",
+   "fr": "Lance Anomaly (DX11-AVX) ou Anomaly (DX11) depuis la page Jouer. DX8 et DX9 nécessitent le profil DX8/DX9 séparé de GAMMA, à configurer depuis github.com/veerserif/gamma-dx8-and-dx9.",
+   "pl": "Uruchom Anomaly (DX11-AVX) albo Anomaly (DX11) ze strony Graj. DX8 i DX9 wymagają osobnego profilu DX8/DX9 od GAMMA, konfigurowanego z github.com/veerserif/gamma-dx8-and-dx9.",
+   "pt": "Inicie o Anomaly (DX11-AVX) ou o Anomaly (DX11) pela página Jogar. DX8 e DX9 precisam do perfil DX8/DX9 separado do GAMMA, configurado a partir de github.com/veerserif/gamma-dx8-and-dx9.",
+   "ro": "Pornește Anomaly (DX11-AVX) sau Anomaly (DX11) de pe pagina Joacă. DX8 și DX9 au nevoie de profilul DX8/DX9 separat al GAMMA, configurat din github.com/veerserif/gamma-dx8-and-dx9.",
+   "ru": "Запустите Anomaly (DX11-AVX) или Anomaly (DX11) со страницы Играть. Для DX8 и DX9 нужен отдельный профиль DX8/DX9 от GAMMA, настраивается по github.com/veerserif/gamma-dx8-and-dx9.",
+   "tr": "Oyna sayfasından Anomaly (DX11-AVX) ya da Anomaly (DX11)'i başlat. DX8 ve DX9, GAMMA'nın ayrı DX8/DX9 profilini ister; github.com/veerserif/gamma-dx8-and-dx9 üzerinden kurulur.",
+   "uk": "Запустіть Anomaly (DX11-AVX) або Anomaly (DX11) зі сторінки Грати. Для DX8 і DX9 потрібен окремий профіль DX8/DX9 від GAMMA, налаштовується за github.com/veerserif/gamma-dx8-and-dx9."
+  },
+  "confidence": "maybe",
+  "platform": "any",
+  "patterns": [
+   "CResourceManager::?_GetBlender"
+  ],
+  "keywords": [
+   "getblender",
+   "dx9",
+   "dx8",
+   "shader"
+  ],
+  "people": 256,
+  "first_seen": "2025-04",
+  "last_seen": "2026-12",
+  "since_095": true
+ },
+ {
+  "id": "stalker-net-export",
+  "category": "Game crash",
+  "title": {
+   "en": "Game crash: an NPC's sync data is empty, often in Azazel mode or Warfare.",
+   "de": "Spielabsturz: Die Sync-Daten eines NPC sind leer, oft im Azazel-Modus oder in Warfare.",
+   "es": "El juego se cerró: los datos de sincronización de un NPC están vacíos, a menudo en el modo Azazel o en Warfare.",
+   "fr": "Plantage du jeu : les données de synchronisation d'un PNJ sont vides, souvent en mode Azazel ou dans Warfare.",
+   "pl": "Awaria gry: dane synchronizacji NPC są puste, często w trybie Azazel lub w Warfare.",
+   "pt": "O jogo travou: os dados de sincronização de um NPC estão vazios, muitas vezes no modo Azazel ou no Warfare.",
+   "ro": "Jocul s-a închis: datele de sincronizare ale unui NPC sunt goale, adesea în modul Azazel sau în Warfare.",
+   "ru": "Вылет игры: данные синхронизации NPC пусты, часто в режиме Azazel или в Warfare.",
+   "tr": "Oyun çöktü: bir NPC'nin eşitleme verisi boş, çoğunlukla Azazel modunda veya Warfare'de.",
+   "uk": "Виліт гри: дані синхронізації NPC порожні, часто в режимі Azazel або у Warfare."
+  },
+  "fix": {
+   "en": "This usually happens in Azazel mode, which has been broken since GAMMA 0.9.5, or in Warfare, which GAMMA doesn't support: start a new game without them. If it happens on the way into Rostok, sleep for 24 hours before changing level and try again.",
+   "de": "Das passiert meist im Azazel-Modus, der seit GAMMA 0.9.5 kaputt ist, oder in Warfare, das GAMMA nicht unterstützt: Starte ein neues Spiel ohne sie. Passiert es auf dem Weg nach Rostok, schlafe vor dem Levelwechsel 24 Stunden und versuche es erneut.",
+   "es": "Suele pasar en el modo Azazel, roto desde GAMMA 0.9.5, o en Warfare, que GAMMA no admite: empieza una partida nueva sin ellos. Si pasa al entrar en Rostok, duerme 24 horas antes de cambiar de nivel y vuelve a intentarlo.",
+   "fr": "Cela arrive surtout en mode Azazel, cassé depuis GAMMA 0.9.5, ou dans Warfare, que GAMMA ne prend pas en charge : commence une nouvelle partie sans eux. Si cela arrive en allant à Rostok, dors 24 heures avant de changer de niveau et réessaie.",
+   "pl": "Zwykle dzieje się to w trybie Azazel, zepsutym od GAMMA 0.9.5, albo w Warfare, którego GAMMA nie obsługuje: zacznij nową grę bez nich. Jeśli dzieje się to w drodze do Rostoku, prześpij 24 godziny przed zmianą poziomu i spróbuj ponownie.",
+   "pt": "Isso costuma acontecer no modo Azazel, quebrado desde o GAMMA 0.9.5, ou no Warfare, que o GAMMA não suporta: comece um jogo novo sem eles. Se acontecer a caminho de Rostok, durma 24 horas antes de trocar de nível e tente de novo.",
+   "ro": "Se întâmplă de obicei în modul Azazel, stricat din GAMMA 0.9.5, sau în Warfare, pe care GAMMA nu îl suportă: începe un joc nou fără ele. Dacă se întâmplă în drum spre Rostok, dormi 24 de ore înainte de a schimba nivelul și încearcă din nou.",
+   "ru": "Обычно это происходит в режиме Azazel, сломанном с GAMMA 0.9.5, или в Warfare, который GAMMA не поддерживает: начните новую игру без них. Если вылет по пути в Росток, поспите 24 часа перед переходом на уровень и попробуйте снова.",
+   "tr": "Bu genelde GAMMA 0.9.5'ten beri bozuk olan Azazel modunda ya da GAMMA'nın desteklemediği Warfare'de olur: onlar olmadan yeni bir oyun başlat. Rostok'a giderken oluyorsa, bölge değiştirmeden önce 24 saat uyu ve tekrar dene.",
+   "uk": "Зазвичай це стається в режимі Azazel, зламаному з GAMMA 0.9.5, або у Warfare, який GAMMA не підтримує: почніть нову гру без них. Якщо виліт дорогою до Ростока, поспіть 24 години перед переходом на рівень і спробуйте знову."
+  },
+  "confidence": "maybe",
+  "platform": "any",
+  "patterns": [
+   "NET\\.empty\\(",
+   "CA[Il]_Stalker::?net_Export",
+   "net_update deque is empty"
+  ],
+  "keywords": [
+   "azazel",
+   "warfare",
+   "rostok",
+   "net_export",
+   "stalker"
+  ],
+  "people": 248,
+  "first_seen": "2026-05",
+  "last_seen": "2026-12",
+  "since_095": true
+ },
+ {
+  "id": "d3d-invalid-call",
+  "category": "System & runtime",
+  "title": {
+   "en": "Game crash: the game made a graphics call Windows refused.",
+   "de": "Spielabsturz: Das Spiel hat einen Grafikaufruf gemacht, den Windows abgelehnt hat.",
+   "es": "El juego se cerró: hizo una llamada gráfica que Windows rechazó.",
+   "fr": "Plantage du jeu : le jeu a fait un appel graphique refusé par Windows.",
+   "pl": "Awaria gry: gra wykonała wywołanie graficzne odrzucone przez Windows.",
+   "pt": "O jogo travou: ele fez uma chamada gráfica que o Windows recusou.",
+   "ro": "Jocul s-a închis: a făcut un apel grafic pe care Windows l-a refuzat.",
+   "ru": "Вылет игры: игра сделала графический вызов, который Windows отклонила.",
+   "tr": "Oyun çöktü: oyun, Windows'un reddettiği bir grafik çağrısı yaptı.",
+   "uk": "Виліт гри: гра зробила графічний виклик, який Windows відхилила."
+  },
+  "fix": {
+   "en": "Restart your PC. If it happens again, close apps that draw over games (Discord overlay, MSI Afterburner, NVIDIA overlay, Wallpaper Engine), then run Install Dependencies on the Install page.",
+   "de": "Starte deinen PC neu. Passiert es wieder, schließe Programme, die über Spielen zeichnen (Discord-Overlay, MSI Afterburner, NVIDIA-Overlay, Wallpaper Engine), und führe dann auf der Seite Installation Abhängigkeiten installieren aus.",
+   "es": "Reinicia el PC. Si vuelve a pasar, cierra las aplicaciones que se dibujan sobre los juegos (overlay de Discord, MSI Afterburner, overlay de NVIDIA, Wallpaper Engine) y después ejecuta Instalar dependencias en la página Instalación.",
+   "fr": "Redémarre ton PC. Si cela se reproduit, ferme les applications qui s'affichent par-dessus les jeux (overlay Discord, MSI Afterburner, overlay NVIDIA, Wallpaper Engine), puis lance Installer les dépendances sur la page Installation.",
+   "pl": "Uruchom ponownie komputer. Jeśli to się powtórzy, zamknij programy rysujące nad grami (nakładka Discord, MSI Afterburner, nakładka NVIDIA, Wallpaper Engine), a potem uruchom Zainstaluj zależności na stronie Instalacja.",
+   "pt": "Reinicie o PC. Se acontecer de novo, feche apps que desenham sobre jogos (overlay do Discord, MSI Afterburner, overlay da NVIDIA, Wallpaper Engine) e depois execute Instalar dependências na página Instalação.",
+   "ro": "Repornește PC-ul. Dacă se repetă, închide aplicațiile care desenează peste jocuri (overlay Discord, MSI Afterburner, overlay NVIDIA, Wallpaper Engine), apoi rulează Instalează dependențe pe pagina Instalare.",
+   "ru": "Перезагрузите ПК. Если повторится, закройте программы, которые рисуют поверх игр (оверлей Discord, MSI Afterburner, оверлей NVIDIA, Wallpaper Engine), затем запустите Установить зависимости на странице Установка.",
+   "tr": "Bilgisayarını yeniden başlat. Tekrar olursa oyunların üstüne çizen uygulamaları kapat (Discord katmanı, MSI Afterburner, NVIDIA katmanı, Wallpaper Engine), sonra Kurulum sayfasında Bağımlılıkları kur'u çalıştır.",
+   "uk": "Перезавантажте ПК. Якщо повториться, закрийте програми, що малюють поверх ігор (оверлей Discord, MSI Afterburner, оверлей NVIDIA, Wallpaper Engine), потім запустіть Встановити залежності на сторінці Встановлення."
+  },
+  "confidence": "maybe",
+  "platform": "windows",
+  "patterns": [
+   "CHW::?UpdateViews",
+   "application made a call that is invalid"
+  ],
+  "keywords": [
+   "updateviews",
+   "1364",
+   "overlay",
+   "directx"
+  ],
+  "people": 225,
+  "first_seen": "2026-05",
+  "last_seen": "2026-12",
+  "since_095": true
+ },
+ {
+  "id": "pure-virtual-call",
+  "category": "Game crash",
+  "title": {
+   "en": "Game crash: pure virtual function call.",
+   "de": "Spielabsturz: pure virtual function call.",
+   "es": "El juego se cerró: pure virtual function call.",
+   "fr": "Plantage du jeu : pure virtual function call.",
+   "pl": "Awaria gry: pure virtual function call.",
+   "pt": "O jogo travou: pure virtual function call.",
+   "ro": "Jocul s-a închis: pure virtual function call.",
+   "ru": "Вылет игры: pure virtual function call.",
+   "tr": "Oyun çöktü: pure virtual function call.",
+   "uk": "Виліт гри: pure virtual function call."
+  },
+  "fix": {
+   "en": "If you turned on the Turn this on if you stutter mod, turn it off in Mod Manager. Otherwise install newer modded exes from the Game engine card on the Updates page.",
+   "de": "Wenn du die Mod Turn this on if you stutter eingeschaltet hast, schalte sie im Mod-Manager aus. Sonst installiere neuere Modded Exes über die Karte Game engine auf der Seite Updates.",
+   "es": "Si activaste el mod Turn this on if you stutter, desactívalo en el gestor de mods. Si no, instala modded exes más nuevos desde la tarjeta Game engine de la página Actualizaciones.",
+   "fr": "Si tu as activé le mod Turn this on if you stutter, désactive-le dans le gestionnaire de mods. Sinon, installe des modded exes plus récents depuis la carte Game engine de la page Mises à jour.",
+   "pl": "Jeśli włączyłeś mod Turn this on if you stutter, wyłącz go w Menedżerze modów. W przeciwnym razie zainstaluj nowsze modded exes z karty Game engine na stronie Aktualizacje.",
+   "pt": "Se você ativou o mod Turn this on if you stutter, desative-o no Gerenciador de mods. Caso contrário, instale modded exes mais novos pelo cartão Game engine na página Atualizações.",
+   "ro": "Dacă ai activat mod-ul Turn this on if you stutter, dezactivează-l în Gestionar mod-uri. Altfel instalează modded exes mai noi din cardul Game engine de pe pagina Actualizări.",
+   "ru": "Если вы включали мод Turn this on if you stutter, выключите его в Менеджере модов. Иначе установите более новые modded exes через карточку Game engine на странице Обновления.",
+   "tr": "Turn this on if you stutter modunu açtıysan Mod Yöneticisi'nde kapat. Aksi hâlde Güncellemeler sayfasındaki Game engine kartından daha yeni modded exes kur.",
+   "uk": "Якщо ви вмикали мод Turn this on if you stutter, вимкніть його в Менеджері модів. Інакше встановіть новіші modded exes через картку Game engine на сторінці Оновлення."
+  },
+  "confidence": "maybe",
+  "platform": "any",
+  "patterns": [
+   "pure virtual function call"
+  ],
+  "keywords": [
+   "pure virtual",
+   "1045",
+   "stutter"
+  ],
+  "people": 223,
+  "first_seen": "2025-07",
+  "last_seen": "2026-12",
+  "since_095": true
+ },
+ {
+  "id": "dest-string-settings",
+  "category": "Game crash",
+  "title": {
+   "en": "Game crash: one of the game's settings files is damaged.",
+   "de": "Spielabsturz: Eine der Einstellungsdateien des Spiels ist beschädigt.",
+   "es": "El juego se cerró: uno de los archivos de ajustes del juego está dañado.",
+   "fr": "Plantage du jeu : un des fichiers de réglages du jeu est endommagé.",
+   "pl": "Awaria gry: jeden z plików ustawień gry jest uszkodzony.",
+   "pt": "O jogo travou: um dos arquivos de configurações do jogo está danificado.",
+   "ro": "Jocul s-a închis: unul dintre fișierele de setări ale jocului e deteriorat.",
+   "ru": "Вылет игры: один из файлов настроек игры повреждён.",
+   "tr": "Oyun çöktü: oyunun ayar dosyalarından biri bozuk.",
+   "uk": "Виліт гри: один із файлів налаштувань гри пошкоджений."
+  },
+  "fix": {
+   "en": "Back up, then delete localization.ltx from GAMMA's overwrite\\gamedata\\configs folder. If that doesn't help, run an update on the Updates page with Keep my game settings (user.ltx) and Keep my MCM settings turned off, which puts GAMMA's default settings back.",
+   "de": "Sichere und lösche dann localization.ltx aus GAMMAs Ordner overwrite\\gamedata\\configs. Hilft das nicht, führe auf der Seite Updates ein Update aus, bei dem Meine Spieleinstellungen behalten (user.ltx) und Meine MCM-Einstellungen behalten ausgeschaltet sind. Das stellt GAMMAs Standardeinstellungen wieder her.",
+   "es": "Haz una copia y después borra localization.ltx de la carpeta overwrite\\gamedata\\configs de GAMMA. Si no ayuda, haz una actualización en la página Actualizaciones con Conservar mis ajustes del juego (user.ltx) y Conservar mis ajustes de MCM desactivados, lo que restaura los ajustes por defecto de GAMMA.",
+   "fr": "Fais une copie, puis supprime localization.ltx du dossier overwrite\\gamedata\\configs de GAMMA. Si ça ne suffit pas, lance une mise à jour sur la page Mises à jour avec Garder mes réglages du jeu (user.ltx) et Garder mes réglages MCM désactivés, ce qui remet les réglages par défaut de GAMMA.",
+   "pl": "Zrób kopię, a potem usuń localization.ltx z folderu overwrite\\gamedata\\configs w GAMMA. Jeśli to nie pomoże, wykonaj aktualizację na stronie Aktualizacje z wyłączonymi opcjami Zachowaj moje ustawienia gry (user.ltx) i Zachowaj moje ustawienia MCM, co przywraca domyślne ustawienia GAMMA.",
+   "pt": "Faça uma cópia e depois apague localization.ltx da pasta overwrite\\gamedata\\configs do GAMMA. Se não ajudar, faça uma atualização na página Atualizações com Manter minhas configurações do jogo (user.ltx) e Manter minhas configurações do MCM desligados, o que traz de volta as configurações padrão do GAMMA.",
+   "ro": "Fă o copie, apoi șterge localization.ltx din folderul overwrite\\gamedata\\configs al GAMMA. Dacă nu ajută, fă o actualizare pe pagina Actualizări cu Păstrează setările mele de joc (user.ltx) și Păstrează setările mele MCM dezactivate, ceea ce aduce înapoi setările implicite GAMMA.",
+   "ru": "Сделайте копию, затем удалите localization.ltx из папки overwrite\\gamedata\\configs в GAMMA. Если не поможет, выполните обновление на странице Обновления с выключенными Сохранить мои настройки игры (user.ltx) и Сохранить мои настройки MCM: это вернёт настройки GAMMA по умолчанию.",
+   "tr": "Yedek al, sonra GAMMA'nın overwrite\\gamedata\\configs klasöründen localization.ltx'i sil. İşe yaramazsa Güncellemeler sayfasında Oyun ayarlarımı koru (user.ltx) ve MCM ayarlarımı koru kapalıyken bir güncelleme çalıştır; bu, GAMMA'nın varsayılan ayarlarını geri getirir.",
+   "uk": "Зробіть копію, потім видаліть localization.ltx з папки overwrite\\gamedata\\configs у GAMMA. Якщо не допоможе, виконайте оновлення на сторінці Оновлення з вимкненими Зберегти мої налаштування гри (user.ltx) і Зберегти мої налаштування MCM: це поверне налаштування GAMMA за замовчуванням."
+  },
+  "confidence": "maybe",
+  "platform": "any",
+  "patterns": [
+   "Dest string less than needed",
+   "sz < \\(tgt_sz"
+  ],
+  "keywords": [
+   "dest string",
+   "user.ltx",
+   "axr_options",
+   "settings"
+  ],
+  "people": 218,
+  "first_seen": "2025-12",
+  "last_seen": "2026-12",
+  "since_095": true
+ },
+ {
+  "id": "scope-status-debug-weapon",
+  "category": "Game crash",
+  "title": {
+   "en": "Game crash: a weapon GAMMA doesn't use was spawned.",
+   "de": "Spielabsturz: Eine Waffe, die GAMMA nicht nutzt, wurde erzeugt.",
+   "es": "El juego se cerró: apareció un arma que GAMMA no usa.",
+   "fr": "Plantage du jeu : une arme que GAMMA n'utilise pas est apparue.",
+   "pl": "Awaria gry: pojawiła się broń, której GAMMA nie używa.",
+   "pt": "O jogo travou: apareceu uma arma que o GAMMA não usa.",
+   "ro": "Jocul s-a închis: a apărut o armă pe care GAMMA nu o folosește.",
+   "ru": "Вылет игры: появилось оружие, которое GAMMA не использует.",
+   "tr": "Oyun çöktü: GAMMA'nın kullanmadığı bir silah oluşturuldu.",
+   "uk": "Виліт гри: з'явилася зброя, яку GAMMA не використовує."
+  },
+  "fix": {
+   "en": "This weapon comes from the debug menu or an old black market mod. Drop or sell it in an older save, and turn off old black market mods in Mod Manager.",
+   "de": "Diese Waffe stammt aus dem Debug-Menü oder einer alten Schwarzmarkt-Mod. Lass sie in einem älteren Spielstand fallen oder verkauf sie und schalte alte Schwarzmarkt-Mods im Mod-Manager aus.",
+   "es": "Esta arma viene del menú de depuración o de un mod antiguo de mercado negro. Tírala o véndela en una partida anterior y desactiva los mods antiguos de mercado negro en el gestor de mods.",
+   "fr": "Cette arme vient du menu de débogage ou d'un ancien mod de marché noir. Jette-la ou vends-la dans une sauvegarde plus ancienne et désactive les anciens mods de marché noir dans le gestionnaire de mods.",
+   "pl": "Ta broń pochodzi z menu debugowania albo ze starego moda czarnego rynku. Wyrzuć ją lub sprzedaj w starszym zapisie i wyłącz stare mody czarnego rynku w Menedżerze modów.",
+   "pt": "Essa arma vem do menu de depuração ou de um mod antigo de mercado negro. Largue-a ou venda-a em um save anterior e desative mods antigos de mercado negro no Gerenciador de mods.",
+   "ro": "Arma vine din meniul de depanare sau dintr-un mod vechi de piață neagră. Arunc-o sau vinde-o într-o salvare mai veche și dezactivează mod-urile vechi de piață neagră în Gestionar mod-uri.",
+   "ru": "Это оружие из меню отладки или из старого мода чёрного рынка. Выбросьте или продайте его в более раннем сохранении и выключите старые моды чёрного рынка в Менеджере модов.",
+   "tr": "Bu silah hata ayıklama menüsünden ya da eski bir karaborsa modundan geliyor. Daha eski bir kayıtta onu bırak ya da sat ve eski karaborsa modlarını Mod Yöneticisi'nde kapat.",
+   "uk": "Ця зброя з меню налагодження або зі старого мода чорного ринку. Викиньте чи продайте її в ранішому збереженні і вимкніть старі моди чорного ринку в Менеджері модів."
+  },
+  "confidence": "maybe",
+  "platform": "any",
+  "patterns": [
+   "Can't find variable scope_status"
+  ],
+  "keywords": [
+   "scope_status",
+   "debug",
+   "black market"
+  ],
+  "people": 196,
+  "first_seen": "2026-05",
+  "last_seen": "2026-12",
+  "since_095": true
+ },
+ {
+  "id": "old-save-after-update",
+  "category": "Game crash",
+  "title": {
+   "en": "Game crash: the save was made with an older GAMMA version.",
+   "de": "Spielabsturz: Der Spielstand wurde mit einer älteren GAMMA-Version erstellt.",
+   "es": "El juego se cerró: la partida se guardó con una versión anterior de GAMMA.",
+   "fr": "Plantage du jeu : la sauvegarde a été faite avec une version plus ancienne de GAMMA.",
+   "pl": "Awaria gry: zapis powstał w starszej wersji GAMMA.",
+   "pt": "O jogo travou: o save foi feito com uma versão mais antiga do GAMMA.",
+   "ro": "Jocul s-a închis: salvarea a fost făcută cu o versiune mai veche de GAMMA.",
+   "ru": "Вылет игры: сохранение сделано в более старой версии GAMMA.",
+   "tr": "Oyun çöktü: kayıt daha eski bir GAMMA sürümüyle yapılmış.",
+   "uk": "Виліт гри: збереження зроблене в старішій версії GAMMA."
+  },
+  "fix": {
+   "en": "Start a new game to check. If that works, the save doesn't fit the updated mods. For saves from before GAMMA 0.9.4, enable Pre-0.9.4 Saves Fix in Mod Manager.",
+   "de": "Starte zum Testen ein neues Spiel. Klappt das, passt der Spielstand nicht zu den aktualisierten Mods. Für Spielstände von vor GAMMA 0.9.4 aktiviere Pre-0.9.4 Saves Fix im Mod-Manager.",
+   "es": "Empieza una partida nueva para comprobarlo. Si funciona, la partida guardada no encaja con los mods actualizados. Para partidas de antes de GAMMA 0.9.4, activa Pre-0.9.4 Saves Fix en el gestor de mods.",
+   "fr": "Lance une nouvelle partie pour vérifier. Si elle fonctionne, la sauvegarde n'est pas compatible avec les mods mis à jour. Pour les sauvegardes d'avant GAMMA 0.9.4, active Pre-0.9.4 Saves Fix dans le gestionnaire de mods.",
+   "pl": "Zacznij nową grę, żeby sprawdzić. Jeśli działa, zapis nie pasuje do zaktualizowanych modów. Dla zapisów sprzed GAMMA 0.9.4 włącz Pre-0.9.4 Saves Fix w Menedżerze modów.",
+   "pt": "Comece um jogo novo para conferir. Se funcionar, o save não combina com os mods atualizados. Para saves de antes do GAMMA 0.9.4, ative Pre-0.9.4 Saves Fix no Gerenciador de mods.",
+   "ro": "Începe un joc nou ca să verifici. Dacă merge, salvarea nu se potrivește cu mod-urile actualizate. Pentru salvări de dinainte de GAMMA 0.9.4, activează Pre-0.9.4 Saves Fix în Gestionar mod-uri.",
+   "ru": "Начните новую игру для проверки. Если она работает, сохранение не подходит к обновлённым модам. Для сохранений до GAMMA 0.9.4 включите Pre-0.9.4 Saves Fix в Менеджере модов.",
+   "tr": "Kontrol için yeni oyun başlat. Çalışıyorsa kayıt güncellenmiş modlara uymuyordur. GAMMA 0.9.4 öncesi kayıtlar için Mod Yöneticisi'nde Pre-0.9.4 Saves Fix'i aç.",
+   "uk": "Почніть нову гру для перевірки. Якщо вона працює, збереження не підходить до оновлених модів. Для збережень до GAMMA 0.9.4 увімкніть Pre-0.9.4 Saves Fix у Менеджері модів."
+  },
+  "confidence": "maybe",
+  "platform": "any",
+  "patterns": [
+   "Cannot find item with section",
+   "mutant_burer_hand",
+   "Beer from the creator of",
+   "can`t be installed! Error"
+  ],
+  "keywords": [
+   "old save",
+   "save",
+   "update"
+  ],
+  "people": 154,
+  "first_seen": "2025-11",
+  "last_seen": "2026-12",
+  "since_095": true
+ },
+ {
+  "id": "cone-angle-f1",
+  "category": "Install & download",
+  "title": {
+   "en": "Game crash: grenade settings are missing.",
+   "de": "Spielabsturz: Granaten-Einstellungen fehlen.",
+   "es": "El juego se cerró: faltan ajustes de granadas.",
+   "fr": "Plantage du jeu : des réglages de grenades manquent.",
+   "pl": "Awaria gry: brakuje ustawień granatów.",
+   "pt": "O jogo travou: faltam configurações de granadas.",
+   "ro": "Jocul s-a închis: lipsesc setări pentru grenade.",
+   "ru": "Вылет игры: не хватает настроек гранат.",
+   "tr": "Oyun çöktü: el bombası ayarları eksik.",
+   "uk": "Виліт гри: бракує налаштувань гранат."
+  },
+  "fix": {
+   "en": "Run Verify Integrity on the Install page. If it keeps happening, GAMMA's Discord has replacement files for the f1 and f2 grenades (bot command !f1).",
+   "de": "Führe auf der Seite Installation Integrität prüfen aus. Passiert es weiter, hat GAMMAs Discord Ersatzdateien für die Granaten f1 und f2 (Bot-Befehl !f1).",
+   "es": "Ejecuta Verificar integridad en la página Instalación. Si sigue pasando, el Discord de GAMMA tiene archivos de repuesto para las granadas f1 y f2 (comando del bot !f1).",
+   "fr": "Lance Vérifier l'intégrité sur la page Installation. Si ça continue, le Discord de GAMMA propose des fichiers de remplacement pour les grenades f1 et f2 (commande du bot !f1).",
+   "pl": "Uruchom Zweryfikuj integralność na stronie Instalacja. Jeśli to się powtarza, na Discordzie GAMMA są pliki zastępcze dla granatów f1 i f2 (komenda bota !f1).",
+   "pt": "Execute Verificar integridade na página Instalação. Se continuar, o Discord do GAMMA tem arquivos de substituição para as granadas f1 e f2 (comando do bot !f1).",
+   "ro": "Rulează Verifică integritatea pe pagina Instalare. Dacă se repetă, Discordul GAMMA are fișiere de înlocuire pentru grenadele f1 și f2 (comanda botului !f1).",
+   "ru": "Запустите Проверить целостность на странице Установка. Если повторяется, в Discord GAMMA есть файлы на замену для гранат f1 и f2 (команда бота !f1).",
+   "tr": "Kurulum sayfasında Bütünlüğü doğrula'yı çalıştır. Devam ederse GAMMA Discord'unda f1 ve f2 el bombaları için yedek dosyalar var (bot komutu !f1).",
+   "uk": "Запустіть Перевірити цілісність на сторінці Встановлення. Якщо повторюється, у Discord GAMMA є файли на заміну для гранат f1 і f2 (команда бота !f1)."
+  },
+  "confidence": "maybe",
+  "platform": "any",
+  "patterns": [
+   "Can't find variable cone_angle in \\[f[12]\\]"
+  ],
+  "keywords": [
+   "cone_angle",
+   "f1",
+   "grenade"
+  ],
+  "people": 151,
+  "first_seen": "2026-05",
+  "last_seen": "2026-12",
+  "since_095": true
+ },
+ {
+  "id": "ui-mod-premitigation",
+  "category": "Mods (MO2)",
+  "title": {
+   "en": "Game crash: a UI mod you added needs its GAMMA patch.",
+   "de": "Spielabsturz: Eine hinzugefügte UI-Mod braucht ihren GAMMA-Patch.",
+   "es": "El juego se cerró: un mod de interfaz que añadiste necesita su parche para GAMMA.",
+   "fr": "Plantage du jeu : un mod d'interface que tu as ajouté a besoin de son patch GAMMA.",
+   "pl": "Awaria gry: dodany mod interfejsu potrzebuje swojej łatki GAMMA.",
+   "pt": "O jogo travou: um mod de interface que você adicionou precisa do patch para o GAMMA.",
+   "ro": "Jocul s-a închis: un mod de interfață adăugat de tine are nevoie de patch-ul pentru GAMMA.",
+   "ru": "Вылет игры: добавленному моду интерфейса нужен патч для GAMMA.",
+   "tr": "Oyun çöktü: eklediğin bir arayüz modunun GAMMA yamasına ihtiyacı var.",
+   "uk": "Виліт гри: доданому моду інтерфейсу потрібен патч для GAMMA."
+  },
+  "fix": {
+   "en": "This crash comes from extra UI mods such as Sota UI or Modern UI without their GAMMA patch. Install the patch from the mod's page, or turn the UI mod off in Mod Manager.",
+   "de": "Dieser Absturz kommt von zusätzlichen UI-Mods wie Sota UI oder Modern UI ohne ihren GAMMA-Patch. Installiere den Patch von der Seite der Mod oder schalte die UI-Mod im Mod-Manager aus.",
+   "es": "Este cierre viene de mods de interfaz extra como Sota UI o Modern UI sin su parche para GAMMA. Instala el parche desde la página del mod o desactiva el mod de interfaz en el gestor de mods.",
+   "fr": "Ce plantage vient de mods d'interface supplémentaires comme Sota UI ou Modern UI sans leur patch GAMMA. Installe le patch depuis la page du mod, ou désactive le mod d'interface dans le gestionnaire de mods.",
+   "pl": "Ta awaria pochodzi z dodatkowych modów interfejsu, np. Sota UI lub Modern UI, bez ich łatki GAMMA. Zainstaluj łatkę ze strony moda albo wyłącz mod interfejsu w Menedżerze modów.",
+   "pt": "Este travamento vem de mods de interface extras, como Sota UI ou Modern UI, sem o patch para o GAMMA. Instale o patch pela página do mod ou desative o mod de interface no Gerenciador de mods.",
+   "ro": "Închiderea vine de la mod-uri de interfață în plus, ca Sota UI sau Modern UI, fără patch-ul pentru GAMMA. Instalează patch-ul de pe pagina mod-ului sau dezactivează mod-ul de interfață în Gestionar mod-uri.",
+   "ru": "Вылет вызывают дополнительные моды интерфейса, например Sota UI или Modern UI, без патча для GAMMA. Установите патч со страницы мода или выключите мод интерфейса в Менеджере модов.",
+   "tr": "Bu çökme, Sota UI ya da Modern UI gibi ek arayüz modlarının GAMMA yaması olmadan kullanılmasından gelir. Yamayı modun sayfasından kur ya da arayüz modunu Mod Yöneticisi'nde kapat.",
+   "uk": "Виліт спричиняють додаткові моди інтерфейсу, наприклад Sota UI або Modern UI, без патча для GAMMA. Встановіть патч зі сторінки мода або вимкніть мод інтерфейсу в Менеджері модів."
+  },
+  "confidence": "maybe",
+  "platform": "any",
+  "patterns": [
+   "grok_actor_damage_balancer\\.script.{0,60}premitigation"
+  ],
+  "keywords": [
+   "premitigation",
+   "damage balancer",
+   "sota",
+   "ui mod"
+  ],
+  "people": 137,
+  "first_seen": "2026-05",
+  "last_seen": "2026-12",
+  "since_095": true
+ },
+ {
+  "id": "living-legend-dialog",
+  "category": "Game crash",
+  "title": {
+   "en": "Game crash in a story dialog (Living Legend).",
+   "de": "Spielabsturz in einem Story-Dialog (Living Legend).",
+   "es": "El juego se cierra en un diálogo de la historia (Living Legend).",
+   "fr": "Plantage du jeu dans un dialogue d'histoire (Living Legend).",
+   "pl": "Awaria gry w dialogu fabularnym (Living Legend).",
+   "pt": "O jogo trava em um diálogo da história (Living Legend).",
+   "ro": "Jocul se închide într-un dialog de poveste (Living Legend).",
+   "ru": "Вылет игры в сюжетном диалоге (Living Legend).",
+   "tr": "Bir hikâye diyaloğunda oyun çöküyor (Living Legend).",
+   "uk": "Виліт гри в сюжетному діалозі (Living Legend)."
+  },
+  "fix": {
+   "en": "A story dialog has no answer left for your faction. GAMMA's fix: run the game with Debug mode, load the save, press F7, open NPC Logic, Execute, and run db.actor:give_info_portion(\"living_legend_stalker\") with your faction in place of stalker (dolg, csky, freedom, killer or ecolog).",
+   "de": "Ein Story-Dialog hat für deine Fraktion keine Antwort mehr. GAMMAs Lösung: Starte das Spiel im Debug-Modus, lade den Spielstand, drücke F7, öffne NPC Logic, Execute, und führe db.actor:give_info_portion(\"living_legend_stalker\") aus, mit deiner Fraktion statt stalker (dolg, csky, freedom, killer oder ecolog).",
+   "es": "Un diálogo de la historia no tiene más respuestas para tu facción. La solución de GAMMA: inicia el juego en modo de depuración, carga la partida, pulsa F7, abre NPC Logic, Execute, y ejecuta db.actor:give_info_portion(\"living_legend_stalker\") con tu facción en lugar de stalker (dolg, csky, freedom, killer o ecolog).",
+   "fr": "Un dialogue d'histoire n'a plus de réponse pour ta faction. La solution de GAMMA : lance le jeu en mode débogage, charge la sauvegarde, appuie sur F7, ouvre NPC Logic, Execute, et lance db.actor:give_info_portion(\"living_legend_stalker\") en remplaçant stalker par ta faction (dolg, csky, freedom, killer ou ecolog).",
+   "pl": "Dialog fabularny nie ma już odpowiedzi dla twojej frakcji. Rozwiązanie GAMMA: uruchom grę w trybie debugowania, wczytaj zapis, naciśnij F7, otwórz NPC Logic, Execute, i wykonaj db.actor:give_info_portion(\"living_legend_stalker\"), wpisując swoją frakcję zamiast stalker (dolg, csky, freedom, killer lub ecolog).",
+   "pt": "Um diálogo da história não tem mais resposta para a sua facção. A solução do GAMMA: inicie o jogo no modo de depuração, carregue o save, aperte F7, abra NPC Logic, Execute, e execute db.actor:give_info_portion(\"living_legend_stalker\") com a sua facção no lugar de stalker (dolg, csky, freedom, killer ou ecolog).",
+   "ro": "Un dialog de poveste nu mai are niciun răspuns pentru facțiunea ta. Soluția GAMMA: pornește jocul în Mod depanare, încarcă salvarea, apasă F7, deschide NPC Logic, Execute, și rulează db.actor:give_info_portion(\"living_legend_stalker\") cu facțiunea ta în locul lui stalker (dolg, csky, freedom, killer sau ecolog).",
+   "ru": "В сюжетном диалоге не осталось ответа для вашей группировки. Решение GAMMA: запустите игру в режиме отладки, загрузите сохранение, нажмите F7, откройте NPC Logic, Execute, и выполните db.actor:give_info_portion(\"living_legend_stalker\"), подставив вместо stalker свою группировку (dolg, csky, freedom, killer или ecolog).",
+   "tr": "Bir hikâye diyaloğunda fraksiyonun için cevap kalmamış. GAMMA'nın çözümü: oyunu Hata ayıklama modunda başlat, kaydı yükle, F7'ye bas, NPC Logic, Execute'u aç ve stalker yerine kendi fraksiyonunu yazarak (dolg, csky, freedom, killer ya da ecolog) db.actor:give_info_portion(\"living_legend_stalker\") çalıştır.",
+   "uk": "У сюжетному діалозі не залишилося відповіді для вашого угруповання. Рішення GAMMA: запустіть гру в режимі налагодження, завантажте збереження, натисніть F7, відкрийте NPC Logic, Execute, і виконайте db.actor:give_info_portion(\"living_legend_stalker\"), підставивши замість stalker своє угруповання (dolg, csky, freedom, killer або ecolog)."
+  },
+  "confidence": "maybe",
+  "platform": "any",
+  "patterns": [
+   "No available phrase to say",
+   "CPhraseDialog::?SayPhrase"
+  ],
+  "keywords": [
+   "living legend",
+   "dialog",
+   "phrase",
+   "strelok"
+  ],
+  "people": 105,
+  "first_seen": "2026-05",
+  "last_seen": "2026-12",
+  "since_095": true
+ },
+ {
+  "id": "out-of-memory-linux",
+  "category": "System & runtime",
+  "title": {
+   "en": "Game crash: the game ran out of memory.",
+   "de": "Spielabsturz: Dem Spiel ist der Speicher ausgegangen.",
+   "es": "El juego se cerró: se quedó sin memoria.",
+   "fr": "Plantage du jeu : le jeu a manqué de mémoire.",
+   "pl": "Awaria gry: grze zabrakło pamięci.",
+   "pt": "O jogo travou: o jogo ficou sem memória.",
+   "ro": "Jocul s-a închis: jocul a rămas fără memorie.",
+   "ru": "Вылет игры: игре не хватило памяти.",
+   "tr": "Oyun çöktü: oyunun belleği bitti.",
+   "uk": "Виліт гри: грі забракло пам'яті."
+  },
+  "fix": {
+   "en": "On Linux, check that swap is turned on (at least 16 GB helps with 16 GB of RAM). Close other programs while playing, and on cards with 4 GB of video memory lower texture quality.",
+   "de": "Prüfe unter Linux, ob Swap aktiviert ist (bei 16 GB RAM helfen mindestens 16 GB). Schließe andere Programme beim Spielen und senke auf Grafikkarten mit 4 GB Videospeicher die Texturqualität.",
+   "es": "En Linux, comprueba que la swap esté activada (con 16 GB de RAM ayudan al menos 16 GB). Cierra otros programas mientras juegas y, en tarjetas con 4 GB de memoria de vídeo, baja la calidad de texturas.",
+   "fr": "Sous Linux, vérifie que le swap est activé (au moins 16 Go aident avec 16 Go de RAM). Ferme les autres programmes pendant que tu joues et, sur les cartes avec 4 Go de mémoire vidéo, baisse la qualité des textures.",
+   "pl": "Na Linuksie sprawdź, czy swap jest włączony (przy 16 GB RAM pomaga co najmniej 16 GB). Zamknij inne programy podczas gry, a na kartach z 4 GB pamięci wideo obniż jakość tekstur.",
+   "pt": "No Linux, confira se o swap está ativado (com 16 GB de RAM, ajudam pelo menos 16 GB). Feche outros programas enquanto joga e, em placas com 4 GB de memória de vídeo, reduza a qualidade das texturas.",
+   "ro": "Pe Linux, verifică dacă swap-ul e activat (la 16 GB RAM ajută cel puțin 16 GB). Închide alte programe cât joci și, pe plăcile cu 4 GB memorie video, scade calitatea texturilor.",
+   "ru": "В Linux проверьте, включён ли swap (при 16 ГБ ОЗУ помогает не меньше 16 ГБ). Закройте другие программы во время игры, а на видеокартах с 4 ГБ видеопамяти снизьте качество текстур.",
+   "tr": "Linux'ta swap'ın açık olduğunu kontrol et (16 GB RAM ile en az 16 GB işe yarar). Oynarken diğer programları kapat ve 4 GB video belleği olan kartlarda doku kalitesini düşür.",
+   "uk": "У Linux перевірте, чи ввімкнено swap (при 16 ГБ ОЗП допомагає щонайменше 16 ГБ). Закрийте інші програми під час гри, а на відеокартах із 4 ГБ відеопам'яті знизьте якість текстур."
+  },
+  "confidence": "maybe",
+  "platform": "linux",
+  "patterns": [
+   "out of memory",
+   "bad_alloc",
+   "not enough storage"
+  ],
+  "keywords": [
+   "memory",
+   "ram",
+   "swap",
+   "oom"
+  ],
+  "people": 98,
+  "first_seen": "2025-02",
+  "last_seen": "2026-12",
+  "since_095": true
+ },
+ {
+  "id": "pda-taskboard-incomplete",
+  "category": "Install & download",
+  "title": {
+   "en": "Game crash: the PDA task board script is missing.",
+   "de": "Spielabsturz: Das Skript der PDA-Aufgabentafel fehlt.",
+   "es": "El juego se cerró: falta el script del tablón de tareas del PDA.",
+   "fr": "Plantage du jeu : le script du tableau des tâches du PDA manque.",
+   "pl": "Awaria gry: brakuje skryptu tablicy zadań w PDA.",
+   "pt": "O jogo travou: falta o script do quadro de tarefas do PDA.",
+   "ro": "Jocul s-a închis: lipsește scriptul panoului de sarcini din PDA.",
+   "ru": "Вылет игры: нет скрипта доски заданий КПК.",
+   "tr": "Oyun çöktü: PDA görev panosu betiği eksik.",
+   "uk": "Виліт гри: немає скрипта дошки завдань КПК."
+  },
+  "fix": {
+   "en": "GAMMA's files are incomplete or from an older version. Update GAMMA on the Updates page, then run Verify Integrity on the Install page.",
+   "de": "GAMMAs Dateien sind unvollständig oder von einer älteren Version. Aktualisiere GAMMA auf der Seite Updates und führe dann auf der Seite Installation Integrität prüfen aus.",
+   "es": "Los archivos de GAMMA están incompletos o son de una versión anterior. Actualiza GAMMA en la página Actualizaciones y después ejecuta Verificar integridad en la página Instalación.",
+   "fr": "Les fichiers de GAMMA sont incomplets ou d'une ancienne version. Mets GAMMA à jour sur la page Mises à jour, puis lance Vérifier l'intégrité sur la page Installation.",
+   "pl": "Pliki GAMMA są niekompletne albo pochodzą ze starszej wersji. Zaktualizuj GAMMA na stronie Aktualizacje, a potem uruchom Zweryfikuj integralność na stronie Instalacja.",
+   "pt": "Os arquivos do GAMMA estão incompletos ou são de uma versão antiga. Atualize o GAMMA na página Atualizações e depois execute Verificar integridade na página Instalação.",
+   "ro": "Fișierele GAMMA sunt incomplete sau dintr-o versiune mai veche. Actualizează GAMMA pe pagina Actualizări, apoi rulează Verifică integritatea pe pagina Instalare.",
+   "ru": "Файлы GAMMA неполные или от старой версии. Обновите GAMMA на странице Обновления, затем запустите Проверить целостность на странице Установка.",
+   "tr": "GAMMA'nın dosyaları eksik ya da eski bir sürümden. GAMMA'yı Güncellemeler sayfasında güncelle, sonra Kurulum sayfasında Bütünlüğü doğrula'yı çalıştır.",
+   "uk": "Файли GAMMA неповні або зі старої версії. Оновіть GAMMA на сторінці Оновлення, потім запустіть Перевірити цілісність на сторінці Встановлення."
+  },
+  "confidence": "maybe",
+  "platform": "any",
+  "patterns": [
+   "ui_pda_taskboard_tab\\.script.{0,40}pda_taskboard"
+  ],
+  "keywords": [
+   "pda",
+   "taskboard",
+   "task board"
+  ],
+  "people": 71,
+  "first_seen": "2026-05",
+  "last_seen": "2026-12",
+  "since_095": true
+ },
+ {
+  "id": "sound-source-invalid",
+  "category": "Install & download",
+  "title": {
+   "en": "Game crash: a sound file is missing or broken.",
+   "de": "Spielabsturz: Eine Sounddatei fehlt oder ist beschädigt.",
+   "es": "El juego se cerró: falta un archivo de sonido o está dañado.",
+   "fr": "Plantage du jeu : un fichier son manque ou est endommagé.",
+   "pl": "Awaria gry: brakuje pliku dźwiękowego albo jest uszkodzony.",
+   "pt": "O jogo travou: um arquivo de som está faltando ou danificado.",
+   "ro": "Jocul s-a închis: un fișier de sunet lipsește sau e deteriorat.",
+   "ru": "Вылет игры: звуковой файл отсутствует или повреждён.",
+   "tr": "Oyun çöktü: bir ses dosyası eksik ya da bozuk.",
+   "uk": "Виліт гри: звуковий файл відсутній або пошкоджений."
+  },
+  "fix": {
+   "en": "A mod's sound file couldn't be read. Run Verify Integrity on the Install page; if the sound belongs to a mod you added, reinstall that mod.",
+   "de": "Die Sounddatei einer Mod konnte nicht gelesen werden. Führe auf der Seite Installation Integrität prüfen aus. Gehört der Sound zu einer Mod, die du hinzugefügt hast, installiere sie neu.",
+   "es": "No se pudo leer un archivo de sonido de un mod. Ejecuta Verificar integridad en la página Instalación. Si el sonido es de un mod que añadiste, reinstálalo.",
+   "fr": "Le fichier son d'un mod n'a pas pu être lu. Lance Vérifier l'intégrité sur la page Installation. Si le son appartient à un mod que tu as ajouté, réinstalle ce mod.",
+   "pl": "Nie udało się odczytać pliku dźwiękowego moda. Uruchom Zweryfikuj integralność na stronie Instalacja. Jeśli dźwięk należy do moda dodanego przez ciebie, zainstaluj go ponownie.",
+   "pt": "Não foi possível ler o arquivo de som de um mod. Execute Verificar integridade na página Instalação. Se o som for de um mod que você adicionou, reinstale-o.",
+   "ro": "Fișierul de sunet al unui mod nu s-a putut citi. Rulează Verifică integritatea pe pagina Instalare. Dacă sunetul aparține unui mod adăugat de tine, reinstalează-l.",
+   "ru": "Не удалось прочитать звуковой файл мода. Запустите Проверить целостность на странице Установка. Если звук из мода, который вы добавили, переустановите его.",
+   "tr": "Bir modun ses dosyası okunamadı. Kurulum sayfasında Bütünlüğü doğrula'yı çalıştır. Ses senin eklediğin bir moda aitse o modu yeniden kur.",
+   "uk": "Не вдалося прочитати звуковий файл мода. Запустіть Перевірити цілісність на сторінці Встановлення. Якщо звук з мода, який ви додали, перевстановіть його."
+  },
+  "confidence": "maybe",
+  "platform": "any",
+  "patterns": [
+   "Invalid source info",
+   "CSoundRender_Source::?LoadWave"
+  ],
+  "keywords": [
+   "sound",
+   "ogg",
+   "loadwave"
+  ],
+  "people": 71,
+  "first_seen": "2026-05",
+  "last_seen": "2026-12",
+  "since_095": true
+ },
+ {
+  "id": "npc-character-mod",
+  "category": "Mods (MO2)",
+  "title": {
+   "en": "Game crash: an NPC's character profile can't be loaded.",
+   "de": "Spielabsturz: Das Charakterprofil eines NPC kann nicht geladen werden.",
+   "es": "El juego se cerró: no se puede cargar el perfil de personaje de un NPC.",
+   "fr": "Plantage du jeu : le profil de personnage d'un PNJ ne peut pas être chargé.",
+   "pl": "Awaria gry: nie można wczytać profilu postaci NPC.",
+   "pt": "O jogo travou: o perfil de personagem de um NPC não pode ser carregado.",
+   "ro": "Jocul s-a închis: profilul de personaj al unui NPC nu poate fi încărcat.",
+   "ru": "Вылет игры: не удаётся загрузить профиль персонажа NPC.",
+   "tr": "Oyun çöktü: bir NPC'nin karakter profili yüklenemiyor.",
+   "uk": "Виліт гри: не вдається завантажити профіль персонажа NPC."
+  },
+  "fix": {
+   "en": "This is usually caused by an added NPC or faction mod, most often KVMA. Reinstall it following its install guide, or turn it off in Mod Manager and try again.",
+   "de": "Das liegt meist an einer zusätzlichen NPC- oder Fraktions-Mod, meistens KVMA. Installiere sie nach ihrer Anleitung neu oder schalte sie im Mod-Manager aus und versuche es erneut.",
+   "es": "Suele deberse a un mod añadido de NPC o facciones, casi siempre KVMA. Reinstálalo siguiendo su guía o desactívalo en el gestor de mods y vuelve a intentarlo.",
+   "fr": "C'est en général dû à un mod de PNJ ou de factions ajouté, le plus souvent KVMA. Réinstalle-le selon son guide, ou désactive-le dans le gestionnaire de mods et réessaie.",
+   "pl": "Zwykle powoduje to dodany mod NPC lub frakcji, najczęściej KVMA. Zainstaluj go ponownie według jego instrukcji albo wyłącz go w Menedżerze modów i spróbuj ponownie.",
+   "pt": "Isso costuma ser causado por um mod de NPC ou facção adicionado, quase sempre o KVMA. Reinstale-o seguindo o guia dele ou desative-o no Gerenciador de mods e tente de novo.",
+   "ro": "De obicei e cauzat de un mod adăugat de NPC-uri sau facțiuni, cel mai des KVMA. Reinstalează-l după ghidul lui sau dezactivează-l în Gestionar mod-uri și încearcă din nou.",
+   "ru": "Обычно причина в добавленном моде NPC или группировок, чаще всего KVMA. Переустановите его по его инструкции или выключите в Менеджере модов и попробуйте снова.",
+   "tr": "Bu genelde eklenen bir NPC veya grup modundan, çoğunlukla KVMA'dan kaynaklanır. Kurulum rehberine göre yeniden kur ya da Mod Yöneticisi'nde kapatıp tekrar dene.",
+   "uk": "Зазвичай причина в доданому моді NPC або угруповань, найчастіше KVMA. Перевстановіть його за його інструкцією або вимкніть у Менеджері модів і спробуйте знову."
+  },
+  "confidence": "maybe",
+  "platform": "any",
+  "patterns": [
+   "InitSpecificCharacter",
+   "Expression\\s*:\\s*new_id\\.size\\(\\)"
+  ],
+  "keywords": [
+   "kvma",
+   "character",
+   "npc",
+   "profile"
+  ],
+  "people": 68,
+  "first_seen": "2026-05",
+  "last_seen": "2026-11",
+  "since_095": true
+ },
+ {
+  "id": "dltx-minimod-dialogs",
+  "category": "Install & download",
+  "title": {
+   "en": "Game crash: the DLTX minimod pack is missing or outdated.",
+   "de": "Spielabsturz: Das DLTX minimod pack fehlt oder ist veraltet.",
+   "es": "El juego se cerró: falta el DLTX minimod pack o está desactualizado.",
+   "fr": "Plantage du jeu : le DLTX minimod pack manque ou n'est pas à jour.",
+   "pl": "Awaria gry: brakuje DLTX minimod pack albo jest nieaktualny.",
+   "pt": "O jogo travou: o DLTX minimod pack está faltando ou desatualizado.",
+   "ro": "Jocul s-a închis: DLTX minimod pack lipsește sau e învechit.",
+   "ru": "Вылет игры: DLTX minimod pack отсутствует или устарел.",
+   "tr": "Oyun çöktü: DLTX minimod pack eksik veya eski.",
+   "uk": "Виліт гри: DLTX minimod pack відсутній або застарів."
+  },
+  "fix": {
+   "en": "Run Verify Integrity on the Install page. If it keeps happening, download the DLTX minimod pack (moddb.com/mods/stalker-anomaly/addons/dltx-required-dltx-minimod-pack) from ModDB yourself (don't extract it), put the archive in your Download cache folder and run Verify Integrity again. If only old saves crash, start a new game.",
+   "de": "Führe auf der Seite Installation Integrität prüfen aus. Passiert es weiterhin, lade das DLTX minimod pack (moddb.com/mods/stalker-anomaly/addons/dltx-required-dltx-minimod-pack) selbst von ModDB herunter (nicht entpacken), lege das Archiv in deinen Download-Cache-Ordner und führe Integrität prüfen erneut aus. Stürzen nur alte Spielstände ab, starte ein neues Spiel.",
+   "es": "Ejecuta Verificar integridad en la página Instalación. Si sigue pasando, descarga tú mismo el DLTX minimod pack (moddb.com/mods/stalker-anomaly/addons/dltx-required-dltx-minimod-pack) desde ModDB (sin extraerlo), pon el archivo comprimido en tu carpeta Caché de descargas y vuelve a ejecutar Verificar integridad. Si solo fallan las partidas antiguas, empieza una partida nueva.",
+   "fr": "Lance Vérifier l'intégrité sur la page Installation. Si cela continue, télécharge toi-même le DLTX minimod pack (moddb.com/mods/stalker-anomaly/addons/dltx-required-dltx-minimod-pack) sur ModDB (sans l'extraire), place l'archive dans ton dossier Cache de téléchargement et relance Vérifier l'intégrité. Si seules les anciennes sauvegardes plantent, commence une nouvelle partie.",
+   "pl": "Uruchom Zweryfikuj integralność na stronie Instalacja. Jeśli to nie pomoże, pobierz DLTX minimod pack (moddb.com/mods/stalker-anomaly/addons/dltx-required-dltx-minimod-pack) samodzielnie z ModDB (nie rozpakowuj), umieść archiwum w folderze Cache pobierania i ponownie uruchom Zweryfikuj integralność. Jeśli psują się tylko stare zapisy, zacznij nową grę.",
+   "pt": "Execute Verificar integridade na página Instalação. Se continuar, baixe você mesmo o DLTX minimod pack (moddb.com/mods/stalker-anomaly/addons/dltx-required-dltx-minimod-pack) no ModDB (sem extrair), coloque o arquivo compactado na sua pasta Cache de downloads e execute Verificar integridade de novo. Se só os saves antigos travarem, comece um jogo novo.",
+   "ro": "Rulează Verifică integritatea pe pagina Instalare. Dacă tot se întâmplă, descarcă singur DLTX minimod pack (moddb.com/mods/stalker-anomaly/addons/dltx-required-dltx-minimod-pack) de pe ModDB (fără să-l dezarhivezi), pune arhiva în folderul Cache de descărcare și rulează din nou Verifică integritatea. Dacă doar salvările vechi se închid, începe un joc nou.",
+   "ru": "Запустите Проверить целостность на странице Установка. Если не помогло, скачайте DLTX minimod pack (moddb.com/mods/stalker-anomaly/addons/dltx-required-dltx-minimod-pack) с ModDB сами (не распаковывайте), положите архив в папку Кэш загрузок и снова запустите Проверить целостность. Если вылетают только старые сохранения, начните новую игру.",
+   "tr": "Kurulum sayfasında Bütünlüğü doğrula'yı çalıştır. Hâlâ oluyorsa DLTX minimod pack'i (moddb.com/mods/stalker-anomaly/addons/dltx-required-dltx-minimod-pack) ModDB'den kendin indir (açma), arşivi İndirme önbelleği klasörüne koy ve Bütünlüğü doğrula'yı yeniden çalıştır. Yalnızca eski kayıtlar çöküyorsa yeni bir oyun başlat.",
+   "uk": "Запустіть Перевірити цілісність на сторінці Встановлення. Якщо не допомогло, завантажте DLTX minimod pack (moddb.com/mods/stalker-anomaly/addons/dltx-required-dltx-minimod-pack) з ModDB самі (не розпаковуйте), покладіть архів у папку Кеш завантажень і знову запустіть Перевірити цілісність. Якщо вилітають лише старі збереження, почніть нову гру."
+  },
+  "confidence": "maybe",
+  "platform": "any",
+  "patterns": [
+   "dialogs_hidden_threat\\.xml"
+  ],
+  "keywords": [
+   "dltx",
+   "minimod",
+   "hidden_threat",
+   "dialogs",
+   "xml"
+  ],
+  "people": 67,
+  "first_seen": "2026-05",
+  "last_seen": "2026-12",
+  "since_095": true
+ },
+ {
+  "id": "bad-node-in-heap",
+  "category": "Game crash",
+  "title": {
+   "en": "Game crash: the game's path finding hit a bad state.",
+   "de": "Spielabsturz: Die Wegfindung des Spiels ist in einen fehlerhaften Zustand geraten.",
+   "es": "El juego se cerró: la búsqueda de rutas del juego entró en un estado erróneo.",
+   "fr": "Plantage du jeu : la recherche de chemin du jeu est tombée dans un état invalide.",
+   "pl": "Awaria gry: wyszukiwanie ścieżek w grze trafiło na błędny stan.",
+   "pt": "O jogo travou: a busca de caminhos do jogo entrou num estado inválido.",
+   "ro": "Jocul s-a închis: căutarea de trasee a jocului a ajuns într-o stare greșită.",
+   "ru": "Вылет игры: поиск пути в игре попал в ошибочное состояние.",
+   "tr": "Oyun çöktü: oyunun yol bulma sistemi hatalı bir duruma girdi.",
+   "uk": "Виліт гри: пошук шляху в грі потрапив у хибний стан."
+  },
+  "fix": {
+   "en": "Restart the game and load your last save. This crash usually clears on its own.",
+   "de": "Starte das Spiel neu und lade deinen letzten Spielstand. Dieser Absturz verschwindet meist von selbst.",
+   "es": "Reinicia el juego y carga tu última partida. Este cierre suele desaparecer solo.",
+   "fr": "Redémarre le jeu et charge ta dernière sauvegarde. Ce plantage disparaît en général tout seul.",
+   "pl": "Uruchom grę ponownie i wczytaj ostatni zapis. Ta awaria zwykle znika sama.",
+   "pt": "Reinicie o jogo e carregue seu último save. Esse travamento costuma sumir sozinho.",
+   "ro": "Repornește jocul și încarcă ultima salvare. Această închidere dispare de obicei singură.",
+   "ru": "Перезапустите игру и загрузите последнее сохранение. Обычно этот вылет проходит сам.",
+   "tr": "Oyunu yeniden başlat ve son kaydını yükle. Bu çökme genelde kendiliğinden geçer.",
+   "uk": "Перезапустіть гру і завантажте останнє збереження. Зазвичай цей виліт минає сам."
+  },
+  "confidence": "maybe",
+  "platform": "any",
+  "patterns": [
+   "bad node in heap"
+  ],
+  "keywords": [
+   "heap",
+   "node",
+   "path"
+  ],
+  "people": 58,
+  "first_seen": "2026-05",
+  "last_seen": "2026-12",
+  "since_095": true
+ },
+ {
+  "id": "dx10-not-supported",
+  "category": "Game crash",
+  "title": {
+   "en": "GAMMA doesn't work with the DX10 renderer.",
+   "de": "GAMMA funktioniert nicht mit dem DX10-Renderer.",
+   "es": "GAMMA no funciona con el renderizador DX10.",
+   "fr": "GAMMA ne fonctionne pas avec le moteur de rendu DX10.",
+   "pl": "GAMMA nie działa z rendererem DX10.",
+   "pt": "O GAMMA não funciona com o renderizador DX10.",
+   "ro": "GAMMA nu funcționează cu renderer-ul DX10.",
+   "ru": "GAMMA не работает с рендером DX10.",
+   "tr": "GAMMA, DX10 işleyicisiyle çalışmaz.",
+   "uk": "GAMMA не працює з рендером DX10."
+  },
+  "fix": {
+   "en": "Launch Anomaly (DX11-AVX), or Anomaly (DX11) if your CPU lacks AVX, from the Play page.",
+   "de": "Starte auf der Seite Spielen Anomaly (DX11-AVX) oder Anomaly (DX11), wenn deine CPU kein AVX hat.",
+   "es": "Inicia Anomaly (DX11-AVX), o Anomaly (DX11) si tu CPU no tiene AVX, desde la página Jugar.",
+   "fr": "Lance Anomaly (DX11-AVX), ou Anomaly (DX11) si ton processeur n'a pas l'AVX, depuis la page Jouer.",
+   "pl": "Uruchom Anomaly (DX11-AVX) albo Anomaly (DX11), jeśli twój procesor nie ma AVX, ze strony Graj.",
+   "pt": "Inicie o Anomaly (DX11-AVX), ou o Anomaly (DX11) se a sua CPU não tiver AVX, pela página Jogar.",
+   "ro": "Pornește Anomaly (DX11-AVX), sau Anomaly (DX11) dacă procesorul tău nu are AVX, de pe pagina Joacă.",
+   "ru": "Запустите Anomaly (DX11-AVX), или Anomaly (DX11), если процессор не поддерживает AVX, со страницы Играть.",
+   "tr": "Oyna sayfasından Anomaly (DX11-AVX)'i, işlemcinde AVX yoksa Anomaly (DX11)'i başlat.",
+   "uk": "Запустіть Anomaly (DX11-AVX), або Anomaly (DX11), якщо процесор не підтримує AVX, зі сторінки Грати."
+  },
+  "confidence": "maybe",
+  "platform": "any",
+  "patterns": [
+   "renderer_r3\\b",
+   "xrRender_R3"
+  ],
+  "keywords": [
+   "dx10",
+   "renderer"
+  ],
+  "people": 47,
+  "first_seen": "2026-01",
+  "last_seen": "2026-12",
+  "since_095": true
+ },
+ {
+  "id": "fdda-redone-lam2",
+  "category": "Install & download",
+  "title": {
+   "en": "Game crash: the FDDA Redone animations mod is broken or incomplete.",
+   "de": "Spielabsturz: Die Animations-Mod FDDA Redone ist beschädigt oder unvollständig.",
+   "es": "El juego se cerró: el mod de animaciones FDDA Redone está dañado o incompleto.",
+   "fr": "Plantage du jeu : le mod d'animations FDDA Redone est endommagé ou incomplet.",
+   "pl": "Awaria gry: mod animacji FDDA Redone jest uszkodzony albo niekompletny.",
+   "pt": "O jogo travou: o mod de animações FDDA Redone está danificado ou incompleto.",
+   "ro": "Jocul s-a închis: mod-ul de animații FDDA Redone e deteriorat sau incomplet.",
+   "ru": "Вылет игры: мод анимаций FDDA Redone повреждён или неполный.",
+   "tr": "Oyun çöktü: FDDA Redone animasyon modu bozuk veya eksik.",
+   "uk": "Виліт гри: мод анімацій FDDA Redone пошкоджений чи неповний."
+  },
+  "fix": {
+   "en": "Run Verify Integrity on the Install page to reinstall FDDA Redone. If ModDB won't give COMMANDER the file, download FDDA Redone from ModDB yourself (don't extract it), put the archive in your Download cache folder and run Verify Integrity again.",
+   "de": "Führe auf der Seite Installation Integrität prüfen aus, um FDDA Redone neu zu installieren. Wenn ModDB COMMANDER die Datei nicht gibt, lade FDDA Redone selbst von ModDB herunter (nicht entpacken), lege das Archiv in deinen Download-Cache-Ordner und führe Integrität prüfen erneut aus.",
+   "es": "Ejecuta Verificar integridad en la página Instalación para reinstalar FDDA Redone. Si ModDB no le da el archivo a COMMANDER, descarga tú mismo FDDA Redone desde ModDB (sin extraerlo), pon el archivo comprimido en tu carpeta Caché de descargas y vuelve a ejecutar Verificar integridad.",
+   "fr": "Lance Vérifier l'intégrité sur la page Installation pour réinstaller FDDA Redone. Si ModDB ne donne pas le fichier à COMMANDER, télécharge FDDA Redone toi-même sur ModDB (sans l'extraire), place l'archive dans ton dossier Cache de téléchargement et relance Vérifier l'intégrité.",
+   "pl": "Uruchom Zweryfikuj integralność na stronie Instalacja, aby zainstalować ponownie FDDA Redone. Jeśli ModDB nie daje COMMANDER pliku, pobierz FDDA Redone samodzielnie z ModDB (nie rozpakowuj), umieść archiwum w folderze Cache pobierania i ponownie uruchom Zweryfikuj integralność.",
+   "pt": "Execute Verificar integridade na página Instalação para reinstalar o FDDA Redone. Se o ModDB não entregar o arquivo ao COMMANDER, baixe você mesmo o FDDA Redone no ModDB (sem extrair), coloque o arquivo compactado na sua pasta Cache de downloads e execute Verificar integridade de novo.",
+   "ro": "Rulează Verifică integritatea pe pagina Instalare ca să reinstalezi FDDA Redone. Dacă ModDB nu îi dă fișierul lui COMMANDER, descarcă singur FDDA Redone de pe ModDB (fără să-l dezarhivezi), pune arhiva în folderul Cache de descărcare și rulează din nou Verifică integritatea.",
+   "ru": "Запустите Проверить целостность на странице Установка, чтобы переустановить FDDA Redone. Если ModDB не отдаёт файл COMMANDER, скачайте FDDA Redone с ModDB сами (не распаковывайте), положите архив в папку Кэш загрузок и снова запустите Проверить целостность.",
+   "tr": "FDDA Redone'u yeniden kurmak için Kurulum sayfasında Bütünlüğü doğrula'yı çalıştır. ModDB dosyayı COMMANDER'a vermezse FDDA Redone'u ModDB'den kendin indir (açma), arşivi İndirme önbelleği klasörüne koy ve Bütünlüğü doğrula'yı yeniden çalıştır.",
+   "uk": "Запустіть Перевірити цілісність на сторінці Встановлення, щоб перевстановити FDDA Redone. Якщо ModDB не віддає файл COMMANDER, завантажте FDDA Redone з ModDB самі (не розпаковуйте), покладіть архів у папку Кеш завантажень і знову запустіть Перевірити цілісність."
+  },
+  "confidence": "maybe",
+  "platform": "any",
+  "patterns": [
+   "check_anim\\.script.{0,40}lam2"
+  ],
+  "keywords": [
+   "fdda",
+   "lam2",
+   "check_anim",
+   "animation"
+  ],
+  "people": 26,
+  "first_seen": "2026-05",
+  "last_seen": "2026-09",
+  "since_095": true
+ },
+ {
+  "id": "mo2-own-dlls-missing",
+  "category": "Launcher & Wine",
+  "title": {
+   "en": "Mod Organizer 2 can't find its own files.",
+   "de": "Mod Organizer 2 findet seine eigenen Dateien nicht.",
+   "es": "Mod Organizer 2 no encuentra sus propios archivos.",
+   "fr": "Mod Organizer 2 ne trouve pas ses propres fichiers.",
+   "pl": "Mod Organizer 2 nie znajduje własnych plików.",
+   "pt": "O Mod Organizer 2 não encontra os próprios arquivos.",
+   "ro": "Mod Organizer 2 nu își găsește propriile fișiere.",
+   "ru": "Mod Organizer 2 не находит свои файлы.",
+   "tr": "Mod Organizer 2 kendi dosyalarını bulamıyor.",
+   "uk": "Mod Organizer 2 не знаходить власні файли."
+  },
+  "fix": {
+   "en": "MO2's own DLLs couldn't be loaded, so the runner can't see the GAMMA folder or MO2's files are incomplete. Make sure the GAMMA folder is on a drive the runner can reach, then run Verify Integrity on the Install page.",
+   "de": "Die eigenen DLLs von MO2 konnten nicht geladen werden. Entweder sieht der Runner den GAMMA-Ordner nicht, oder die Dateien von MO2 sind unvollständig. Sorge dafür, dass der GAMMA-Ordner auf einem Laufwerk liegt, auf das der Runner zugreifen kann, und führe dann auf der Seite Installation Integrität prüfen aus.",
+   "es": "No se pudieron cargar las DLL de MO2: el runner no ve la carpeta de GAMMA o los archivos de MO2 están incompletos. Asegúrate de que la carpeta de GAMMA está en una unidad a la que el runner puede acceder y después ejecuta Verificar integridad en la página Instalación.",
+   "fr": "Les DLL de MO2 n'ont pas pu être chargées : soit le runner ne voit pas le dossier GAMMA, soit les fichiers de MO2 sont incomplets. Vérifie que le dossier GAMMA est sur un disque accessible au runner, puis lance Vérifier l'intégrité sur la page Installation.",
+   "pl": "Nie udało się wczytać plików DLL MO2: runner nie widzi folderu GAMMA albo pliki MO2 są niekompletne. Upewnij się, że folder GAMMA jest na dysku, do którego runner ma dostęp, a potem uruchom Zweryfikuj integralność na stronie Instalacja.",
+   "pt": "As DLLs do MO2 não carregaram: ou o runner não enxerga a pasta do GAMMA, ou os arquivos do MO2 estão incompletos. Garanta que a pasta do GAMMA esteja em um disco que o runner acessa e depois execute Verificar integridade na página Instalação.",
+   "ro": "DLL-urile MO2 nu s-au putut încărca: fie runner-ul nu vede folderul GAMMA, fie fișierele MO2 sunt incomplete. Asigură-te că folderul GAMMA e pe un disc accesibil runner-ului, apoi rulează Verifică integritatea pe pagina Instalare.",
+   "ru": "Не удалось загрузить собственные DLL MO2: либо раннер не видит папку GAMMA, либо файлы MO2 неполные. Убедитесь, что папка GAMMA лежит на диске, доступном раннеру, затем запустите Проверить целостность на странице Установка.",
+   "tr": "MO2'nin kendi DLL'leri yüklenemedi: ya runner GAMMA klasörünü göremiyor ya da MO2'nin dosyaları eksik. GAMMA klasörünün runner'ın erişebildiği bir sürücüde olduğundan emin ol, sonra Kurulum sayfasında Bütünlüğü doğrula'yı çalıştır.",
+   "uk": "Не вдалося завантажити власні DLL MO2: або раннер не бачить папку GAMMA, або файли MO2 неповні. Переконайтеся, що папка GAMMA лежить на диску, доступному раннеру, потім запустіть Перевірити цілісність на сторінці Встановлення."
+  },
+  "confidence": "maybe",
+  "platform": "linux",
+  "patterns": [
+   "(uibase|usvfs_x64|archive|liblz4|qt[56]core)\\.dll\\W[\\s\\S]{0,80}not found",
+   "import_dll Library (uibase|usvfs_x64|Qt[56]Core)"
+  ],
+  "keywords": [
+   "mo2",
+   "dll",
+   "uibase",
+   "usvfs",
+   "qt5core",
+   "c0000135"
+  ],
+  "people": 22,
+  "first_seen": "2025-02",
+  "last_seen": "2026-08",
+  "since_095": true
+ },
+ {
+  "id": "concrt140-stale-local-copy",
+  "category": "Launcher & Wine",
+  "title": {
+   "en": "MO2 loaded an old concrt140.dll from the game folder.",
+   "de": "MO2 hat eine alte concrt140.dll aus dem Spielordner geladen.",
+   "es": "MO2 cargó un concrt140.dll antiguo desde la carpeta del juego.",
+   "fr": "MO2 a chargé un ancien concrt140.dll depuis le dossier du jeu.",
+   "pl": "MO2 wczytał stary plik concrt140.dll z folderu gry.",
+   "pt": "O MO2 carregou um concrt140.dll antigo da pasta do jogo.",
+   "ro": "MO2 a încărcat un concrt140.dll vechi din folderul jocului.",
+   "ru": "MO2 загрузил старый concrt140.dll из папки игры.",
+   "tr": "MO2 oyun klasöründen eski bir concrt140.dll yükledi.",
+   "uk": "MO2 завантажив старий concrt140.dll з папки гри."
+  },
+  "fix": {
+   "en": "An outdated concrt140.dll in anomaly/bin can be loaded instead of the runtime in the prefix. Run Install Dependencies, then Verify Integrity on the Install page.",
+   "de": "Eine veraltete concrt140.dll in anomaly/bin kann statt der Laufzeit im Präfix geladen werden. Führe Abhängigkeiten installieren und danach auf der Seite Installation Integrität prüfen aus.",
+   "es": "Un concrt140.dll antiguo en anomaly/bin puede cargarse en lugar del runtime del prefijo. Ejecuta Instalar dependencias y después Verificar integridad en la página Instalación.",
+   "fr": "Un concrt140.dll obsolète dans anomaly/bin peut être chargé à la place du runtime du préfixe. Lance Installer les dépendances, puis Vérifier l'intégrité sur la page Installation.",
+   "pl": "Przestarzały concrt140.dll w anomaly/bin może zostać wczytany zamiast środowiska z prefiksu. Uruchom Zainstaluj zależności, a potem Zweryfikuj integralność na stronie Instalacja.",
+   "pt": "Um concrt140.dll desatualizado em anomaly/bin pode ser carregado no lugar do runtime do prefixo. Execute Instalar dependências e depois Verificar integridade na página Instalação.",
+   "ro": "Un concrt140.dll învechit din anomaly/bin poate fi încărcat în locul runtime-ului din prefix. Rulează Instalează dependențe, apoi Verifică integritatea pe pagina Instalare.",
+   "ru": "Устаревший concrt140.dll в anomaly/bin может загружаться вместо среды из префикса. Запустите Установить зависимости, затем Проверить целостность на странице Установка.",
+   "tr": "anomaly/bin içindeki eski bir concrt140.dll, önekteki çalışma zamanı yerine yüklenebilir. Bağımlılıkları kur'u, sonra Kurulum sayfasında Bütünlüğü doğrula'yı çalıştır.",
+   "uk": "Застарілий concrt140.dll в anomaly/bin може завантажуватися замість середовища з префікса. Запустіть Встановити залежності, потім Перевірити цілісність на сторінці Встановлення."
+  },
+  "confidence": "maybe",
+  "platform": "linux",
+  "patterns": [
+   "concrt140"
+  ],
+  "keywords": [
+   "concrt140",
+   "mo2"
+  ],
+  "people": 19,
+  "first_seen": "2025-07",
+  "last_seen": "2026-12",
+  "since_095": true
+ },
+ {
+  "id": "no-valid-renderer",
+  "category": "System & runtime",
+  "title": {
+   "en": "The game can't start: no graphics renderer works on this PC.",
+   "de": "Das Spiel startet nicht: Auf diesem PC funktioniert kein Grafik-Renderer.",
+   "es": "El juego no arranca: ningún renderizador gráfico funciona en este PC.",
+   "fr": "Le jeu ne démarre pas : aucun moteur de rendu ne fonctionne sur ce PC.",
+   "pl": "Gra się nie uruchamia: na tym komputerze nie działa żaden renderer grafiki.",
+   "pt": "O jogo não inicia: nenhum renderizador gráfico funciona neste PC.",
+   "ro": "Jocul nu pornește: niciun renderer grafic nu funcționează pe acest PC.",
+   "ru": "Игра не запускается: на этом ПК не работает ни один графический рендер.",
+   "tr": "Oyun açılmıyor: bu bilgisayarda hiçbir grafik işleyicisi çalışmıyor.",
+   "uk": "Гра не запускається: на цьому ПК не працює жоден графічний рендер."
+  },
+  "fix": {
+   "en": "Update your graphics driver and run Install Dependencies on the Install page. Then launch Anomaly (DX11) or Anomaly (DX11-AVX) from the Play page.",
+   "de": "Aktualisiere deinen Grafiktreiber und führe auf der Seite Installation Abhängigkeiten installieren aus. Starte dann auf der Seite Spielen Anomaly (DX11) oder Anomaly (DX11-AVX).",
+   "es": "Actualiza el controlador gráfico y ejecuta Instalar dependencias en la página Instalación. Después inicia Anomaly (DX11) o Anomaly (DX11-AVX) desde la página Jugar.",
+   "fr": "Mets à jour ton pilote graphique et lance Installer les dépendances sur la page Installation. Lance ensuite Anomaly (DX11) ou Anomaly (DX11-AVX) depuis la page Jouer.",
+   "pl": "Zaktualizuj sterownik karty graficznej i uruchom Zainstaluj zależności na stronie Instalacja. Potem uruchom Anomaly (DX11) albo Anomaly (DX11-AVX) ze strony Graj.",
+   "pt": "Atualize o driver de vídeo e execute Instalar dependências na página Instalação. Depois inicie o Anomaly (DX11) ou o Anomaly (DX11-AVX) pela página Jogar.",
+   "ro": "Actualizează driverul plăcii video și rulează Instalează dependențe pe pagina Instalare. Apoi pornește Anomaly (DX11) sau Anomaly (DX11-AVX) de pe pagina Joacă.",
+   "ru": "Обновите драйвер видеокарты и запустите Установить зависимости на странице Установка. Затем запустите Anomaly (DX11) или Anomaly (DX11-AVX) со страницы Играть.",
+   "tr": "Ekran kartı sürücünü güncelle ve Kurulum sayfasında Bağımlılıkları kur'u çalıştır. Sonra Oyna sayfasından Anomaly (DX11) ya da Anomaly (DX11-AVX)'i başlat.",
+   "uk": "Оновіть драйвер відеокарти і запустіть Встановити залежності на сторінці Встановлення. Потім запустіть Anomaly (DX11) або Anomaly (DX11-AVX) зі сторінки Грати."
+  },
+  "confidence": "maybe",
+  "platform": "any",
+  "patterns": [
+   "No valid renderer found"
+  ],
+  "keywords": [
+   "renderer",
+   "driver",
+   "directx"
+  ],
+  "people": 18,
+  "first_seen": "2025-03",
+  "last_seen": "2026-12",
+  "since_095": true
+ }
+]

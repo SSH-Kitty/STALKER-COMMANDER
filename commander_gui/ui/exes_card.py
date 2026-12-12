@@ -35,7 +35,19 @@ def _version_text(label: str | None) -> str:
 
 def engines() -> list[tuple[str, str]]:
     """(name, engine) for the engine picker."""
-    return [(tr("Modded exes (demonized)"), modded_exes.MODDED), ("neXt-Ray", modded_exes.NEXT_RAY)]
+    return [
+        (tr("Modded exes (demonized)"), modded_exes.MODDED),
+        ("neXt-Ray", modded_exes.NEXT_RAY),
+        (tr("Quark (beta)"), modded_exes.QUARK),
+    ]
+
+
+def _plain(version: str | None) -> str:
+    """A release tag without its engine name: ``neXt-Ray 0.2.2`` -> ``0.2.2``."""
+    version = version or ""
+    for prefix in modded_exes.TAG_PREFIX.values():
+        version = version.removeprefix(prefix)
+    return version
 
 
 def installed_text(anomaly: str, state: dict | None) -> str:
@@ -48,7 +60,7 @@ def installed_text(anomaly: str, state: dict | None) -> str:
         version = state.get("version") or ""
         if version.startswith("file:"):
             return tr("In use: {engine} from {file}", engine=name, file=version[5:])
-        return tr("In use: {engine} {version}", engine=name, version=version.removeprefix("neXt-Ray "))
+        return tr("In use: {engine} {version}", engine=name, version=_plain(version))
     if built := modded_exes.build_date(anomaly):
         return tr("Installed: exes built {date} (GAMMA's or your own)", date=built)
     return tr("No engine exes found in the Anomaly folder.")
@@ -60,20 +72,23 @@ def release_text(release: dict, state: dict | None, engine: str) -> str:
     if release["tag"] == modded_exes.RECOMMENDED:
         text += " · " + tr("recommended")
     state = state or {}
-    clean = lambda v: (v or "").removeprefix("neXt-Ray ")
-    tag = clean(release["tag"])
-    if state.get("engine", modded_exes.MODDED) == engine and clean(state.get("version")) == tag:
+    tag = _plain(release["tag"])
+    if state.get("engine", modded_exes.MODDED) == engine and _plain(state.get("version")) == tag:
         text += " · " + tr("installed")
-    elif clean((state.get("last") or {}).get(engine)) == tag:
+    elif _plain((state.get("last") or {}).get(engine)) == tag:
         text += " · " + tr("last used")
     return text
 
 
 def engine_hint(engine: str) -> str:
-    """Rich text: neXt-Ray's co-op and ROMEO limit in the theme's warning colour."""
+    """Rich text: neXt-Ray's and Quark's limits in the theme's warning colour."""
     if engine == modded_exes.NEXT_RAY:
         about = html.escape(tr("neXt-Ray: a faster fork of the modded exes, with DX12, DLSS, FSR and XeSS. AVX CPUs only."))
         limit = html.escape(tr("Multiplayer and ROMEO don't run on it."))
+        return f'{about} <span style="color:{WARN.name()}">{limit}</span>'
+    if engine == modded_exes.QUARK:
+        about = html.escape(tr("Quark: a faster fork of the modded exes, with DLSS, FSR and its own settings panel (type quark_panel in the game's console). AVX CPUs only."))
+        limit = html.escape(tr("Multiplayer doesn't run on it."))
         return f'{about} <span style="color:{WARN.name()}">{limit}</span>'
     return html.escape(tr("The game's engine (demonized's modded exes). GAMMA ships its own version; install a newer one here when a mod or modpack needs it."))
 
@@ -86,6 +101,9 @@ def confirm_text(anomaly: str, engine: str, version: str, gamma: str = "") -> tu
     if engine == modded_exes.NEXT_RAY:
         title = tr("Install {version}?", version=version)
         message = tr("COMMANDER replaces Anomaly's engine exes, clears the old engine's loose files from Anomaly's gamedata and db/mods folders, and adds Anomaly (DX12-AVX) to Mod Organizer.")
+    elif engine == modded_exes.QUARK:
+        title = tr("Install {version}?", version=version)
+        message = tr("COMMANDER replaces Anomaly's DX11-AVX exe, clears the old engine's loose files from Anomaly's gamedata and db/mods folders, and adds Quark's gamedata. Your game settings are kept.")
     else:
         title = tr("Install modded exes {version}?", version=version)
         message = tr("COMMANDER replaces Anomaly's engine exes and, as modpack guides say, clears the old version's loose files from Anomaly's gamedata and db/mods folders.")
@@ -112,7 +130,7 @@ def romeo_launch_text() -> tuple[str, str]:
 
 
 def done_text(release: dict | None, label: str) -> str:
-    if release is None or release.get("engine") == modded_exes.NEXT_RAY:
+    if release is None or release.get("engine") in modded_exes.TAG_PREFIX:
         return tr("{version} installed.", version=_version_text(label))
     return tr("Modded exes {version} installed.", version=_version_text(label))
 

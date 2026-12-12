@@ -56,6 +56,18 @@ class ReflowWatcherTests(unittest.TestCase):
         top.deleteLater()
         QCoreApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
 
+    def test_a_queued_fit_skips_a_page_destroyed_outright(self):
+        """Logged as "Internal C++ object (InstallPage) already deleted" from
+        the watcher's queued _run."""
+        import shiboken6
+
+        from commander_gui.ui import reflow
+
+        page = QWidget()
+        reflow.watch(page)
+        shiboken6.delete(page)
+        reflow.fit(page)  # must not raise
+
 
 class QtMessageHandlerTests(unittest.TestCase):
     def test_no_stderr_in_a_windowed_build_is_not_an_error(self):

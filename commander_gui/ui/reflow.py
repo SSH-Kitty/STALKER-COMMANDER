@@ -31,10 +31,13 @@ from PySide6.QtWidgets import (
     QBoxLayout,
     QGridLayout,
     QHBoxLayout,
+    QLabel,
     QLayout,
     QScrollArea,
+    QSizePolicy,
     QWidget,
 )
+from shiboken6 import isValid
 
 from .. import gui_settings
 
@@ -286,7 +289,8 @@ def _pending(page: QWidget) -> list[tuple[QLayout, bool]]:
 def fit(page: QWidget, *, animate: bool = True, before: dict | None = None) -> None:
     """Stack or unstack every marked layout on ``page`` that needs it.
     ``before``: where things were on screen, from :func:`_snapshot`."""
-    if not page.isVisible() or page in _fitting:
+    # A queued re-fit can run after the page was destroyed outright.
+    if not isValid(page) or not page.isVisible() or page in _fitting:
         return
     _fitting.add(page)
     try:
@@ -596,3 +600,30 @@ def animated(
 
     glide.finished.connect(done)
     glide.start()
+
+
+class ElidedLabel(QLabel):
+    """A one-line label that cuts long text in the middle instead of
+    widening its card."""
+
+    def __init__(self, text: str = "") -> None:
+        super().__init__()
+        self._full = text
+        self.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
+        self.setMinimumWidth(40)
+        self.setText(text)
+
+    def setText(self, text: str) -> None:
+        self._full = text
+        self._elide()
+
+    def resizeEvent(self, event) -> None:
+        super().resizeEvent(event)
+        self._elide()
+
+    def _elide(self) -> None:
+        super().setText(
+            self.fontMetrics().elidedText(
+                self._full, Qt.TextElideMode.ElideMiddle, max(self.width(), 40)
+            )
+        )

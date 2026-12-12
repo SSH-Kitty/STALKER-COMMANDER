@@ -1428,6 +1428,11 @@ def cloudflare_overlay(window, output: str, on_retry: Callable[[], None]) -> Dec
         role="body",
         wrap=True,
     ))
+    notes = cloudflare.rejection_notes(output)
+    for note in notes:
+        warn = deck_label(note, wrap=True)
+        warn.setObjectName("deckBodyWarn")
+        layout.addWidget(warn)
     url = cloudflare.blocked_url(output)
     open_row = DeckRow(tr("Open blocked page"), url[:48])
     open_row.activated.connect(lambda: open_url(url))
@@ -1466,7 +1471,7 @@ def cloudflare_overlay(window, output: str, on_retry: Callable[[], None]) -> Dec
         on_retry()
 
     overlay = DeckOverlay(
-        tr("ModDB wants a browser check"),
+        tr("ModDB didn't accept the browser check") if notes else tr("ModDB wants a browser check"),
         body,
         [(tr("Retry with these"), _retry, "primary"), (tr("Cancel"), window.dismiss_overlay, "normal")],
         panel_width=1000,

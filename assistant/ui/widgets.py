@@ -1,4 +1,5 @@
-"""Reusable widgets: drop zone, findings list and the finding detail pane."""
+"""Reusable widgets: drop zone, Overview tiles, findings table, the two finding
+panels and the Log files page."""
 
 from __future__ import annotations
 
@@ -6,26 +7,47 @@ from collections.abc import Iterable
 from pathlib import Path
 
 from PySide6.QtCore import QMimeData, Qt, QTimer, Signal
-from PySide6.QtGui import QColor, QPainter, QPen
+from PySide6.QtGui import (
+    QColor,
+    QFont,
+    QIcon,
+    QPainter,
+    QPen,
+    QPixmap,
+    QTextCursor,
+    QTextFormat,
+)
 from PySide6.QtWidgets import (
+    QAbstractItemView,
+    QApplication,
     QFrame,
     QHBoxLayout,
+    QHeaderView,
     QLabel,
+    QListWidget,
+    QListWidgetItem,
     QPlainTextEdit,
     QPushButton,
     QScrollArea,
+    QTableWidget,
+    QTableWidgetItem,
+    QTextEdit,
     QVBoxLayout,
     QWidget,
 )
 
 from commander_gui.i18n import tr
 
+from ..dump import DumpArchive, DumpError, DumpFile, human_size
 from ..findings import (
+    FIX_CONFIRMED,
+    FIX_MAYBE,
     Finding,
     Severity,
     severity_label,
 )
 from . import theme
+from .common import WrapGroup
 
 
 class DropZone(QFrame):
@@ -206,7 +228,7 @@ def _zip_paths(mime: QMimeData) -> list[Path]:
     return paths
 
 
-#: Value of the ``sev`` style property (theme: #sevPill / #sevBar).
+#: Value of the ``sev`` style property and the theme token painting it.
 _SEVERITY_KEYS = {
     Severity.FATAL: "fatal",
     Severity.ERROR: "error",
@@ -214,15 +236,20 @@ _SEVERITY_KEYS = {
     Severity.INFO: "info",
     Severity.OK: "ok",
 }
+_SEVERITY_TOKEN = {
+    Severity.FATAL: "danger",
+    Severity.ERROR: "danger",
+    Severity.WARNING: "warn",
+    Severity.INFO: "dim",
+    Severity.OK: "accent",
+}
 
-#: How the findings list is split, most urgent first. The last group holds
-#: entries that need no action and starts collapsed when anything else exists.
-#: Names are English identities, shown through tr().
-FINDING_GROUPS: tuple[tuple[str, tuple[Severity, ...]], ...] = (
-    ("Fix these first", (Severity.FATAL, Severity.ERROR)),
-    ("Worth checking", (Severity.WARNING,)),
-    ("Good to know, no action needed", (Severity.INFO, Severity.OK)),
-)
+#: Fix labels: English identities, shown through tr().
+FIX_LABELS = {
+    FIX_CONFIRMED: "Confirmed fix",
+    FIX_MAYBE: "May not fix it",
+    "suggested": "Suggested fix",
+}
 
 
 def _repolish(widget: QWidget) -> None:
@@ -230,13 +257,22 @@ def _repolish(widget: QWidget) -> None:
     widget.style().polish(widget)
 
 
-def severity_pill(severity: Severity) -> QLabel:
-    """Solid-background severity pill (COMMANDER status style)."""
-    pill = QLabel(severity_label(severity))
-    pill.setObjectName("sevPill")
-    pill.setProperty("sev", _SEVERITY_KEYS[severity])
-    pill.setAlignment(Qt.AlignmentFlag.AlignCenter)
-    return pill
+def severity_color(severity: Severity) -> QColor:
+    return QColor(theme.token(_SEVERITY_TOKEN[severity]))
+
+
+def _dot_icon(color: QColor) -> QIcon:
+    pixmap = QPixmap(10, 10)
+    pixmap.fill(Qt.GlobalColor.transparent)
+    painter = QPainter(pixmap)
+    painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+    painter.setPen(Qt.PenStyle.NoPen)
+    painter.setBrush(color)
+    painter.drawEllipse(1, 1, 8, 8)
+    painter.end()
+    icon = QIcon(pixmap)
+    icon.addPixmap(pixmap, QIcon.Mode.Selected)  # no selection tint
+    return icon
 
 
 def _display_title(finding: Finding) -> str:
@@ -250,266 +286,246 @@ def _location(finding: Finding) -> str:
     return where
 
 
-class FindingCard(QFrame):
-    """One clickable row in the findings list."""
+class StatTile(QFrame):
+    """One count on the Overview row (Crashes, Problems to fix, ...)."""
 
-    clicked = Signal(object)  # Finding
-
-    def __init__(self, finding: Finding, parent: QWidget | None = None) -> None:
+    def __init__(self, caption: str, sev: str, parent: QWidget | None = None) -> None:
         super().__init__(parent)
-        self.finding = finding
-        self.setObjectName("findingCard")
-        self.setCursor(Qt.CursorShape.PointingHandCursor)
-        row = QHBoxLayout(self)
-        row.setContentsMargins(0, 0, 12, 0)
-        row.setSpacing(12)
+        self.setObjectName("statTile")
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(16, 10, 16, 10)
+        layout.setSpacing(0)
+        self.value = QLabel("0")
+        self.value.setObjectName("statValue")
+        self.value.setProperty("sev", sev)
+        layout.addWidget(self.value)
+        self._sev = sev
+        self.caption = QLabel(caption)
+        self.caption.setObjectName("statCaption")
+        self.caption.setTextFormat(Qt.TextFormat.PlainText)
+        self.caption.setWordWrap(True)  # long translations at large font sizes
+        layout.addWidget(self.caption)
 
-        bar = QFrame()
-        bar.setObjectName("sevBar")
-        bar.setProperty("sev", _SEVERITY_KEYS[finding.severity])
-        bar.setFixedWidth(4)
-        row.addWidget(bar)
-
-        text = QVBoxLayout()
-        text.setContentsMargins(0, 9, 0, 9)
-        text.setSpacing(2)
-        title = QLabel(_display_title(finding))
-        title.setObjectName("findingTitle")
-        title.setTextFormat(Qt.TextFormat.PlainText)
-        title.setWordWrap(True)
-        text.addWidget(title)
-        meta = QLabel(f"{tr(finding.category)}  ·  {_location(finding)}")
-        meta.setObjectName("findingMeta")
-        meta.setTextFormat(Qt.TextFormat.PlainText)
-        meta.setWordWrap(True)
-        text.addWidget(meta)
-        row.addLayout(text, 1)
-
-        if finding.count > 1:
-            badge = QLabel(f"{finding.count}×")
-            badge.setObjectName("countBadge")
-            badge.setToolTip(tr("Seen {count} times", count=finding.count))
-            row.addWidget(badge, 0, Qt.AlignmentFlag.AlignVCenter)
-
-    def set_selected(self, selected: bool) -> None:
-        self.setProperty("selected", selected)
-        _repolish(self)
-
-    def mousePressEvent(self, event) -> None:
-        if event.button() == Qt.MouseButton.LeftButton:
-            self.clicked.emit(self.finding)
-            event.accept()
-            return
-        super().mousePressEvent(event)
+    def set_count(self, count: int) -> None:
+        """Show *count*; a zero stays grey so only real problems stand out."""
+        self.value.setText(str(count))
+        self.value.setProperty("sev", self._sev if count else "")
+        _repolish(self.value)
 
 
-class FindingList(QScrollArea):
-    """Findings grouped by urgency; Up/Down keys move the selection."""
+class FindingTable(QTableWidget):
+    """Every finding as a row: status, what we found, area, where."""
 
-    selected = Signal(object)  # Finding
+    selected = Signal(object)  # Finding | None
 
     def __init__(self, parent: QWidget | None = None) -> None:
-        super().__init__(parent)
-        self.setObjectName("findingScroll")
-        self.setWidgetResizable(True)
-        self.setFrameShape(QFrame.Shape.NoFrame)
-        self.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        super().__init__(0, 4, parent)
+        self.setObjectName("findingTable")
+        self.setHorizontalHeaderLabels(
+            [tr("Status"), tr("What we found"), tr("Area"), tr("Where")]
+        )
+        self.verticalHeader().hide()
+        self.setShowGrid(False)
+        self.setWordWrap(False)
+        self.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
+        self.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
+        self.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
         self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+        header = self.horizontalHeader()
+        header.setDefaultAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
+        header.setHighlightSections(False)
+        header.setSectionResizeMode(0, QHeaderView.ResizeMode.ResizeToContents)
+        header.setSectionResizeMode(1, QHeaderView.ResizeMode.Stretch)
+        header.setSectionResizeMode(2, QHeaderView.ResizeMode.ResizeToContents)
+        header.setSectionResizeMode(3, QHeaderView.ResizeMode.Interactive)
+        header.resizeSection(3, 240)
+        self.verticalHeader().setDefaultSectionSize(34)
         self._findings: list[Finding] = []
-        self._needle = ""
-        self._minor_open = False
-        self._cards: list[FindingCard] = []
-        self._current: Finding | None = None
+        self.currentCellChanged.connect(lambda row, *_: self._emit(row))
 
     def set_findings(self, findings: list[Finding]) -> None:
-        """Show a new dump's findings; resets search and collapse state."""
         self._findings = findings
-        self._needle = ""
-        has_action = any(f.severity >= Severity.WARNING for f in findings)
-        self._minor_open = not has_action
-        self._current = None
-        self._rebuild()
+        self.blockSignals(True)
+        self.setRowCount(len(findings))
+        for row, finding in enumerate(findings):
+            where = _location(finding)
+            if finding.count > 1:
+                where += " · " + tr("happened {count} times", count=finding.count)
+            texts = (
+                severity_label(finding.severity),
+                _display_title(finding),
+                tr(finding.category),
+                where,
+            )
+            for column, text in enumerate(texts):
+                item = QTableWidgetItem(text)
+                item.setToolTip(text if column else "")
+                self.setItem(row, column, item)
+        self.recolor()
+        self.blockSignals(False)
+        if findings:
+            self.selectRow(0)
+        self._emit(self.currentRow())
+
+    def recolor(self) -> None:
+        """Paint the status column and quiet rows from the active theme."""
+        dim = QColor(theme.token("dim"))
+        bold = QFont(self.font())
+        bold.setBold(True)
+        for row, finding in enumerate(self._findings):
+            status = self.item(row, 0)
+            color = severity_color(finding.severity)
+            status.setForeground(color)
+            status.setIcon(_dot_icon(color))
+            status.setFont(bold)
+            quiet = finding.severity < Severity.WARNING
+            for column in (1, 2, 3):
+                item = self.item(row, column)
+                if column > 1 or quiet:
+                    item.setForeground(dim)
 
     def set_filter(self, needle: str) -> None:
-        self._needle = needle.strip().lower()
-        self._rebuild()
+        needle = needle.strip().lower()
+        first_visible = -1
+        for row, finding in enumerate(self._findings):
+            haystack = (
+                f"{finding.title} {finding.detail} {tr(finding.category)} "
+                f"{finding.arcname} {finding.where_label}"
+            ).lower()
+            hidden = bool(needle) and needle not in haystack
+            self.setRowHidden(row, hidden)
+            if not hidden and first_visible < 0:
+                first_visible = row
+        if self.currentRow() < 0 or self.isRowHidden(self.currentRow()):
+            if first_visible >= 0:
+                self.selectRow(first_visible)
+            else:
+                self.clearSelection()
+                self.selected.emit(None)
 
-    def _matches(self, finding: Finding) -> bool:
-        if not self._needle:
-            return True
-        haystack = (
-            f"{finding.title} {finding.detail} {tr(finding.category)} "
-            f"{finding.arcname} {finding.where_label}"
-        ).lower()
-        return self._needle in haystack
-
-    def _toggle_minor(self) -> None:
-        self._minor_open = not self._minor_open
-        self._rebuild()
-
-    def _rebuild(self) -> None:
-        container = QWidget()
-        container.setObjectName("findingList")
-        layout = QVBoxLayout(container)
-        layout.setContentsMargins(0, 0, 8, 0)
-        layout.setSpacing(6)
-        self._cards = []
-        visible = [f for f in self._findings if self._matches(f)]
-        minor_name = FINDING_GROUPS[-1][0]
-
-        for name, severities in FINDING_GROUPS:
-            group = [f for f in visible if f.severity in severities]
-            # Confirmed-normal (green) entries lead their group.
-            group.sort(key=lambda f: f.severity != Severity.OK)
-            if not group:
-                continue
-            is_minor = name == minor_name
-            # A search always reveals matching minor entries.
-            collapsed = is_minor and not self._minor_open and not self._needle
-            header = QHBoxLayout()
-            header.setContentsMargins(2, 10 if self._cards else 0, 0, 2)
-            label = QLabel(f"{tr(name).upper()}  ·  {len(group)}")
-            label.setObjectName("groupHeader")
-            label.setProperty("sev", _SEVERITY_KEYS[severities[0]])
-            header.addWidget(label)
-            header.addStretch(1)
-            if is_minor and not self._needle and len(visible) > len(group):
-                toggle = QPushButton(tr("Show") if collapsed else tr("Hide"))
-                toggle.setObjectName("linkButton")
-                toggle.setCursor(Qt.CursorShape.PointingHandCursor)
-                toggle.clicked.connect(self._toggle_minor)
-                header.addWidget(toggle)
-            layout.addLayout(header)
-            if collapsed:
-                continue
-            for finding in group:
-                card = FindingCard(finding)
-                card.clicked.connect(self._select)
-                layout.addWidget(card)
-                self._cards.append(card)
-
-        if not visible:
-            empty = QLabel(
-                tr("Nothing matches \u201c{query}\u201d.", query=self._needle)
-                if self._needle
-                else tr(
-                    "No findings. The scanned logs contain no crashes, "
-                    "errors or warnings."
-                )
-            )
-            empty.setObjectName("emptyState")
-            empty.setWordWrap(True)
-            empty.setAlignment(Qt.AlignmentFlag.AlignCenter)
-            layout.addWidget(empty)
-        layout.addStretch(1)
-        self.setWidget(container)
-
-        shown = [card.finding for card in self._cards]
-        if self._current in shown:
-            self._select(self._current)
-        elif shown:
-            self._select(shown[0])
+    def _emit(self, row: int) -> None:
+        if 0 <= row < len(self._findings) and not self.isRowHidden(row):
+            self.selected.emit(self._findings[row])
         else:
-            self._current = None
             self.selected.emit(None)
 
-    def _select(self, finding: Finding) -> None:
-        self._current = finding
-        for card in self._cards:
-            is_current = card.finding is finding
-            card.set_selected(is_current)
-            if is_current:
-                self.ensureWidgetVisible(card, 0, 40)
-        self.selected.emit(finding)
 
-    def keyPressEvent(self, event) -> None:
-        step = {Qt.Key.Key_Up: -1, Qt.Key.Key_Down: 1}.get(event.key())
-        shown = [card.finding for card in self._cards]
-        if step is None or not shown:
-            super().keyPressEvent(event)
-            return
-        index = shown.index(self._current) if self._current in shown else -step
-        self._select(shown[max(0, min(len(shown) - 1, index + step))])
-
-
-class DetailPane(QFrame):
-    """Full view of one finding: what happened, how to fix it, where."""
+class MeaningPanel(QFrame):
+    """Left panel: the finding in plain language and how to fix it."""
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
-        self.setObjectName("detailCard")
-        self._finding: Finding | None = None
+        self.setObjectName("card")
         outer = QVBoxLayout(self)
         outer.setContentsMargins(0, 0, 0, 0)
         scroll = QScrollArea()
-        scroll.setObjectName("detailScroll")
+        scroll.setObjectName("panelScroll")
         scroll.setWidgetResizable(True)
         scroll.setFrameShape(QFrame.Shape.NoFrame)
         scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         outer.addWidget(scroll)
         body = QWidget()
-        body.setObjectName("detailBody")
+        body.setObjectName("panelBody")
         scroll.setWidget(body)
         layout = QVBoxLayout(body)
-        layout.setContentsMargins(20, 18, 20, 18)
-        layout.setSpacing(6)
-
-        top = QHBoxLayout()
-        self.pill = severity_pill(Severity.INFO)
-        top.addWidget(self.pill)
-        self.category_label = QLabel()
-        self.category_label.setTextFormat(Qt.TextFormat.PlainText)
-        self.category_label.setObjectName("dim")
-        top.addWidget(self.category_label)
-        top.addStretch(1)
-        layout.addLayout(top)
-
-        self.title_label = _wrapped("detailTitle")
+        layout.setContentsMargins(18, 14, 18, 14)
+        layout.setSpacing(8)
+        caption = _caption(tr("What it means"))
+        caption.setObjectName("meaningCaption")
+        layout.addWidget(caption)
+        self.title_label = _wrapped("panelTitle", selectable=True)
         layout.addWidget(self.title_label)
-        layout.addSpacing(8)
-
-        self.what_caption = _caption(tr("What happened"))
-        layout.addWidget(self.what_caption)
         self.detail_label = _wrapped(selectable=True)
         layout.addWidget(self.detail_label)
-        layout.addSpacing(8)
-
-        self.fix_card = QFrame()
-        self.fix_card.setObjectName("suggestionCard")
-        fix_layout = QVBoxLayout(self.fix_card)
-        fix_layout.setContentsMargins(14, 10, 14, 12)
-        fix_layout.setSpacing(4)
-        self.fix_caption = QLabel()
-        self.fix_caption.setObjectName("suggestionHow")
-        fix_layout.addWidget(self.fix_caption)
-        self.suggestion_label = _wrapped("suggestionText", selectable=True)
-        fix_layout.addWidget(self.suggestion_label)
-        layout.addWidget(self.fix_card)
-        layout.addSpacing(8)
-
-        self.where_caption = _caption(tr("Where it was found"))
-        layout.addWidget(self.where_caption)
-        self.where_label = _wrapped(selectable=True)
+        self.fixes = QVBoxLayout()
+        self.fixes.setContentsMargins(0, 2, 0, 0)
+        self.fixes.setSpacing(8)
+        layout.addLayout(self.fixes)
+        self.where_label = _wrapped("dim", selectable=True)
         layout.addWidget(self.where_label)
-        self.file_label = _wrapped("dim", selectable=True)
-        layout.addWidget(self.file_label)
-        layout.addSpacing(10)
+        layout.addStretch(1)
+        self.set_finding(None)
 
-        buttons = QHBoxLayout()
-        self.excerpt_toggle = QPushButton(tr("Show log lines"))
-        self.excerpt_toggle.setCheckable(True)
-        self.excerpt_toggle.toggled.connect(self._toggle_excerpt)
-        buttons.addWidget(self.excerpt_toggle)
+    def set_finding(self, finding: Finding | None) -> None:
+        while self.fixes.count():
+            widget = self.fixes.takeAt(0).widget()
+            if widget is not None:
+                # Unparent now: deleteLater alone leaves it painted until
+                # the event loop runs.
+                widget.setParent(None)
+                widget.deleteLater()
+        if finding is None:
+            self.title_label.setText(
+                tr("Pick an item in the list to see what it means and how to fix it.")
+            )
+            self.detail_label.hide()
+            self.where_label.hide()
+            return
+        self.title_label.setText(_display_title(finding))
+        self.detail_label.setText(finding.detail or tr("No further explanation available."))
+        self.detail_label.show()
+        actionable = finding.severity >= Severity.WARNING
+        rows = [(fix.confidence, fix.text) for fix in finding.fixes]
+        if finding.suggestion:
+            rows.append(("suggested" if actionable else "", finding.suggestion))
+        for kind, text in rows:
+            self.fixes.addWidget(_fix_row(kind, text))
+        where = _location(finding)
+        if finding.count > 1:
+            where += ", " + tr("seen {count} times", count=finding.count)
+        self.where_label.setText(
+            where + "\n" + tr("File in the dump: {name}", name=finding.arcname)
+        )
+        self.where_label.show()
+
+
+def _fix_row(kind: str, text: str) -> QWidget:
+    row = QWidget()
+    row.setObjectName("fixRow")
+    layout = QHBoxLayout(row)
+    layout.setContentsMargins(0, 0, 0, 0)
+    layout.setSpacing(10)
+    if kind:
+        badge = QLabel(tr(FIX_LABELS[kind]).upper())
+        badge.setObjectName("fixBadge")
+        badge.setProperty("kind", kind)
+        layout.addWidget(badge, 0, Qt.AlignmentFlag.AlignTop)
+    layout.addWidget(_wrapped(selectable=True, text=text), 1)
+    return row
+
+
+class ErrorPanel(QFrame):
+    """Right panel: the log lines exactly as written, for bug reports."""
+
+    open_in_log = Signal(str, int)  # arcname, line number (0 = top)
+
+    def __init__(self, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self.setObjectName("card")
+        self._finding: Finding | None = None
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(18, 14, 18, 14)
+        layout.setSpacing(8)
+        header = QHBoxLayout()
+        header.setSpacing(8)
+        header.addWidget(_caption(tr("Actual error")))
+        buttons = QWidget()
+        buttons.setObjectName("quickActions")
+        button_row = QHBoxLayout(buttons)
+        button_row.setContentsMargins(0, 0, 0, 0)
+        button_row.setSpacing(8)
+        button_row.addStretch(1)
         self.tech_toggle = QPushButton(tr("Show technical details"))
+        self.tech_toggle.setObjectName("smallButton")
         self.tech_toggle.setCheckable(True)
-        self.tech_toggle.toggled.connect(self._toggle_technical)
-        buttons.addWidget(self.tech_toggle)
-        buttons.addStretch(1)
-        # The copy button gets its own row: translated labels are longer than
-        # English and three buttons in one row would push the pane wider than
-        # the window.
-        copy_row = QHBoxLayout()
+        self.tech_toggle.toggled.connect(self._show_text)
+        button_row.addWidget(self.tech_toggle)
+        self.log_button = QPushButton(tr("Open in log file"))
+        self.log_button.setObjectName("smallButton")
+        self.log_button.clicked.connect(self._open_log)
+        button_row.addWidget(self.log_button)
         self.copy_button = QPushButton(tr("Copy for bug report"))
+        self.copy_button.setObjectName("smallButton")
         self.copy_button.setToolTip(
             tr(
                 "Copy this finding and its log lines to the clipboard "
@@ -517,91 +533,41 @@ class DetailPane(QFrame):
             )
         )
         self.copy_button.clicked.connect(self._copy)
-        copy_row.addWidget(self.copy_button)
-        copy_row.addStretch(1)
-        rows = QVBoxLayout()
-        rows.setContentsMargins(0, 0, 0, 0)
-        rows.addLayout(buttons)
-        rows.addLayout(copy_row)
-        self.buttons = QWidget()
-        self.buttons.setObjectName("detailButtons")
-        self.buttons.setLayout(rows)
-        layout.addWidget(self.buttons)
-
-        self.excerpt_view = _code_view("excerpt")
-        layout.addWidget(self.excerpt_view)
-        self.technical_view = _code_view("technical")
-        layout.addWidget(self.technical_view)
-        layout.addStretch(1)
-
-        self._content = (
-            self.pill,
-            self.what_caption,
-            self.fix_card,
-            self.where_caption,
-            self.where_label,
-            self.file_label,
-            self.buttons,
-        )
-        self.clear()
+        button_row.addWidget(self.copy_button)
+        layout.addLayout(header)
+        spill = QHBoxLayout()
+        layout.addLayout(spill)
+        # Buttons go under the caption when the panel is too narrow for one row.
+        self._buttons_wrap = WrapGroup(self, header, spill, buttons)
+        self.view = _code_view("errorView")
+        self.view.setLineWrapMode(QPlainTextEdit.LineWrapMode.WidgetWidth)
+        layout.addWidget(self.view, 1)
+        self.set_finding(None)
 
     def set_finding(self, finding: Finding | None) -> None:
-        if finding is None:
-            self.clear()
-            return
         self._finding = finding
-        for widget in self._content:
-            widget.show()
-        self.pill.setText(severity_label(finding.severity))
-        self.pill.setProperty("sev", _SEVERITY_KEYS[finding.severity])
-        _repolish(self.pill)
-        self.category_label.setText(tr(finding.category))
-        self.title_label.setText(_display_title(finding))
-        self.detail_label.setText(finding.detail or tr("No further explanation available."))
-        self.detail_label.setVisible(True)
-
-        actionable = finding.severity >= Severity.WARNING
-        self.fix_caption.setText(
-            tr("How to fix it").upper() if actionable else tr("Do I need to do anything?").upper()
-        )
-        self.fix_card.setProperty("tone", "action" if actionable else "calm")
-        _repolish(self.fix_card)
-        self.suggestion_label.setText(finding.suggestion or tr("Nothing to do."))
-
-        where = _location(finding)
-        if finding.count > 1:
-            where += ", " + tr("seen {count} times", count=finding.count)
-        self.where_label.setText(where)
-        self.file_label.setText(tr("File in the dump: {name}", name=finding.arcname))
-
-        self.excerpt_view.setPlainText(finding.excerpt)
-        self.technical_view.setPlainText(finding.technical)
-        self.excerpt_toggle.setVisible(bool(finding.excerpt))
-        self.tech_toggle.setVisible(bool(finding.technical))
-        self.excerpt_toggle.setChecked(False)
+        has = finding is not None
+        both = has and bool(finding.excerpt) and bool(finding.technical)
+        self.tech_toggle.setVisible(both)
         self.tech_toggle.setChecked(False)
-        self.excerpt_view.hide()
-        self.technical_view.hide()
+        self.log_button.setVisible(has)
+        self.copy_button.setVisible(has)
+        self._show_text(False)
 
-    def clear(self) -> None:
-        self._finding = None
-        for widget in (*self._content, self.excerpt_view, self.technical_view):
-            widget.hide()
-        self.detail_label.hide()
-        self.category_label.setText("")
-        self.title_label.setText(
-            tr("Pick an item on the left to see what it means and how to fix it.")
-        )
-
-    def _toggle_excerpt(self, checked: bool) -> None:
-        self.excerpt_toggle.setText(tr("Hide log lines") if checked else tr("Show log lines"))
-        self.excerpt_view.setVisible(checked)
-
-    def _toggle_technical(self, checked: bool) -> None:
+    def _show_text(self, technical: bool) -> None:
         self.tech_toggle.setText(
-            tr("Hide technical details") if checked else tr("Show technical details")
+            tr("Hide technical details") if technical else tr("Show technical details")
         )
-        self.technical_view.setVisible(checked)
+        finding = self._finding
+        if finding is None:
+            self.view.setPlainText("")
+            return
+        text = finding.technical if technical else (finding.excerpt or finding.technical)
+        self.view.setPlainText(text or tr("No log lines were saved for this item."))
+
+    def _open_log(self) -> None:
+        if self._finding is not None:
+            self.open_in_log.emit(self._finding.arcname, self._finding.line_no or 0)
 
     def _copy(self) -> None:
         # Route through the same redaction the export path uses - a
@@ -624,7 +590,7 @@ class DetailPane(QFrame):
                     if finding.line_no is not None
                     else ""
                 ),
-                finding.excerpt,
+                finding.excerpt or finding.technical,
             )
             if part
         )
@@ -633,8 +599,116 @@ class DetailPane(QFrame):
         QTimer.singleShot(1500, lambda: self.copy_button.setText(tr("Copy for bug report")))
 
 
-def _wrapped(name: str = "", selectable: bool = False) -> QLabel:
-    label = QLabel()
+class LogFilesPage(QWidget):
+    """Every text log in the dump; open one to read it whole."""
+
+    def __init__(self, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self._dump: DumpArchive | None = None
+        self._findings: list[Finding] = []
+        self._entries: list[DumpFile] = []
+        self._skipped = 0
+        layout = QHBoxLayout(self)
+        layout.setContentsMargins(16, 16, 16, 16)
+        layout.setSpacing(12)
+        self.file_list = QListWidget()
+        self.file_list.setObjectName("logList")
+        self.file_list.setFixedWidth(320)
+        self.file_list.currentRowChanged.connect(self._show_row)
+        layout.addWidget(self.file_list)
+        right = QFrame()
+        right.setObjectName("card")
+        right_layout = QVBoxLayout(right)
+        right_layout.setContentsMargins(14, 10, 14, 14)
+        right_layout.setSpacing(8)
+        self.header = QLabel()
+        self.header.setObjectName("dim")
+        self.header.setTextFormat(Qt.TextFormat.PlainText)
+        right_layout.addWidget(self.header)
+        self.view = _code_view("logView")
+        self.view.cursorPositionChanged.connect(self._update_header)
+        right_layout.addWidget(self.view, 1)
+        layout.addWidget(right, 1)
+
+    def set_dump(self, dump: DumpArchive, findings: list[Finding]) -> None:
+        self._dump = dump
+        self._findings = findings
+        self._entries = [entry for entry in dump.files if entry.is_text]
+        counts: dict[str, int] = {}
+        for finding in findings:
+            if finding.severity >= Severity.WARNING:
+                counts[finding.arcname] = counts.get(finding.arcname, 0) + 1
+        self.file_list.blockSignals(True)
+        self.file_list.clear()
+        for entry in self._entries:
+            count = counts.get(entry.arcname)
+            label = f"{entry.arcname}  ({count})" if count else entry.arcname
+            item = QListWidgetItem(label)
+            item.setToolTip(f"{entry.arcname} · {human_size(entry.size)}")
+            self.file_list.addItem(item)
+        self.file_list.blockSignals(False)
+        self.view.setPlainText("")
+        self.header.setText(tr("Pick a log file to read it."))
+
+    def show_file(self, arcname: str, line_no: int = 0) -> None:
+        for row, entry in enumerate(self._entries):
+            if entry.arcname == arcname:
+                self.file_list.setCurrentRow(row)
+                self._goto_line(line_no)
+                return
+
+    def _show_row(self, row: int) -> None:
+        if self._dump is None or not 0 <= row < len(self._entries):
+            return
+        entry = self._entries[row]
+        QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
+        try:
+            text, self._skipped = self._dump.read_text(entry)
+        except DumpError as exc:
+            text, self._skipped = str(exc), 0
+        finally:
+            QApplication.restoreOverrideCursor()
+        self.view.setPlainText(text)
+        self._highlight(entry.arcname)
+        self._goto_line(0)
+
+    def _highlight(self, arcname: str) -> None:
+        selections = []
+        for finding in self._findings:
+            if finding.arcname != arcname or finding.line_no is None:
+                continue
+            block = self.view.document().findBlockByNumber(finding.line_no - 1 - self._skipped)
+            if not block.isValid():
+                continue
+            selection = QTextEdit.ExtraSelection()
+            color = severity_color(finding.severity)
+            color.setAlpha(60)
+            selection.format.setBackground(color)
+            selection.format.setProperty(QTextFormat.Property.FullWidthSelection, True)
+            selection.cursor = QTextCursor(block)
+            selections.append(selection)
+        self.view.setExtraSelections(selections)
+
+    def _goto_line(self, line_no: int) -> None:
+        block = self.view.document().findBlockByNumber(max(0, line_no - 1 - self._skipped))
+        cursor = QTextCursor(block)
+        self.view.setTextCursor(cursor)
+        self.view.centerCursor()
+        self._update_header()
+
+    def _update_header(self) -> None:
+        row = self.file_list.currentRow()
+        if not 0 <= row < len(self._entries):
+            return
+        line = self.view.textCursor().blockNumber() + 1 + self._skipped
+        text = f"{self._entries[row].arcname}  ·  " + tr("line {number}", number=line)
+        if self._skipped:
+            text += "  ·  " + tr("Big file: only its last part is shown.")
+        self.header.setText(text)
+
+
+def _wrapped(name: str = "", selectable: bool = False, text: str = "") -> QLabel:
+    label = QLabel(text)
     label.setTextFormat(Qt.TextFormat.PlainText)
     label.setWordWrap(True)
     if name:
@@ -655,7 +729,6 @@ def _code_view(name: str) -> QPlainTextEdit:
     view.setObjectName(name)
     view.setReadOnly(True)
     view.setLineWrapMode(QPlainTextEdit.LineWrapMode.NoWrap)
-    view.setFixedHeight(220)
     return view
 
 

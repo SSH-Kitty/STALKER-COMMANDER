@@ -511,7 +511,8 @@ def ask_cloudflare_clearance(parent: QWidget | None, output: str, confirm: str =
     from .. import cloudflare
     from .common import open_url
 
-    rejected = "rejected the clearance" in (output or "").lower()
+    notes = cloudflare.rejection_notes(output)
+    rejected = bool(notes)
     dialog, layout = _shell(
         parent,
         tr("ModDB didn't accept the browser check") if rejected else tr("ModDB wants a browser check"),
@@ -521,8 +522,8 @@ def ask_cloudflare_clearance(parent: QWidget | None, output: str, confirm: str =
         tr("Open the blocked page in Chrome, Firefox or Safari on this PC and network, and finish the check."),
         tr("Copy the cf_clearance cookie and the User-Agent from the browser's developer tools (F12)."),
     ]))
-    if rejected:
-        _add_text(layout, tr("The last cookie was rejected or has expired. Pass the check again and copy the new one."), "warn")
+    for note in notes:
+        _add_text(layout, note, "warn")
     links = QHBoxLayout()
     links.setSpacing(8)
     url = cloudflare.blocked_url(output)

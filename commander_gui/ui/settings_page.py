@@ -98,6 +98,7 @@ from .multiplayer_page import (
     _tab,
     _vline,
 )
+from .utilities_page import custom_prefix, set_prefix
 
 
 def _swatch(color: str) -> QFrame:
@@ -848,12 +849,25 @@ class SettingsPage(QWidget):
         self.anomaly_edit = self._folder_edit(tr("Select Anomaly install folder"))
         self.gamma_edit = self._folder_edit(tr("Select GAMMA install folder"))
         self.cache_edit = self._folder_edit(tr("Select cache folder"))
-        _rows(
-            box,
+        self._prefix_default_button = _action(tr("Use default"))
+        self._prefix_default_button.clicked.connect(lambda: self._set_prefix(""))
+        self._prefix_edit = _PathEdit()
+        # Box + button as wide as the folder boxes above, so the boxes line up.
+        self._prefix_edit.setMinimumWidth(520 - self._prefix_default_button.sizeHint().width() - 16)
+        self._prefix_edit.clicked.connect(self._pick_prefix)
+        rows = [
             _setting_row(tr("Anomaly folder"), "", self.anomaly_edit),
             _setting_row(tr("GAMMA folder"), "", self.gamma_edit),
             _setting_row(tr("Cache folder"), "", self.cache_edit),
-        )
+        ]
+        if os.name != "nt":  # no Wine prefix on Windows
+            rows.append(_setting_row(
+                tr("Wine prefix"),
+                tr("The folder this runner keeps the game's Windows files in. Run Install Dependencies again after changing it."),
+                self._prefix_edit,
+                self._prefix_default_button,
+            ))
+        _rows(box, *rows)
         layout.addWidget(folders)
         return page
 
@@ -1722,6 +1736,37 @@ class SettingsPage(QWidget):
         runner = self._runner_combo.currentData()
         if runner:
             gui_settings.save_gui_settings(runner=runner)
+        self._show_prefix()
+
+    def _show_prefix(self) -> None:
+        """The saved runner's prefix, or its default shown greyed out."""
+        _kind, default, saved = custom_prefix()
+        self._prefix_edit.setPlaceholderText(default)
+        self._prefix_edit.setText(saved or "")
+        self._prefix_edit.setToolTip(saved or default)
+        self._prefix_default_button.setEnabled(saved is not None)
+
+    def _pick_prefix(self) -> None:
+        _kind, default, saved = custom_prefix()
+        start = saved or default
+        if not Path(start).is_dir():
+            start = str(Path.home())
+        folder = QFileDialog.getExistingDirectory(self, tr("Select Wine prefix folder"), start)
+        if folder:
+            self._set_prefix(folder)
+
+    def _set_prefix(self, folder: str) -> None:
+        if game_running(force=True):
+            # The game holds the Wine prefix; switching it live splits MO2
+            # and the game across two prefixes.
+            QMessageBox.information(
+                self,
+                tr("Close the game first"),
+                tr("Mod Organizer or the game is still open. Close it, then try again."),
+            )
+            return
+        set_prefix(gui_settings.load_gui_settings().get("runner") or "auto", folder)
+        self._show_prefix()
 
     def _open_winecfg(self) -> None:
         if game_running(force=True):
@@ -2014,6 +2059,7 @@ class SettingsPage(QWidget):
         populate_runner_combo(
             self._runner_combo, find_extra_protons(), state.get("runner") or "auto"
         )
+        self._show_prefix()
 
         self._font_size_combo.blockSignals(True)
         font_size_index = self._font_size_combo.findData(int(state.get("font_size") or 13))

@@ -8,6 +8,7 @@ from PySide6.QtCore import QEvent, QObject, Qt, QThread, QTimer, Signal
 from PySide6.QtGui import QGuiApplication, QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QApplication,
+    QButtonGroup,
     QComboBox,
     QFileDialog,
     QFrame,
@@ -17,6 +18,7 @@ from PySide6.QtWidgets import (
     QListWidget,
     QListWidgetItem,
     QMainWindow,
+    QMenu,
     QPushButton,
     QSplitter,
     QStackedWidget,
@@ -27,7 +29,9 @@ from PySide6.QtWidgets import (
 from commander_gui import themes as commander_themes
 from commander_gui.gui_settings import load_gui_settings
 from commander_gui.i18n import tr
+from commander_gui.ui.context_menu import menu_icon
 from commander_gui.ui.dialogs import MessageBox as QMessageBox
+from commander_gui.ui.reflow import ElidedLabel
 from commander_gui.ui.title_bar import (
     EdgeResizeFilter,
     WindowDragFilter,
@@ -42,7 +46,20 @@ from ..analyzers import run_analysis, scanned_files
 from ..dump import DumpArchive, DumpError, default_dumps_dir, human_size, recent_dumps
 from ..findings import Finding, summarize
 from . import theme
-from .widgets import DetailPane, DropZone, FindingList, fill_recent_list
+from .common import WrapGroup
+from .known_errors_page import KnownErrorsPage
+from .widgets import (
+    DropZone,
+    ErrorPanel,
+    FindingTable,
+    LogFilesPage,
+    MeaningPanel,
+    StatTile,
+    fill_recent_list,
+)
+
+#: Stack pages.
+_WELCOME, _OVERVIEW, _LOG_FILES, _KNOWN_ERRORS = range(4)
 
 
 class _Worker(QObject):
@@ -106,9 +123,23 @@ class MainWindow(QMainWindow):
         # --- top bar -----------------------------------------------------
         header = QWidget()
         header.setObjectName("topbar")
-        top_bar = QHBoxLayout(header)
-        top_bar.setContentsMargins(16, 0, 8, 0)
-        top_bar.setSpacing(16)
+        # Row 1: wordmark, tabs and (when they fit) the action buttons. At large
+        # font sizes the actions move to row 2 so the window still fits a
+        # 1280 px screen (see common.WrapGroup).
+        header_rows = QVBoxLayout(header)
+        header_rows.setContentsMargins(16, 0, 8, 0)
+        header_rows.setSpacing(0)
+        top_bar = QHBoxLayout()
+        top_bar.setSpacing(10)
+        header_rows.addLayout(top_bar)
+        self._actions = QWidget()
+        self._actions.setObjectName("quickActions")  # transparent on the top bar
+        actions = QHBoxLayout(self._actions)
+        actions.setContentsMargins(0, 0, 0, 0)
+        actions.setSpacing(10)
+        actions.addStretch(1)  # free space goes left of the buttons, in either row
+        self._actions_row = QHBoxLayout()
+        header_rows.addLayout(self._actions_row)
         wordmark_block = QWidget()
         wordmark_block.setObjectName("wordmarkBlock")
         wordmark_layout = QVBoxLayout(wordmark_block)
@@ -122,7 +153,24 @@ class MainWindow(QMainWindow):
         byline.setAlignment(Qt.AlignmentFlag.AlignRight)
         wordmark_layout.addWidget(byline)
         top_bar.addWidget(wordmark_block)
-        top_bar.addStretch(1)
+        top_bar.addSpacing(8)
+        # Log files appears once a dump is open; Overview shows the welcome
+        # screen until then, and Known errors works without a dump.
+        self._tabs = QButtonGroup(self)
+        self._tabs.setExclusive(True)
+        for page, label in (
+            (_OVERVIEW, tr("Overview")),
+            (_LOG_FILES, tr("Log files")),
+            (_KNOWN_ERRORS, tr("Known errors")),
+        ):
+            tab = QPushButton(label)
+            tab.setObjectName("tabButton")
+            tab.setCheckable(True)
+            tab.setVisible(page != _LOG_FILES)
+            tab.setCursor(Qt.CursorShape.PointingHandCursor)
+            self._tabs.addButton(tab, page)
+            top_bar.addWidget(tab, 0, Qt.AlignmentFlag.AlignBottom)
+        self._tabs.idClicked.connect(self._show_page)
         # Follow the theme picked in COMMANDER, also while ASSISTANT is open: both
         # share gui-settings.json, which is cheap to stat.
         self._theme_mtime = self._settings_mtime()
@@ -138,27 +186,31 @@ class MainWindow(QMainWindow):
         self.save_button.setObjectName("primary")
         self.save_button.setEnabled(False)
         self.save_button.clicked.connect(self._save_analysis)
-        top_bar.addWidget(self.save_button)
+        actions.addWidget(self.save_button)
         open_logs_button = QPushButton(tr("Log folder"))
         open_logs_button.setToolTip(
             tr("Open the folder where log dumps are stored:\n{path}", path=default_dumps_dir())
         )
         open_logs_button.clicked.connect(self._open_dumps_folder)
-        top_bar.addWidget(open_logs_button)
+        actions.addWidget(open_logs_button)
         open_button = QPushButton(tr("Open ZIP"))
         open_button.setToolTip(
             tr("Open a log dump ZIP (Ctrl+O). You can also drop one anywhere on this window.")
         )
         open_button.clicked.connect(self._browse)
-        top_bar.addWidget(open_button)
+        actions.addWidget(open_button)
         self.recent_combo = QComboBox()
-        self.recent_combo.setMinimumWidth(280)
+        # Sized in characters, not pixels, and allowed to shrink: a fixed 280 px
+        # pushed the top bar past a 1280 px screen at large font sizes.
+        self.recent_combo.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
+        self.recent_combo.setMinimumContentsLength(12)
         self.recent_combo.setToolTip(tr("Recently created or opened log dumps"))
         self.recent_combo.activated.connect(self._on_recent_selected)
-        top_bar.addWidget(self.recent_combo)
+        actions.addWidget(self.recent_combo)
+        self._actions_wrap = WrapGroup(self, top_bar, self._actions_row, self._actions, gap=6)
         root.addWidget(header)
         self._header = header
-        for widget in (header, wordmark_block, wordmark, byline):
+        for widget in (header, wordmark_block, wordmark, byline, self._actions):
             widget.installEventFilter(self._drag_filter)
         self._title_strip = build_window_buttons(self, self._drag_filter)
         pin_top_right(self._title_strip, header)
@@ -168,6 +220,11 @@ class MainWindow(QMainWindow):
         root.addWidget(self.stack, 1)
         self.stack.addWidget(self._build_welcome())
         self.stack.addWidget(self._build_analysis())
+        self.log_files = LogFilesPage()
+        self.stack.addWidget(self.log_files)
+        self.known_errors = KnownErrorsPage()
+        self.stack.addWidget(self.known_errors)
+        self._tabs.button(_OVERVIEW).setChecked(True)
 
         self._refresh_recents()
         QShortcut(QKeySequence("Ctrl+O"), self, activated=self._browse)
@@ -279,7 +336,9 @@ class MainWindow(QMainWindow):
         self.recent_list.setMaximumHeight(150)
         self.recent_list.itemDoubleClicked.connect(self._recent_item_activated)
         card_layout.addWidget(self.recent_list)
-        self.recent_caption = QLabel(tr("Stored in {path}", path=default_dumps_dir()))
+        # Cut in the middle: a long dumps path made the window wider than the screen.
+        self.recent_caption = ElidedLabel(tr("Stored in {path}", path=default_dumps_dir()))
+        self.recent_caption.setToolTip(str(default_dumps_dir()))
         self.recent_caption.setObjectName("dim")
         card_layout.addWidget(self.recent_caption)
         layout.addWidget(self.recent_card)
@@ -318,6 +377,8 @@ class MainWindow(QMainWindow):
         theme.apply_theme(app, name)
         self._painted_theme = commander_themes.resolve_theme(name)
         self._refresh_theme_labels()
+        self.finding_table.recolor()
+        self.known_errors.refresh()
         for widget in self.findChildren(QWidget):
             widget.update()
         return True
@@ -345,44 +406,34 @@ class MainWindow(QMainWindow):
     def _build_analysis(self) -> QWidget:
         page = QWidget()
         layout = QVBoxLayout(page)
-        layout.setContentsMargins(16, 14, 16, 14)
+        layout.setContentsMargins(16, 16, 16, 16)
         layout.setSpacing(12)
 
-        # Verdict: one glance tells the user whether anything needs fixing.
-        self.verdict = QFrame()
-        self.verdict.setObjectName("verdictCard")
-        verdict_row = QHBoxLayout(self.verdict)
-        verdict_row.setContentsMargins(16, 14, 16, 14)
-        verdict_row.setSpacing(16)
-        self.verdict_icon = QLabel()
-        self.verdict_icon.setObjectName("verdictIcon")
-        self.verdict_icon.setFixedSize(44, 44)
-        self.verdict_icon.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        verdict_row.addWidget(self.verdict_icon, 0, Qt.AlignmentFlag.AlignTop)
-        verdict_text = QVBoxLayout()
-        verdict_text.setSpacing(3)
-        self.verdict_title = QLabel()
-        self.verdict_title.setObjectName("verdictTitle")
-        self.verdict_title.setTextFormat(Qt.TextFormat.PlainText)
-        verdict_text.addWidget(self.verdict_title)
-        self.verdict_sub = QLabel()
-        self.verdict_sub.setObjectName("verdictSub")
-        self.verdict_sub.setTextFormat(Qt.TextFormat.PlainText)
-        self.verdict_sub.setWordWrap(True)
-        verdict_text.addWidget(self.verdict_sub)
-        self.verdict_meta = QLabel()
-        self.verdict_meta.setObjectName("dim")
-        self.verdict_meta.setTextFormat(Qt.TextFormat.PlainText)
-        self.verdict_meta.setWordWrap(True)
-        verdict_text.addWidget(self.verdict_meta)
-        verdict_row.addLayout(verdict_text, 1)
-        layout.addWidget(self.verdict)
+        # Counts at a glance, then the dump itself.
+        tiles = QHBoxLayout()
+        tiles.setSpacing(12)
+        self.tiles = {
+            "fatal": StatTile(tr("Crashes"), "fatal"),
+            "error": StatTile(tr("Problems to fix"), "error"),
+            "warning": StatTile(tr("Worth a check"), "warning"),
+            "ok": StatTile(tr("Normal, no action"), "ok"),
+        }
+        for tile in self.tiles.values():
+            tiles.addWidget(tile, 2)
+        self.dump_tile = StatTile("", "")
+        # A long dump file name is cut in the middle instead of widening the row.
+        name_label = ElidedLabel()
+        name_label.setObjectName("dumpName")
+        self.dump_tile.layout().replaceWidget(self.dump_tile.value, name_label)
+        self.dump_tile.value.deleteLater()
+        self.dump_tile.value = name_label
+        tiles.addWidget(self.dump_tile, 3)
+        layout.addLayout(tiles)
 
         self.search_box = QLineEdit()
         self.search_box.setPlaceholderText(tr("Search findings, e.g. download, prefix, MO2"))
         self.search_box.setClearButtonEnabled(True)
-        # Debounced: each filter rebuilds every finding card, which took
-        # over a second per keystroke on a big dump.
+        # Debounced: a big dump has hundreds of rows to filter.
         self._filter_timer = QTimer(self)
         self._filter_timer.setSingleShot(True)
         self._filter_timer.setInterval(200)
@@ -390,18 +441,69 @@ class MainWindow(QMainWindow):
         self.search_box.textChanged.connect(lambda _text: self._filter_timer.start())
         layout.addWidget(self.search_box)
 
-        splitter = QSplitter(Qt.Orientation.Horizontal)
+        # Table on top, "What it means" and "Actual error" side by side below.
+        splitter = QSplitter(Qt.Orientation.Vertical)
         splitter.setHandleWidth(12)
-        self.finding_list = FindingList()
-        splitter.addWidget(self.finding_list)
-        self.detail = DetailPane()
-        self.finding_list.selected.connect(self.detail.set_finding)
-        splitter.addWidget(self.detail)
-        splitter.setStretchFactor(0, 1)
-        splitter.setStretchFactor(1, 1)
-        splitter.setSizes([560, 560])
+        self.finding_table = FindingTable()
+        self.finding_table.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
+        self.finding_table.customContextMenuRequested.connect(self._finding_menu)
+        splitter.addWidget(self.finding_table)
+        panels = QSplitter(Qt.Orientation.Horizontal)
+        panels.setHandleWidth(12)
+        self.meaning = MeaningPanel()
+        self.error_panel = ErrorPanel()
+        self.error_panel.open_in_log.connect(self._open_in_log)
+        panels.addWidget(self.meaning)
+        panels.addWidget(self.error_panel)
+        panels.setSizes([600, 520])
+        splitter.addWidget(panels)
+        splitter.setSizes([230, 330])
+        self.finding_table.selected.connect(self.meaning.set_finding)
+        self.finding_table.selected.connect(self.error_panel.set_finding)
         layout.addWidget(splitter, 1)
         return page
+
+    def _show_page(self, page: int) -> None:
+        self.stack.setCurrentIndex(_WELCOME if page == _OVERVIEW and self._dump is None else page)
+        button = self._tabs.button(page)
+        if button is not None:
+            button.setChecked(True)
+
+    def _finding_menu(self, pos) -> None:
+        """Right-click on a finding: the panel buttons, plus copy and look up."""
+        table = self.finding_table
+        row = table.rowAt(pos.y())
+        if row < 0:
+            return
+        table.selectRow(row)
+        finding = self.error_panel._finding
+        if finding is None:
+            return
+        menu = QMenu(self)
+        menu.addAction(menu_icon("file"), tr("Open in log file"), self.error_panel._open_log)
+        menu.addAction(menu_icon("copy"), tr("Copy for bug report"), self.error_panel._copy)
+        menu.addAction(
+            menu_icon("copy"),
+            tr("Copy what we found"),
+            lambda: QGuiApplication.clipboard().setText(report_mod._redact(finding.title)),
+        )
+        log_text = finding.excerpt or finding.technical
+        if log_text:
+            menu.addSeparator()
+            menu.addAction(
+                menu_icon("link"), tr("Look up in known errors"), lambda: self._look_up(log_text)
+            )
+        menu.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+        menu.popup(table.viewport().mapToGlobal(pos))
+
+    def _look_up(self, log_text: str) -> None:
+        self._show_page(_KNOWN_ERRORS)
+        self.known_errors.query.setPlainText(log_text)
+        self.known_errors.refresh()  # now, not after the typing delay
+
+    def _open_in_log(self, arcname: str, line_no: int) -> None:
+        self._show_page(_LOG_FILES)
+        self.log_files.show_file(arcname, line_no)
 
     # ------------------------------------------------------------- actions
 
@@ -621,7 +723,8 @@ class MainWindow(QMainWindow):
         for entry in self._dump.files:
             entry.text = None
         self._populate_analysis_view()
-        self.stack.setCurrentIndex(1)
+        self._tabs.button(_LOG_FILES).setVisible(True)
+        self._show_page(_OVERVIEW)
         self._refresh_recents()
 
     def _populate_analysis_view(self) -> None:
@@ -630,27 +733,34 @@ class MainWindow(QMainWindow):
         self.setWindowTitle(f"{dump_name} — COMMANDER Assistant")
         text_files, _binary_files = scanned_files(self._dump)
         summary = summarize(self._findings, len(self._dump.files), partial=self._partial)
-        self.verdict.setProperty("verdict", summary.verdict)
-        self.verdict_icon.setText({"bad": "!", "warn": "!", "good": "✓"}[summary.verdict])
-        for widget in (self.verdict, self.verdict_icon):
-            widget.style().unpolish(widget)
-            widget.style().polish(widget)
-        self.verdict_title.setText(summary.headline)
-        self.verdict_sub.setText(summary.sentence())
-        self.verdict_meta.setText(
-            f"{dump_name}  ·  "
-            + tr("{count} logs scanned", count=len(text_files))
+        for key, count in (
+            ("fatal", summary.fatal),
+            ("error", summary.error),
+            ("warning", summary.warning),
+            ("ok", summary.info),
+        ):
+            self.tiles[key].set_count(count)
+        self.dump_tile.value.setText(dump_name)
+        self.dump_tile.value.setToolTip(str(self._dump.path))
+        meta = (
+            tr("{count} logs scanned", count=len(text_files))
             + f"  ·  {human_size(self._dump.size)}"
         )
+        if self._partial:
+            meta += "\n" + tr(
+                "(Partial scan: this ZIP does not look like a standard COMMANDER log dump.)"
+            )
+        self.dump_tile.caption.setText(meta)
         self.search_box.blockSignals(True)
         self.search_box.clear()
         self.search_box.blockSignals(False)
-        self.finding_list.set_findings(self._findings)
-        self.finding_list.setFocus()
+        self.finding_table.set_findings(self._findings)
+        self.finding_table.setFocus()
+        self.log_files.set_dump(self._dump, self._findings)
         self.save_button.setEnabled(True)
 
     def _apply_filters(self) -> None:
-        self.finding_list.set_filter(self.search_box.text())
+        self.finding_table.set_filter(self.search_box.text())
 
     def _save_analysis(self) -> None:
         if self._dump is None:

@@ -125,39 +125,34 @@ def _base_stylesheet() -> str:
 QLabel {{ background:transparent; }} QWidget#topbar {{ background:{t['panel']}; border-bottom:1px solid {t['border']}; }}
 QWidget#quickActions, QWidget#wordmarkBlock {{ background:transparent; }} QPushButton {{ background:{t['card']}; color:{t['text']}; border:1px solid {t['border']}; border-radius:6px; padding:6px 14px; }}
 QPushButton:hover {{ border-color:{t['accent']}; }} QPushButton#primary {{ background:{t['accent']}; color:{t['bg']}; font-weight:600; border:none; }}
-QPushButton#tabButton {{ background:transparent; color:{t['dim']}; border:none; border-bottom:2px solid transparent; border-radius:0; padding:12px 18px; }} QPushButton#tabButton:hover, QPushButton#tabButton:pressed {{ color:{t['accent']}; border-bottom-color:{t['accent']}; }}
- QLabel#wordmark {{ color:{t['accent']}; font-size:24px; font-weight:bold; letter-spacing:2px; }} QLabel#appTitle {{ color:{t['accent']}; }} QLabel#byline {{ color:{t['accent']}; font-size:11px; letter-spacing:1px; padding-right:3px; }} QLabel#heroSub, QLabel#dim, QLabel#caption, QLabel#emptyState {{ color:{t['dim']}; }} QLabel#heroTitle, QLabel#detailTitle {{ color:{t['text']}; }} QLabel#pageTitle {{ color:{t['text']}; font-size:20px; font-weight:bold; }} QLabel#section2 {{ color:{t['accent']}; font-weight:bold; }} QLabel#info {{ color:{t['dim']}; }}
-QFrame#card, QFrame#detailCard {{ background:{t['panel']}; border:1px solid {t['border']}; border-radius:10px; }} QFrame#suggestionCard {{ background:{t['card']}; border:1px solid {t['border']}; border-left:3px solid {t['accent']}; border-radius:8px; }} QLabel#suggestionHow {{ color:{t['accent']}; font-size:11px; font-weight:bold; letter-spacing:1px; }} QLabel#suggestionText {{ color:{t['text']}; }}
+QPushButton#tabButton {{ background:transparent; color:{t['dim']}; border:none; border-bottom:2px solid transparent; border-radius:0; padding:12px 18px; }} QPushButton#tabButton:hover, QPushButton#tabButton:pressed, QPushButton#tabButton:checked {{ color:{t['accent']}; border-bottom-color:{t['accent']}; }}
+ QLabel#wordmark {{ color:{t['accent']}; font-size:24px; font-weight:bold; letter-spacing:2px; }} QLabel#appTitle {{ color:{t['accent']}; }} QLabel#byline {{ color:{t['accent']}; font-size:11px; letter-spacing:1px; padding-right:3px; }} QLabel#heroSub, QLabel#dim, QLabel#caption {{ color:{t['dim']}; }} QLabel#heroTitle {{ color:{t['text']}; }} QLabel#pageTitle {{ color:{t['text']}; font-size:20px; font-weight:bold; }} QLabel#section2 {{ color:{t['accent']}; font-weight:bold; }} QLabel#info {{ color:{t['dim']}; }}
+QFrame#card {{ background:{t['panel']}; border:1px solid {t['border']}; border-radius:10px; }}
 QLineEdit, QComboBox {{ background:{t['card']}; color:{t['text']}; border:1px solid {t['border']}; border-radius:6px; padding:4px 8px; }} QComboBox QAbstractItemView {{ background:{t['card']}; color:{t['text']}; selection-background-color:{t['selection']}; }}
 QTableWidget, QListWidget, QTreeWidget, QTextEdit, QPlainTextEdit {{ background:{t['bg']}; color:{t['text']}; border:1px solid {t['border']}; border-radius:8px; selection-background-color:{t['selection']}; }} QHeaderView::section {{ background:{t['panel']}; color:{t['dim']}; border:none; padding:6px; }}
 QSplitter::handle {{ background:transparent; }} QToolButton {{ background:transparent; border:none; color:{t['dim']}; }}
 QPushButton:checked {{ border-color:{t['accent']}; color:{t['accent']}; }} QPushButton:disabled {{ color:{t['dim']}; }}
 QPushButton#linkButton {{ background:transparent; border:none; color:{t['accent']}; padding:2px 4px; }} QPushButton#linkButton:hover {{ text-decoration:underline; }}
 QDialog#messageDialog {{ background:{t['panel']}; border:1px solid {t['border']}; }} QDialog#messageDialog QLabel#section1 {{ color:{t['text']}; font-size:20px; font-weight:bold; }} QDialog#messageDialog QLabel#warn {{ color:{t['warn']}; }} QDialog#messageDialog QLabel#accent {{ color:{t['accent']}; }} QPushButton#danger {{ background:{t['danger']}; color:{t['text']}; border:none; }}
-QFrame#verdictCard {{ background:{t['panel']}; border:1px solid {t['border']}; border-left:4px solid {t['accent']}; border-radius:10px; }}
-QFrame#verdictCard[verdict="bad"] {{ border-left-color:{t['danger']}; }} QFrame#verdictCard[verdict="warn"] {{ border-left-color:{t['warn']}; }}
-QLabel#verdictIcon {{ background:{t['accent']}; color:{t['bg']}; border-radius:22px; font-size:24px; font-weight:bold; }}
-QFrame#verdictCard[verdict="bad"] QLabel#verdictIcon {{ background:{t['danger']}; }} QFrame#verdictCard[verdict="warn"] QLabel#verdictIcon {{ background:{t['warn']}; }}
-QLabel#verdictTitle {{ color:{t['text']}; font-size:20px; font-weight:bold; }} QLabel#verdictSub {{ color:{t['text']}; }}
-QScrollArea#findingScroll, QWidget#findingList, QScrollArea#detailScroll, QWidget#detailBody, QWidget#detailButtons {{ background:transparent; border:none; }}
-QLabel#groupHeader {{ color:{t['dim']}; font-size:11px; font-weight:bold; letter-spacing:1px; }}
-QLabel#groupHeader[sev="fatal"], QLabel#groupHeader[sev="error"] {{ color:{t['danger']}; }} QLabel#groupHeader[sev="warning"] {{ color:{t['warn']}; }}
-QFrame#findingCard {{ background:{t['panel']}; border:1px solid {t['border']}; border-radius:8px; }} QFrame#findingCard:hover {{ border-color:{t['dim']}; }}
-QFrame#findingCard[selected="true"] {{ background:{t['card']}; border-color:{t['accent']}; }}
-QLabel#findingTitle {{ color:{t['text']}; font-size:14px; }} QLabel#findingMeta {{ color:{t['dim']}; font-size:12px; }}
-QLabel#countBadge {{ color:{t['dim']}; background:{t['bg']}; border:1px solid {t['border']}; border-radius:9px; padding:1px 8px; font-size:11px; }}
-QFrame#sevBar {{ background:{t['dim']}; border:none; border-top-left-radius:8px; border-bottom-left-radius:8px; }}
-QFrame#sevBar[sev="fatal"], QFrame#sevBar[sev="error"] {{ background:{t['danger']}; }} QFrame#sevBar[sev="warning"] {{ background:{t['warn']}; }} QFrame#sevBar[sev="ok"] {{ background:#5fb548; }}
-QLabel#sevPill {{ font-size:11px; font-weight:bold; letter-spacing:1px; padding:3px 10px; border-radius:4px; background:{t['dim']}; color:{t['bg']}; }}
-QLabel#sevPill[sev="fatal"], QLabel#sevPill[sev="error"] {{ background:{t['danger']}; }} QLabel#sevPill[sev="warning"] {{ background:{t['warn']}; }} QLabel#sevPill[sev="ok"] {{ background:#5fb548; }}
-QLabel#detailTitle {{ font-size:18px; font-weight:bold; }} QLabel#caption {{ font-size:11px; font-weight:bold; letter-spacing:1px; }}
-QFrame#suggestionCard[tone="calm"] {{ border-left-color:{t['dim']}; }} QFrame#suggestionCard[tone="calm"] QLabel#suggestionHow {{ color:{t['dim']}; }}
+QLabel#caption, QLabel#meaningCaption {{ font-size:11px; font-weight:bold; letter-spacing:1px; }} QLabel#meaningCaption {{ color:{t['accent']}; }}
+QFrame#statTile {{ background:{t['card']}; border:1px solid {t['border']}; border-radius:10px; }} QLabel#statCaption {{ color:{t['dim']}; }}
+QLabel#statValue {{ color:{t['dim']}; font-size:28px; font-weight:bold; }} QLabel#statValue[sev="fatal"], QLabel#statValue[sev="error"] {{ color:{t['danger']}; }} QLabel#statValue[sev="warning"] {{ color:{t['warn']}; }} QLabel#statValue[sev="ok"] {{ color:{t['accent']}; }}
+QLabel#dumpName {{ color:{t['text']}; font-weight:600; padding-top:6px; }}
+QTableWidget#findingTable {{ background:{t['panel']}; border-radius:10px; outline:0; }} QTableWidget#findingTable::item {{ padding:0 8px; border-top:1px solid {t['border']}; }}
+QTableWidget#findingTable::item:selected {{ background:{t['card']}; color:{t['text']}; }} QTableWidget#findingTable QHeaderView::section {{ font-size:11px; font-weight:bold; letter-spacing:1px; padding:6px 8px; }}
+QScrollArea#panelScroll, QWidget#panelBody, QWidget#fixRow {{ background:transparent; border:none; }} QLabel#panelTitle {{ color:{t['text']}; font-size:18px; font-weight:bold; }}
+QLabel#fixBadge {{ font-size:11px; font-weight:bold; letter-spacing:1px; padding:2px 8px; border-radius:4px; border:1px solid {t['dim']}; color:{t['text']}; }}
+QLabel#fixBadge[kind="confirmed"] {{ color:{t['accent']}; border-color:{t['accent']}; }} QLabel#fixBadge[kind="maybe"] {{ color:{t['warn']}; border-color:{t['warn']}; }}
+QPushButton#smallButton {{ padding:3px 10px; font-size:12px; }}
+QListWidget#logList {{ background:{t['panel']}; padding:4px; outline:0; }} QListWidget#logList::item {{ padding:6px 6px; border-radius:6px; }} QListWidget#logList::item:selected {{ background:{t['card']}; color:{t['accent']}; }}
 QScrollBar:vertical {{ background:transparent; width:10px; margin:2px; }} QScrollBar:horizontal {{ background:transparent; height:10px; margin:2px; }}
 QScrollBar::handle {{ background:{t['border']}; border-radius:3px; min-height:24px; min-width:24px; }} QScrollBar::handle:hover {{ background:{t['dim']}; }}
 QScrollBar::add-line, QScrollBar::sub-line, QScrollBar::add-page, QScrollBar::sub-page {{ background:none; border:none; width:0; height:0; }}
 QWidget#titleStrip {{ background:transparent; }} QPushButton#winMin, QPushButton#winMax, QPushButton#winClose {{ background:transparent; border:none; border-radius:0; padding:0; }}
 QPushButton#winMin:hover, QPushButton#winMax:hover {{ background:{t['card']}; }} QPushButton#winClose:hover {{ background:#c42b1c; }} QPushButton#winClose:pressed {{ background:#a1261a; }}
-QPlainTextEdit#excerpt, QPlainTextEdit#technical {{ font-family:{_MONO_FONT}; font-size:12px; background:{t['bg']}; }}"""
+QMenu {{ background:{t['card']}; color:{t['text']}; border:1px solid {t['border']}; border-radius:10px; padding:6px; }} QMenu::item {{ background:transparent; padding:7px 28px 7px 10px; border-radius:6px; border-left:3px solid transparent; }}
+QMenu::item:selected {{ background:{t['selection']}; border-left:3px solid {t['accent']}; }} QMenu::item:disabled {{ color:{t['dim']}; }} QMenu::icon {{ padding-left:8px; }} QMenu::separator {{ height:1px; background:{t['border']}; margin:5px 10px; }}
+QPlainTextEdit#errorView, QPlainTextEdit#logView {{ font-family:{_MONO_FONT}; font-size:12px; background:{t['bg']}; }}"""
 
 
 def load_font() -> str:

@@ -604,9 +604,11 @@ def main(argv: list[str] | None = None) -> int:
     # 30 s for those kept the process alive with no window, and a relaunch
     # meanwhile was told COMMANDER was already open.
     def _shutdown() -> None:
+        from .assistant_launcher import close_assistant
         from .ui import moddb_plugin
 
         moddb_plugin.shutdown()  # first: the os._exit() below would orphan it
+        close_assistant()
         begin_shutdown()
         if _WAKE_SERVER is not None:
             _WAKE_SERVER.close()  # a relaunch now starts fresh

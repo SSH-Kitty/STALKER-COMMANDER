@@ -30,8 +30,8 @@ PROTON_TOO_OLD = (
     "Wine stopped because part of it called a function the rest of it does not "
     "have. This usually means the Proton build is older than the files in the "
     "prefix, for example after another tool ran the prefix with a newer Proton. "
-    "Install the latest Proton-GE in COMMANDER's Proton Manager, select it on the "
-    "Play page, and launch again."
+    "Install the latest Proton-GE with Manage Proton-GE on COMMANDER's Play page, "
+    "select it there, and launch again."
 )
 
 GRAPHICS_DXVK = (

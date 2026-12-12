@@ -15,11 +15,16 @@ put the folder back exactly as it was. A GAMMA update copies its loose files
 and exes back; ``after_gamma_update()`` cleans up again when the player kept
 their exes.
 
-Two engines install this way: demonized's modded exes and neXt-Ray
-(Ozicom23's fork of them, AVX exes only, with a DX12 renderer). Their zips
-share the layout and the ``.db0`` name; the engine is told apart by
-``bin/AnomalyDX12AVX.exe``. Switching from one engine to the other first
-restores the originals, so no exe of the old engine is left behind.
+Three engines install this way: demonized's modded exes, neXt-Ray
+(Ozicom23's fork of them, AVX exes only, with a DX12 renderer) and Quark
+(another fork, AVX exe only). The first two share the layout and the
+``.db0`` name; neXt-Ray is told apart by ``bin/AnomalyDX12AVX.exe``. Quark's
+zip has its exe, ``.pdb`` and DLSS DLL at the top instead of in ``bin/`` and
+its gamedata loose, not in a ``.db0``. That gamedata carries a stock
+``axr_options.ltx``, which is never put over the player's own; a copy is
+kept in ``commander-exes/loose-gamedata`` so a GAMMA update that clears it
+can be followed by putting it back. Switching from one engine to the other
+first restores the originals, so no exe of the old engine is left behind.
 """
 
 from __future__ import annotations
@@ -44,6 +49,7 @@ _TAG_RE = re.compile(r"^\d{4}\.\d{1,2}\.\d{1,2}$")
 
 MODDED = "modded"
 NEXT_RAY = "nextray"
+QUARK = "quark"
 #: Engine -> (GitHub releases API, release zip name, release tag).
 _SOURCES = {
     MODDED: (
@@ -56,7 +62,16 @@ _SOURCES = {
         re.compile(r"^neXt-Ray-[\d.]+\.zip$"),
         re.compile(r"^v\d+(\.\d+)*$"),
     ),
+    QUARK: (
+        "https://api.github.com/repos/quark-engine-stalker/quark-engine/releases",
+        re.compile(r"^AnomalyDX11AVX\.zip$"),  # older releases are .rar only
+        re.compile(r"^v\d+(\.\d+)*$"),
+    ),
 }
+#: What a release tag reads as in the picker and in COMMANDER's record.
+TAG_PREFIX = {NEXT_RAY: "neXt-Ray ", QUARK: "Quark "}
+#: Engines that ship only AVX exes: GAMMA's others stay in bin but don't match their gamedata.
+_AVX_ONLY = (NEXT_RAY, QUARK)
 #: neXt-Ray's DX12 exe and the MO2 executable COMMANDER adds for it.
 DX12_EXE = "AnomalyDX12AVX.exe"
 DX12_TITLE = "Anomaly (DX12-AVX)"
@@ -70,6 +85,7 @@ GAMEDATA_DB = "00_modded_exes_gamedata.db0"
 _KEEP_CONFIGS = {"axr_options.ltx", "cache_dbg.ltx"}
 _DROP_FOLDERS = ("materials", "scripts", "shaders")
 _STATE_DIR = "commander-exes"
+_LOOSE = "loose-gamedata"  # Quark's gamedata, put back after a GAMMA update
 
 
 class ExesError(RuntimeError):
@@ -82,7 +98,7 @@ def fetch_releases(count: int = 30, engine: str = MODDED) -> list[dict]:
 
     Each has ``tag``, ``published`` (ISO date), ``url``, ``size`` and
     ``sha256`` (GitHub's digest of the zip, "" when it has none). A
-    neXt-Ray tag reads ``neXt-Ray 0.2.2``.
+    neXt-Ray tag reads ``neXt-Ray 0.2.2``, a Quark one ``Quark 1.5.3``.
     """
     api, asset_re, tag_re = _SOURCES[engine]
     req = urllib.request.Request(
@@ -100,7 +116,7 @@ def fetch_releases(count: int = 30, engine: str = MODDED) -> list[dict]:
         digest = asset.get("digest") or ""
         out.append({
             "engine": engine,
-            "tag": f"neXt-Ray {tag[1:]}" if engine == NEXT_RAY else tag,
+            "tag": f"{TAG_PREFIX[engine]}{tag[1:]}" if engine in TAG_PREFIX else tag,
             "published": (release.get("published_at") or "")[:10],
             "url": asset.get("browser_download_url", ""),
             "size": int(asset.get("size") or 0),
@@ -109,10 +125,10 @@ def fetch_releases(count: int = 30, engine: str = MODDED) -> list[dict]:
     return out
 
 
-def build_date(anomaly: str | Path) -> str | None:
-    """Build date of ``bin/AnomalyDX11.exe`` (from its PE header), or None."""
+def build_date(anomaly: str | Path, exe_name: str = "AnomalyDX11.exe") -> str | None:
+    """Build date of ``bin/<exe_name>`` (from its PE header), or None."""
     try:
-        with open(Path(anomaly) / "bin" / "AnomalyDX11.exe", "rb") as exe:
+        with open(Path(anomaly) / "bin" / exe_name, "rb") as exe:
             head = exe.read(4096)
         offset = struct.unpack_from("<I", head, 0x3C)[0]
         if head[offset:offset + 4] != b"PE\0\0":
@@ -135,7 +151,11 @@ def at_least(anomaly: str | Path, tag: str) -> bool:
     if state.get("engine") == NEXT_RAY:
         return False  # forked from the 2026.5.15 modded exes; not a newer one
     version = state.get("version")
-    if not (isinstance(version, str) and _TAG_RE.match(version)):
+    if state.get("engine") == QUARK:
+        # Quark keeps porting the modded exes' fixes, and its exe reports
+        # its own build date to mods as the modded exes version.
+        version = build_date(anomaly, "AnomalyDX11AVX.exe")
+    elif not (isinstance(version, str) and _TAG_RE.match(version)):
         version = build_date(anomaly)
     return version is not None and _key(version) >= _key(tag)
 
@@ -143,8 +163,10 @@ def at_least(anomaly: str | Path, tag: str) -> bool:
 def load_state(anomaly: str | Path) -> dict | None:
     """``{"version", "previous", "engine"}`` when COMMANDER installed the exes.
 
-    ``engine`` is ``MODDED`` or ``NEXT_RAY`` (missing in older records:
-    ``MODDED``, the only engine then).
+    ``engine`` is ``MODDED``, ``NEXT_RAY`` or ``QUARK`` (missing in older
+    records: ``MODDED``, the only engine then). ``added`` lists the files
+    the engine brought that had no original, as paths in the Anomaly
+    folder (older records: bare names in ``bin``).
 
     ``version``/``previous`` are a release tag, ``"file:<zip name>"``, or
     None for "what was there before COMMANDER" (``previous`` only).
@@ -236,28 +258,73 @@ def installed_engine(anomaly: str | Path) -> str | None:
 
 def runs_installed_engine(anomaly: str | Path, binary: str) -> bool:
     """False for a launch target that would start another engine than the
-    one installed: with neXt-Ray (AVX exes only), GAMMA's non-AVX and DX8-10
-    exes are still in ``bin`` but its loose gamedata is gone. Also False for
+    one installed: with neXt-Ray or Quark (AVX exes only), GAMMA's non-AVX
+    and DX8-10 exes are still in ``bin`` but its loose gamedata is gone. Also False for
     a DX12 target whose exe is gone (an Anomaly reinstall or a GAMMA update
     removed neXt-Ray but left the MO2 entry)."""
     name = Path(binary.replace("\\", "/")).name.lower()
     if name == DX12_EXE.lower() and not Path(binary).is_file():
         return False
-    if not name.startswith("anomalydx") or installed_engine(anomaly) != NEXT_RAY:
+    if not name.startswith("anomalydx") or installed_engine(anomaly) not in _AVX_ONLY:
         return True
     return name in ("anomalydx11avx.exe", DX12_EXE.lower())
 
 
 def _check_layout(staging: Path) -> str:
-    """Check an unpacked zip; return its engine."""
+    """Check an unpacked zip; return its engine. Exes at the top of the zip
+    (Quark's layout) are moved into ``bin`` first."""
     exes = staging / "bin"
-    if not ((exes / "AnomalyDX11.exe").is_file() or (exes / "AnomalyDX11AVX.exe").is_file()) \
-            or not (staging / "db" / "mods" / GAMEDATA_DB).is_file():
-        raise ExesError("This zip isn't a modded exes release: it needs bin/AnomalyDX11.exe and db/mods/" + GAMEDATA_DB + ".")
-    extra = {p.name for p in staging.iterdir()} - {"bin", "db"}
+    for path in list(staging.iterdir()):
+        if path.is_file() and path.suffix.lower() in (".exe", ".pdb", ".dll"):
+            exes.mkdir(exist_ok=True)
+            shutil.move(str(path), exes / path.name)
+    db0 = (staging / "db" / "mods" / GAMEDATA_DB).is_file()
+    loose = (staging / "gamedata").is_dir()
+    if not ((exes / "AnomalyDX11.exe").is_file() or (exes / "AnomalyDX11AVX.exe").is_file()) or db0 == loose:
+        raise ExesError(
+            "This zip isn't an engine release: it needs AnomalyDX11.exe and either db/mods/"
+            + GAMEDATA_DB + " or a gamedata folder."
+        )
+    extra = {p.name for p in staging.iterdir()} - {"bin", "db", "gamedata"}
     if extra:
         raise ExesError(f"This zip has more than modded exes in it: {', '.join(sorted(extra))}")
+    if loose:
+        return QUARK
     return NEXT_RAY if (exes / DX12_EXE).is_file() else MODDED
+
+
+def _added(state: dict | None) -> set[str]:
+    """The record's ``added`` as paths in the Anomaly folder."""
+    out = set()
+    for name in (state or {}).get("added", []):
+        rel = Path(name) if "/" in name else Path("bin", name)
+        if not rel.is_absolute() and ".." not in rel.parts:
+            out.add(rel.as_posix())
+    return out
+
+
+def _players_own(rel: Path, anomaly: Path) -> bool:
+    """The player's settings files: an engine's stock copy never replaces them."""
+    return rel.parent == Path("gamedata", "configs") and rel.name.lower() in _KEEP_CONFIGS \
+        and (anomaly / rel).exists()
+
+
+def _put_loose_back(anomaly: Path) -> None:
+    """Copy the kept Quark gamedata over the Anomaly folder."""
+    loose = anomaly / _STATE_DIR / _LOOSE
+    if not loose.is_dir():
+        return
+    for path in sorted(loose.rglob("*")):
+        rel = path.relative_to(loose)
+        if path.is_file() and not _players_own(rel, anomaly):
+            target = anomaly / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(path, target)
+
+
+def _clear_shader_cache(anomaly: Path) -> None:
+    """Shaders compiled by the old engine; the new one builds its own on first launch."""
+    shutil.rmtree(anomaly / "appdata" / "shaders_cache", ignore_errors=True)
 
 
 def install(zip_path: Path, anomaly: str | Path, label: str, cancel_event: Event | None = None) -> None:
@@ -297,20 +364,18 @@ def install(zip_path: Path, anomaly: str | Path, label: str, cancel_event: Event
         first = state is None
         if first and original.exists():
             _put_back(original, anomaly)
-        added = set(state.get("added", [])) if state else set()
+        added = _added(state)
         placed: list[Path] = []
+        unpacked = staging / "zip"
+        files = [
+            path.relative_to(unpacked) for path in sorted(unpacked.rglob("*"))
+            if path.is_file() and not _players_own(path.relative_to(unpacked), anomaly)
+        ]
         try:
             if first:
                 # Everything the zip replaces or the clean-up removes, so
                 # restore_original() can put the folder back as it was.
                 original.mkdir()
-                (original / "bin").mkdir()
-            for exe in (staging / "zip" / "bin").iterdir():
-                current = anomaly / "bin" / exe.name
-                if first and current.is_file():
-                    shutil.copy2(current, original / "bin" / exe.name)
-                elif not (original / "bin" / exe.name).exists():
-                    added.add(exe.name)  # no original: restore deletes it
             for path in _clean_targets(anomaly):
                 if first:
                     _move(path, anomaly, original)
@@ -318,12 +383,24 @@ def install(zip_path: Path, anomaly: str | Path, label: str, cancel_event: Event
                     # Only what a GAMMA update copied back since: the
                     # originals are already saved.
                     _remove(path)
-            for path in sorted((staging / "zip").rglob("*")):
-                if path.is_file():
-                    target = anomaly / path.relative_to(staging / "zip")
-                    target.parent.mkdir(parents=True, exist_ok=True)
-                    shutil.move(str(path), target)
-                    placed.append(target.relative_to(anomaly))
+            for rel in files:
+                current = anomaly / rel
+                if (original / rel).exists() or rel.as_posix() in added:
+                    continue
+                if current.is_file():
+                    # Not the clean-up's and not ours: saved, so restore puts it back.
+                    (original / rel).parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(current, original / rel)
+                else:
+                    added.add(rel.as_posix())  # no original: restore deletes it
+            shutil.rmtree(root / _LOOSE, ignore_errors=True)
+            if (unpacked / "gamedata").is_dir():
+                shutil.copytree(unpacked / "gamedata", root / _LOOSE / "gamedata")
+            for rel in files:
+                target = anomaly / rel
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.move(str(unpacked / rel), target)
+                placed.append(rel)
             _save_state(anomaly, {
                 "version": label,
                 "previous": state.get("version") if state else None,
@@ -331,6 +408,7 @@ def install(zip_path: Path, anomaly: str | Path, label: str, cancel_event: Event
                 "engine": engine,
                 "last": last,
             })
+            _clear_shader_cache(anomaly)
         except BaseException as exc:
             if first:
                 try:
@@ -365,23 +443,24 @@ def restore_original(anomaly: str | Path) -> None:
         raise ExesError("There is no saved copy of the original exes.")
     for path in _clean_targets(anomaly):
         _remove(path)
-    for name in (load_state(anomaly) or {}).get("added", []):
-        if Path(name).name == name:
-            (anomaly / "bin" / name).unlink(missing_ok=True)
+    for rel in _added(load_state(anomaly)):
+        (anomaly / rel).unlink(missing_ok=True)
     _put_back(original, anomaly)
     shutil.rmtree(root)
+    _clear_shader_cache(anomaly)
 
 
 def after_gamma_update(anomaly: str | Path, kept_exes: bool) -> None:
     """Fix up the folder after a GAMMA update that may have copied its own
     exes and loose gamedata back.
 
-    Kept exes: redo the clean-up, and keep the ``.db0`` (saved by the caller
-    across the update). Not kept: GAMMA's exes are back, so COMMANDER's
-    record and backup no longer describe the folder; drop them, the
-    ``.db0``, whose loose counterparts GAMMA just reinstalled, and the
-    files the engine added that GAMMA has no copy of (neXt-Ray's DX12 exe
-    and DLLs would otherwise run against GAMMA's gamedata).
+    Kept exes: redo the clean-up, keep the ``.db0`` (saved by the caller
+    across the update) and put Quark's loose gamedata back. Not kept:
+    GAMMA's exes are back, so COMMANDER's record and backup no longer
+    describe the folder; drop them, the ``.db0``, whose loose counterparts
+    GAMMA just reinstalled, and the files the engine added that GAMMA has
+    no copy of (neXt-Ray's DX12 exe and DLLs, Quark's extra gamedata would
+    otherwise run against GAMMA's).
     """
     anomaly = Path(anomaly)
     state = load_state(anomaly)
@@ -391,9 +470,9 @@ def after_gamma_update(anomaly: str | Path, kept_exes: bool) -> None:
         for path in _clean_targets(anomaly):
             if path.name != GAMEDATA_DB:
                 _remove(path)
+        _put_loose_back(anomaly)
     else:
         (anomaly / "db" / "mods" / GAMEDATA_DB).unlink(missing_ok=True)
-        for name in state.get("added", []):
-            if Path(name).name == name:
-                (anomaly / "bin" / name).unlink(missing_ok=True)
+        for rel in _added(state):
+            (anomaly / rel).unlink(missing_ok=True)
         shutil.rmtree(anomaly / _STATE_DIR, ignore_errors=True)

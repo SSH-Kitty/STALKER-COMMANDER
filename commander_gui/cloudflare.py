@@ -33,6 +33,24 @@ def blocked_url(output: str) -> str:
     return match.group(1) if match else "https://www.moddb.com"
 
 
+def rejection_notes(output: str) -> list[str]:
+    """Why ModDB refused the browser's clearance, for the player. Empty
+    when the CLI never sent one. The CLI's own warnings name a browser it
+    can't imitate exactly (BrowserSession.cs); Brave can't be told apart
+    from Chrome, so only the first note covers it."""
+    from .i18n import tr
+
+    text = (output or "").lower()
+    if "rejected the clearance" not in text:
+        return []
+    notes = [tr("The last cookie was rejected or has expired. Pass the check again in Chrome or Firefox with any VPN turned off, then copy both values from that same browser.")]
+    if "isn't google chrome" in text:
+        notes.append(tr("Your browser looks like Chrome but isn't. Pass the check in Google Chrome or Firefox instead."))
+    if "nearest browser that can be impersonated" in text:
+        notes.append(tr("COMMANDER can't copy your browser exactly. If this keeps failing, pass the check in Firefox instead."))
+    return notes
+
+
 def user_agent_ok(user_agent: str) -> bool:
     """A User-Agent the CLI can imitate: Firefox, Chrome (and Chromium
     browsers) or Safari, as LibCurlImpersonate/BrowserSession.cs decides.
@@ -85,4 +103,7 @@ if __name__ == "__main__":
     assert not user_agent_ok("Mozilla/5.0") and not user_agent_ok("curl/8.0")
     set_clearance("abc", "Mozilla/5.0")
     assert env() == {}
+    assert rejection_notes(out) == []
+    rejected = "[WRN] Your browser isn't Google Chrome, so it's impersonated\nCloudflare rejected the clearance from your browser"
+    assert len(rejection_notes(rejected)) == 2 and len(rejection_notes(rejected.split("\n")[1])) == 1
     print("ok")

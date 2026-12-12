@@ -559,9 +559,9 @@ def switch_to_coop(anomaly, gamma, mo2_profile) -> None:
     state = load_state(anomaly)
     if state is None:
         raise CoopError("xrRazom Co-op is not installed.")
-    if modded_exes.installed_engine(anomaly) == modded_exes.NEXT_RAY:
-        # Co-op would back up neXt-Ray's exes but leave its .db0 loaded
-        # under xrRazom's engine.
+    if modded_exes.installed_engine(anomaly) in (modded_exes.NEXT_RAY, modded_exes.QUARK):
+        # Co-op would back up their exes but leave neXt-Ray's .db0 or
+        # Quark's loose gamedata loaded under xrRazom's engine.
         raise CoopError("Co-op needs GAMMA's engine. Restore the original exes on the Updates page first.")
     anomaly = Path(anomaly).expanduser()
     root = state_dir(anomaly)

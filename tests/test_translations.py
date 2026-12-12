@@ -94,7 +94,8 @@ class TranslationCoverageTest(unittest.TestCase):
         from assistant.analyzers.winetricks_vcredist import _CODE_MEANINGS
         from assistant.dump import SOURCE_LABELS
         from assistant.findings import CATEGORIES, SEVERITY_LABEL
-        from assistant.ui.widgets import FINDING_GROUPS
+        from assistant.known_errors import COMMANDER_ENTRIES, PLATFORM_LABELS
+        from assistant.ui.widgets import FIX_LABELS
 
         found = {
             value
@@ -102,7 +103,9 @@ class TranslationCoverageTest(unittest.TestCase):
             if name.isupper() and isinstance(value, str)
         }
         found.update(knowledge.XRAY_FATAL_GENERIC, CATEGORIES, SEVERITY_LABEL.values())
-        found.update(name for name, _severities in FINDING_GROUPS)
+        found.update(FIX_LABELS.values())
+        found.update(PLATFORM_LABELS.values())
+        found.update(e[f] for e in COMMANDER_ENTRIES for f in ("title", "fix"))
         found.update(SOURCE_LABELS.values())
         found.update(text for text, _level in _CODE_MEANINGS.values())
         missing = sorted(found - set(template.TRANSLATIONS))

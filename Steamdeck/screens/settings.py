@@ -9,6 +9,8 @@ Deck Mode, and adding it to the Steam library so Game Mode can launch it.
 
 from __future__ import annotations
 
+from pathlib import Path
+
 from PySide6.QtCore import Qt, QTimer
 
 from commander_gui import (
@@ -31,8 +33,10 @@ from commander_gui.steam_shortcuts import (
 from commander_gui.themes import LIVE_TIME_CHOICES, THEME_INFO
 from commander_gui.ui.common import BackgroundTask, game_running, play_click_sound
 from commander_gui.ui.deck_switch import switch_mode
+from commander_gui.ui.utilities_page import custom_prefix, set_prefix
 from commander_gui.updates import is_unstable_version, newer_unstable_tag
 
+from ..folder_picker import show_folder_picker
 from ..launch import runner_label, runner_options
 from ..scale import px
 from ..widgets import (
@@ -127,6 +131,9 @@ class SettingsScreen(DeckScreen):
         self.runner_row = DeckRow(tr("Runner"))
         self.runner_row.activated.connect(self._pick_runner)
         self.body.addWidget(self.runner_row)
+        self.prefix_row = DeckRow(tr("Wine prefix"))
+        self.prefix_row.activated.connect(self._pick_prefix)
+        self.body.addWidget(self.prefix_row)
         self.gamemode_row = DeckToggleRow(tr("Always use GameMode"))
         self.gamemode_row.toggled.connect(
             lambda on: gui_settings.save_gui_settings(always_gamemoderun=bool(on))
@@ -269,6 +276,11 @@ class SettingsScreen(DeckScreen):
             )
         )
         self.runner_row.set_value(runner_label(state.get("runner") or "auto"))
+        _kind, _default, saved = custom_prefix()
+        home = str(Path.home())
+        self.prefix_row.set_value(
+            ("~" + saved[len(home):] if saved.startswith(home + "/") else saved) if saved else tr("Default")
+        )
         self.scale_row.set_value(f"{int(state.get('deck_font_scale') or 100)}%")
         start = state.get("deck_start_screen") or "play"
         self.start_row.set_value(
@@ -493,6 +505,27 @@ class SettingsScreen(DeckScreen):
             runner=str(kind), deck_runner_confirmed=True
         )
         self.refresh()
+
+    def _pick_prefix(self) -> None:
+        # Utilities > Use the default Wine prefix switches back.
+        if self._reject_if_busy():
+            return
+        _kind, default, saved = custom_prefix()
+        start = Path(saved or default)
+
+        def _chosen(path: Path) -> None:
+            if self._reject_if_busy():
+                return
+            set_prefix(gui_settings.load_gui_settings().get("runner") or "auto", str(path))
+            self.refresh()
+            self.window.notify(tr("Install the dependencies again on the Install page."), 6000)
+
+        show_folder_picker(
+            self.window,
+            title=tr("Wine prefix"),
+            start=start if start.is_dir() else None,
+            on_choose=_chosen,
+        )
 
     # -- download threads -------------------------------------------------
     def _pick_threads(self) -> None:

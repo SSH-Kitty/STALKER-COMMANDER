@@ -37,6 +37,18 @@ def active_assistant_process() -> subprocess.Popen[bytes] | None:
     return _assistant_processes[0] if _assistant_processes else None
 
 
+def close_assistant() -> None:
+    """COMMANDER is quitting: the ASSISTANT it opened closes with it.
+
+    Only on a real quit (closing to the tray keeps both). A COMMANDER crash
+    never gets here, so ASSISTANT stays open to read that crash's logs.
+    """
+    for process in _assistant_processes:
+        if process.poll() is None:
+            process.terminate()
+    _assistant_processes.clear()
+
+
 def assistant_command(archive: str | Path | None = None) -> tuple[list[str], Path]:
     """Return the command and working directory for ASSISTANT.
 

@@ -6,12 +6,13 @@ import sys
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
-from PySide6.QtCore import QTimer, qInstallMessageHandler
+from PySide6.QtCore import QEvent, QObject, QTimer, qInstallMessageHandler
 from PySide6.QtGui import QIcon
-from PySide6.QtWidgets import QApplication
+from PySide6.QtWidgets import QApplication, QMenu
 
 from commander_gui.gui_settings import load_gui_settings
 from commander_gui.i18n import set_active_language
+from commander_gui.ui.context_menu import polish_menu, show_text_menu
 
 from .ui.main_window import MainWindow
 from .ui.theme import apply_theme
@@ -47,6 +48,19 @@ def install_message_filter() -> None:
     qInstallMessageHandler(filtered_message_handler(previous))
 
 
+class MenuFilter(QObject):
+    """COMMANDER's right-click menus: round corners, and its translated
+    Copy/Paste menu on text boxes instead of Qt's."""
+
+    def eventFilter(self, obj, event) -> bool:
+        kind = event.type()
+        if kind == QEvent.Type.Polish and isinstance(obj, QMenu):
+            polish_menu(obj)
+        elif kind == QEvent.Type.ContextMenu:
+            return show_text_menu(obj, event)
+        return False
+
+
 def _path_from_argument(argument: str) -> Path:
     """Convert a command-line path or local file URI to a filesystem path."""
     parsed = urlparse(argument)
@@ -73,6 +87,8 @@ def main() -> None:
     app.setApplicationName("COMMANDER Assistant")
     app.setWindowIcon(QIcon(str(Path(__file__).with_name("assistant-icon.png"))))
     apply_theme(app)
+    menus = MenuFilter(app)
+    app.installEventFilter(menus)
     window = MainWindow()
     window.show()
     if candidates:

@@ -8,7 +8,7 @@ how to fix it.
 from __future__ import annotations
 
 from collections.abc import Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from enum import IntEnum
 
 from commander_gui.i18n import tr
@@ -17,6 +17,8 @@ CATEGORY_GAME = "Game crash"
 CATEGORY_INSTALL = "Install & download"
 CATEGORY_LAUNCHER = "Launcher & Wine"
 CATEGORY_MO2 = "Mods (MO2)"
+#: Errors inside COMMANDER itself (its Python code, its own log files).
+CATEGORY_COMMANDER = "COMMANDER"
 CATEGORY_SYSTEM = "System & runtime"
 CATEGORY_INFO = "Information"
 
@@ -27,6 +29,7 @@ CATEGORIES: tuple[str, ...] = (
     CATEGORY_INSTALL,
     CATEGORY_LAUNCHER,
     CATEGORY_MO2,
+    CATEGORY_COMMANDER,
     CATEGORY_SYSTEM,
     CATEGORY_INFO,
 )
@@ -66,6 +69,19 @@ SEVERITY_COLOR: dict[Severity, str] = {
 }
 
 
+#: How sure a fix is. Only fixes from the GAMMA Discord research carry
+#: CONFIRMED (the asker said it worked, checked by hand) or MAYBE; the
+#: hand-written ``Finding.suggestion`` is shown as a plain suggested fix.
+FIX_CONFIRMED = "confirmed"
+FIX_MAYBE = "maybe"
+
+
+@dataclass
+class Fix:
+    text: str
+    confidence: str = FIX_MAYBE
+
+
 @dataclass
 class Finding:
     """One readable observation extracted from a dump."""
@@ -89,6 +105,8 @@ class Finding:
     #: back to `title` itself when unset (the common case, title already
     #: is the full identity).
     dedup_key: str | None = None
+    #: Extra fixes with a confidence label, shown before ``suggestion``.
+    fixes: list[Fix] = field(default_factory=list)
 
     def where_text(self) -> str:
         """Human-readable location string, e.g. ``file.log · line 24 · 3x``."""

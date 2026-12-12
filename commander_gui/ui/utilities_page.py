@@ -853,13 +853,23 @@ def custom_prefix() -> tuple[str, str, str | None]:
     return kind, default, saved
 
 
-def use_default_prefix(kind: str) -> None:
-    """Forget the custom prefix saved for runner *kind*."""
+def set_prefix(kind: str, folder: str) -> None:
+    """Save *folder* as runner *kind*'s prefix ("" = the runner's default).
+    Settings and Deck Mode's Settings pick it; Use the default Wine prefix
+    clears it."""
+    if folder and kind.startswith("proton:") and Path(folder).name == "pfx":
+        # Steam Proton wants the compat-data folder that holds pfx.
+        folder = str(Path(folder).parent)
     prefixes = dict(gui_settings.load_gui_settings().get("prefixes") or {})
     # An empty entry, not a removed one: with no prefixes map at all the
     # old single wine_prefix setting would be used again.
-    prefixes[kind] = ""
+    prefixes[kind] = folder
     gui_settings.save_gui_settings(prefixes=prefixes, wine_prefix="")
+
+
+def use_default_prefix(kind: str) -> None:
+    """Forget the custom prefix saved for runner *kind*."""
+    set_prefix(kind, "")
 
 class UtilitiesPage(QWidget):
     def __init__(self, window) -> None:

@@ -42,6 +42,16 @@ class SavedPrefixTest(unittest.TestCase):
         )
         self.assertEqual(gui_settings.saved_prefix_for("proton:/s/proton"), "")
 
+    def test_picked_prefix_is_saved_for_its_runner_only(self):
+        from commander_gui.ui.utilities_page import set_prefix
+
+        set_prefix("auto", "/games/my-prefix")
+        # Steam Proton's folder is the compat data above pfx.
+        set_prefix("proton:/s/proton", "/games/compat/pfx")
+        self.assertEqual(gui_settings.saved_prefix_for("auto"), "/games/my-prefix")
+        self.assertEqual(gui_settings.saved_prefix_for("proton:/s/proton"), "/games/compat")
+        self.assertEqual(gui_settings.saved_prefix_for("umu"), "")
+
     def test_winecfg_and_the_play_page_resolve_the_same_prefix(self):
         from commander_gui.launcher import Runner
 
