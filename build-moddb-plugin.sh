@@ -58,10 +58,20 @@ PS="$SITE/PySide6"
 [ -x "$PY" ] || die "bundled interpreter not found at $PY"
 
 log "installing the pinned Qt wheels (QtWebEngine included)"
+# Since 6.12 QtWebEngine is its own wheel, which the AppImage never needs:
+# downloaded into the same cache here. Bump it with QT_REQUIREMENTS (its
+# version is listed in PySide6's own requires_dist on PyPI).
+WEBENGINE_REQUIREMENT='PySide6-WebEngine==6.12.1.140 --hash=sha256:f45705ea632c2d54fab512cb158b98e33a6fa7c682c31b5680191c3d67507572'
 QT_REQ_FILE="$PLUGIN_ROOT/qt-requirements.txt"
-printf '%s\n' "$QT_REQUIREMENTS" > "$QT_REQ_FILE"
-"$PY" -m pip install --no-cache-dir -q --no-index --find-links "$CACHE_DIR/wheels" \
-  --require-hashes -r "$QT_REQ_FILE" || die "Qt wheels missing from the cache - run ./build-appimage.sh first"
+printf '%s\n%s\n' "$QT_REQUIREMENTS" "$WEBENGINE_REQUIREMENT" > "$QT_REQ_FILE"
+if ! "$PY" -m pip install --no-cache-dir -q --no-index --find-links "$CACHE_DIR/wheels" \
+       --require-hashes -r "$QT_REQ_FILE" 2>/dev/null; then
+  log "downloading the QtWebEngine wheel into the cache"
+  "$PY" -m pip download --no-cache-dir -q -d "$CACHE_DIR/wheels" --no-deps \
+    --require-hashes -r <(printf '%s\n' "$WEBENGINE_REQUIREMENT") || die "couldn't download the QtWebEngine wheel"
+  "$PY" -m pip install --no-cache-dir -q --no-index --find-links "$CACHE_DIR/wheels" \
+    --require-hashes -r "$QT_REQ_FILE" || die "Qt wheels missing from the cache - run ./build-appimage.sh first"
+fi
 rm -f "$QT_REQ_FILE"
 
 # Tools and headers first; the Qt libraries are pruned further down, by what
