@@ -4163,4 +4163,9 @@ TRANSLATIONS: dict[str, str] = {
     'Pasted': 'Yapıştırıldı',
     'Paste both values first': 'Önce iki değeri de yapıştırın',
     "This User-Agent isn't from Chrome, Firefox or Safari on a computer.": "Bu User-Agent bir bilgisayardaki Chrome, Firefox veya Safari'den değil.",
+    'Game crash while placing a saved object into the world ({frame}).': 'Kayıtlı bir nesne dünyaya yerleştirilirken oyun çöktü ({frame}).',
+    'The save loaded, then the game crashed while spawning one of its objects. This often happens when a save made before a GAMMA or mod update holds an item or NPC the new version handles differently.': 'Kayıt yüklendi, ardından oyun nesnelerinden birini oluştururken çöktü. Bu genellikle bir GAMMA veya mod güncellemesinden önce alınan bir kayıt, yeni sürümün farklı işlediği bir eşya ya da NPC içerdiğinde olur.',
+    "Start a new game to check. If that works, the old save doesn't fit the updated mods; ask on the GAMMA Discord whether the update breaks old saves. If a new game crashes too, run Verify Integrity on COMMANDER's Install page.": "Denemek için yeni bir oyun başlat. Çalışırsa eski kayıt güncellenen modlarla uyumlu değildir; güncellemenin eski kayıtları bozup bozmadığını GAMMA Discord'unda sor. Yeni oyun da çökerse COMMANDER'ın Install sayfasında Verify Integrity'yi çalıştır.",
+    'Game crash: the engine crashed in {frame}.': 'Oyun çöktü: motor {frame} içinde çöktü.',
+    'The game stopped on an unexpected error and only wrote a stack trace, with no error message. The top frame shows where it happened.': 'Oyun beklenmeyen bir hatayla durdu ve hata mesajı olmadan yalnızca bir yığın izi yazdı. En üstteki satır nerede olduğunu gösterir.',
 }

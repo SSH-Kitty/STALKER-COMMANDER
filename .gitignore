@@ -19,6 +19,7 @@ htmlcov/
 *.tar.xz
 *.zip
 *.AppImage
+COMMANDER-Installer-*.exe
 *.sha512sum
 .appimage-build/
 

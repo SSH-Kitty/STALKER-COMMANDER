@@ -4163,4 +4163,9 @@ TRANSLATIONS: dict[str, str] = {
     'Pasted': 'Collé',
     'Paste both values first': "Colle d'abord les deux valeurs",
     "This User-Agent isn't from Chrome, Firefox or Safari on a computer.": 'Ce User-Agent ne vient pas de Chrome, Firefox ou Safari sur un ordinateur.',
+    'Game crash while placing a saved object into the world ({frame}).': 'Plantage du jeu en replaçant un objet sauvegardé dans le monde ({frame}).',
+    'The save loaded, then the game crashed while spawning one of its objects. This often happens when a save made before a GAMMA or mod update holds an item or NPC the new version handles differently.': "La sauvegarde s'est chargée, puis le jeu a planté en faisant apparaître l'un de ses objets. Cela arrive souvent quand une sauvegarde faite avant une mise à jour de GAMMA ou d'un mod contient un objet ou un PNJ que la nouvelle version gère autrement.",
+    "Start a new game to check. If that works, the old save doesn't fit the updated mods; ask on the GAMMA Discord whether the update breaks old saves. If a new game crashes too, run Verify Integrity on COMMANDER's Install page.": "Lance une nouvelle partie pour vérifier. Si elle fonctionne, l'ancienne sauvegarde ne correspond plus aux mods mis à jour ; demande sur le Discord de GAMMA si la mise à jour casse les anciennes sauvegardes. Si une nouvelle partie plante aussi, lance Verify Integrity sur la page Install de COMMANDER.",
+    'Game crash: the engine crashed in {frame}.': 'Plantage du jeu : le moteur a planté dans {frame}.',
+    'The game stopped on an unexpected error and only wrote a stack trace, with no error message. The top frame shows where it happened.': "Le jeu s'est arrêté sur une erreur inattendue et n'a écrit qu'une pile d'appels, sans message d'erreur. La première ligne montre où c'est arrivé.",
 }

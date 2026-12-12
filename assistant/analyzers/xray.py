@@ -14,6 +14,11 @@ _SECTION_RE = re.compile(r"Can't open section '([^']+)'")
 _ERROR_PREFIX_RE = re.compile(r"^!\s*\[Error\]\s*(.*)$")
 _ENGINE_BUILD_RE = re.compile(r"'(\w+)' build (\d+)")
 _ERROR_ENTRY_RE = re.compile(r"^\[error\]\s*[^:\r\n]{1,80}:", re.IGNORECASE)
+#: A stack frame: "D:\\...\\Level_network_spawn.cpp (126): CLevel::g_sv_Spawn".
+_FRAME_RE = re.compile(r"\(\d+\):\s*(\S+)\s*$")
+#: Crash-handler frames on top of every trace; the crash site is below them.
+_HANDLER_FRAMES = ("LogStackTrace", "UnhandledFilter")
+_MAX_TRACE_LINES = 40
 _MAX_CONTINUATION_LINES = 20
 _MAX_BLOCK_TEXT = 8192
 
@@ -23,6 +28,7 @@ def analyze_xray(arcname: str, where: str, lines: list[str]) -> list[Finding]:
     factory = FindingFactory(arcname, where)
     findings = FindingCollector()  # merges repeats as they come
     consumed_fatal_block = False
+    fatal_awaits_trace = False
     engine_logged = False
     index = 0
     while index < len(lines):
@@ -31,7 +37,19 @@ def analyze_xray(arcname: str, where: str, lines: list[str]) -> list[Finding]:
             block, block_end = _collect_fatal_block(lines, index)
             findings.append(_fatal_finding(factory, index + 1, lines, block))
             consumed_fatal_block = True
+            fatal_awaits_trace = True
             index = block_end
+            continue
+        if line.strip().lower().startswith("stack trace"):
+            if fatal_awaits_trace:
+                fatal_awaits_trace = False  # this FATAL ERROR's own trace
+            else:
+                # Access violations and other unhandled exceptions write
+                # only a stack trace, no FATAL ERROR block.
+                crash = _unhandled_crash_finding(factory, lines, index)
+                if crash is not None:
+                    findings.append(crash)
+            index += 1
             continue
         error_prefix = _ERROR_PREFIX_RE.match(line.strip())
         if error_prefix:
@@ -129,6 +147,57 @@ def _collect_fatal_block(
         index += 1
     # Empty block: resume right after the FATAL line so nothing is skipped.
     return collected, (index if collected else start + 1)
+
+
+def _unhandled_crash_finding(
+    factory: FindingFactory, lines: list[str], start: int
+) -> Finding | None:
+    """Finding for a bare stack trace, named after its top game frame."""
+    frames = []
+    for index in range(start + 1, min(start + 1 + _MAX_TRACE_LINES, len(lines))):
+        text = lines[index].strip()
+        if text.lower().startswith("at address"):
+            break
+        match = _FRAME_RE.search(text)
+        if match and match.group(1) not in _HANDLER_FRAMES:
+            frames.append(match.group(1))
+    if not frames:
+        return None
+    if frames[0].endswith("g_sv_Spawn"):
+        title = tr("Game crash while placing a saved object into the world ({frame}).", frame=frames[0])
+        detail = tr(
+            "The save loaded, then the game crashed while spawning one of its objects. "
+            "This often happens when a save made before a GAMMA or mod update holds "
+            "an item or NPC the new version handles differently."
+        )
+        suggestion = tr(
+            "Start a new game to check. If that works, the old save doesn't fit the "
+            "updated mods; ask on the GAMMA Discord whether the update breaks old "
+            "saves. If a new game crashes too, run Verify Integrity on COMMANDER's "
+            "Install page."
+        )
+    else:
+        title = tr("Game crash: the engine crashed in {frame}.", frame=frames[0])
+        detail = tr(
+            "The game stopped on an unexpected error and only wrote a stack trace, "
+            "with no error message. The top frame shows where it happened."
+        )
+        suggestion = tr(
+            "Check the technical details below for the failing subsystem. "
+            "COMMANDER's Install page has Verify Integrity, which can repair "
+            "broken game files; recently added mods are a common cause."
+        )
+    return factory.make(
+        Severity.FATAL,
+        CATEGORY_GAME,
+        title,
+        start + 1,
+        detail=detail,
+        suggestion=suggestion,
+        excerpt_text=excerpt(lines, start, before=1, after=len(frames) + 4),
+        technical="\n".join(frames),
+        dedup_key=frames[0],
+    )
 
 
 def _fatal_finding(

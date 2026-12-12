@@ -4163,4 +4163,9 @@ TRANSLATIONS: dict[str, str] = {
     'Pasted': 'Вставлено',
     'Paste both values first': 'Спершу вставте обидва значення',
     "This User-Agent isn't from Chrome, Firefox or Safari on a computer.": "Цей User-Agent не з Chrome, Firefox чи Safari на комп'ютері.",
+    'Game crash while placing a saved object into the world ({frame}).': "Виліт гри під час розміщення збереженого об'єкта у світі ({frame}).",
+    'The save loaded, then the game crashed while spawning one of its objects. This often happens when a save made before a GAMMA or mod update holds an item or NPC the new version handles differently.': "Збереження завантажилося, потім гра вилетіла під час створення одного з його об'єктів. Так часто буває, коли збереження, зроблене до оновлення GAMMA або мода, містить предмет чи NPC, якого нова версія обробляє інакше.",
+    "Start a new game to check. If that works, the old save doesn't fit the updated mods; ask on the GAMMA Discord whether the update breaks old saves. If a new game crashes too, run Verify Integrity on COMMANDER's Install page.": 'Почніть нову гру для перевірки. Якщо вона працює, старе збереження не підходить до оновлених модів; запитайте в Discord GAMMA, чи ламає оновлення старі збереження. Якщо нова гра теж вилітає, запустіть Verify Integrity на сторінці Install у COMMANDER.',
+    'Game crash: the engine crashed in {frame}.': 'Виліт гри: рушій впав у {frame}.',
+    'The game stopped on an unexpected error and only wrote a stack trace, with no error message. The top frame shows where it happened.': 'Гра зупинилася через неочікувану помилку й записала лише стек викликів, без повідомлення про помилку. Верхній рядок показує, де це сталося.',
 }

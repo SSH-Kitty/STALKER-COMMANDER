@@ -69,6 +69,18 @@ def test_merged_checksum_failures_list_every_file():
     assert "a.7z" in findings[0].technical and "b.7z" in findings[0].technical
 
 
+def test_overlay_only_check_summary_is_not_a_checksum_error():
+    from assistant.analyzers.cli_log import analyze_cli
+    from assistant.findings import Severity
+
+    lines = [
+        "bin/AnomalyDX9.exe          | CORRUPT",
+        "bin/AnomalyDX9AVX.exe       | CORRUPT",
+        "8 of 85 file(s) failed: 8 corrupt (1 changed by the game)",
+    ]
+    assert all(f.severity == Severity.OK for f in analyze_cli("cli.log", "commander", lines))
+
+
 def test_a_flood_of_engine_errors_stays_bounded():
     from assistant.analyzers.xray import analyze_xray
 
@@ -94,3 +106,22 @@ def test_pathological_lines_are_handled_in_linear_time():
     assert not is_gamma_overlay_corrupt_line("a" + " " * 40_000 + "b")
     # Each case took seconds before; together they must be near-instant.
     assert time.perf_counter() - started < 1.0
+
+
+def test_bare_stack_trace_is_a_crash_and_fatal_traces_count_once():
+    from assistant.analyzers.xray import analyze_xray
+    from assistant.findings import Severity
+
+    trace = [
+        "stack trace:",
+        "",
+        r"D:\a\xray-monolith\src\xrCore\xrDebugNew.cpp (123): LogStackTrace",
+        r"D:\a\xray-monolith\src\xrCore\xrDebugNew.cpp (822): UnhandledFilter",
+        r"D:\a\xray-monolith\src\xrGame\Level_network_spawn.cpp (126): CLevel::g_sv_Spawn",
+        r"D:\a\xray-monolith\src\xrEngine\device.cpp (762): CRenderDevice::FrameMove",
+        "at address 0x000000014101C7F9",
+    ]
+    crashes = [f for f in analyze_xray("x.log", "anomaly", trace) if f.severity == Severity.FATAL]
+    assert len(crashes) == 1 and "g_sv_Spawn" in crashes[0].title
+    fatal = ["FATAL ERROR", "", "[error]Expression    : 0", "[error]Description   : boom", *trace]
+    assert len([f for f in analyze_xray("x.log", "anomaly", fatal) if f.severity == Severity.FATAL]) == 1

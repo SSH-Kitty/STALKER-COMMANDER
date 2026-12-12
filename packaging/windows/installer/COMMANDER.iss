@@ -8,14 +8,14 @@
 ; Output: dist\COMMANDER-Installer-<version>.exe
 ;
 ; Override on the command line when needed (CI passes the real version):
-;   ISCC /DSourceDir=C:\path\to\COMMANDER /DAppVersion=1.4.1 /DNumericVersion=1.4.1 COMMANDER.iss
+;   ISCC /DSourceDir=C:\path\to\COMMANDER /DAppVersion=1.4.2 /DNumericVersion=1.4.2 COMMANDER.iss
 
 #ifndef AppVersion
-  #define AppVersion "1.4.1"
+  #define AppVersion "1.4.2"
 #endif
 #ifndef NumericVersion
   ; VersionInfoVersion must be digits only (AppVersion may be "1.4.0-unstable2").
-  #define NumericVersion "1.4.1"
+  #define NumericVersion "1.4.2"
 #endif
 #ifndef SourceDir
   #define SourceDir "..\..\..\dist\COMMANDER"

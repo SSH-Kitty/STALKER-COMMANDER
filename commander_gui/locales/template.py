@@ -4185,4 +4185,9 @@ TRANSLATIONS: dict[str, str] = {
     'Pasted': '',
     'Paste both values first': '',
     "This User-Agent isn't from Chrome, Firefox or Safari on a computer.": '',
+    'Game crash while placing a saved object into the world ({frame}).': '',
+    'The save loaded, then the game crashed while spawning one of its objects. This often happens when a save made before a GAMMA or mod update holds an item or NPC the new version handles differently.': '',
+    "Start a new game to check. If that works, the old save doesn't fit the updated mods; ask on the GAMMA Discord whether the update breaks old saves. If a new game crashes too, run Verify Integrity on COMMANDER's Install page.": '',
+    'Game crash: the engine crashed in {frame}.': '',
+    'The game stopped on an unexpected error and only wrote a stack trace, with no error message. The top frame shows where it happened.': '',
 }

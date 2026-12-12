@@ -22,6 +22,10 @@ _FAILED_RE = re.compile(
 )
 _DEPENDENCY_RE = re.compile(r"^Dependency not found:\s*(.+)$")
 _CORRUPT_RE = re.compile(r"\b(CORRUPT|MD5 mismatch|hash mismatch)\b", re.IGNORECASE)
+#: ``anomaly check``'s tally ("8 of 85 file(s) failed: 8 corrupt"). Every
+#: file it counts has its own line above, so it is never a finding itself:
+#: with only GAMMA's overlay exes CORRUPT it raised a false checksum error.
+_CHECK_SUMMARY_RE = re.compile(r"^\d+ of \d+ file\(s\) failed:")
 # Anchored at a token start: unanchored, a long word-character run (base64,
 # a long URL) was retried from every position in it - quadratic time.
 _EXCEPTION_TYPE_RE = re.compile(r"(?<![\w.])([\w.]+(?:Exception|Error))")
@@ -129,7 +133,11 @@ def analyze_cli(arcname: str, where: str, lines: list[str]) -> list[Finding]:
             )
             index += 1
             continue
-        if _CORRUPT_RE.search(line) and "check md5" not in line.lower():
+        if (
+            _CORRUPT_RE.search(line)
+            and "check md5" not in line.lower()
+            and not _CHECK_SUMMARY_RE.match(stripped)
+        ):
             findings.append(
                 factory.make(
                     Severity.ERROR,

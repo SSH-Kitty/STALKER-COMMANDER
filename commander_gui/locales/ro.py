@@ -4163,4 +4163,9 @@ TRANSLATIONS: dict[str, str] = {
     'Pasted': 'Lipit',
     'Paste both values first': 'Lipește mai întâi ambele valori',
     "This User-Agent isn't from Chrome, Firefox or Safari on a computer.": 'Acest User-Agent nu este de la Chrome, Firefox sau Safari pe un computer.',
+    'Game crash while placing a saved object into the world ({frame}).': 'Jocul s-a blocat la plasarea unui obiect salvat în lume ({frame}).',
+    'The save loaded, then the game crashed while spawning one of its objects. This often happens when a save made before a GAMMA or mod update holds an item or NPC the new version handles differently.': 'Salvarea s-a încărcat, apoi jocul s-a blocat la crearea unuia dintre obiectele ei. Se întâmplă des când o salvare făcută înainte de o actualizare GAMMA sau a unui mod conține un obiect sau un NPC pe care noua versiune îl tratează altfel.',
+    "Start a new game to check. If that works, the old save doesn't fit the updated mods; ask on the GAMMA Discord whether the update breaks old saves. If a new game crashes too, run Verify Integrity on COMMANDER's Install page.": 'Începe un joc nou pentru verificare. Dacă merge, salvarea veche nu se potrivește cu modurile actualizate; întreabă pe Discordul GAMMA dacă actualizarea strică salvările vechi. Dacă și un joc nou se blochează, rulează Verify Integrity pe pagina Install din COMMANDER.',
+    'Game crash: the engine crashed in {frame}.': 'Jocul s-a blocat: motorul a cedat în {frame}.',
+    'The game stopped on an unexpected error and only wrote a stack trace, with no error message. The top frame shows where it happened.': 'Jocul s-a oprit la o eroare neașteptată și a scris doar un stack trace, fără mesaj de eroare. Prima linie arată unde s-a întâmplat.',
 }
