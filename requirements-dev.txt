@@ -1,6 +1,6 @@
 -r requirements.txt
 # Latest Qt the suite is known to pass on (6.12.0 segfaults it).
 PySide6==6.12.1
-ruff==0.17.7
+ruff==0.17.8
 pytest==9.2.0
-pytest-xdist==3.8.0
+pytest-xdist==3.9.0
